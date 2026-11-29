@@ -37,6 +37,14 @@ function displayPowerReached(target, entry, off, isOnline) {
     return entry.blackout === off;
 }
 
+function isNative(target) {
+    return target.method === 'native-brightness' || target.method === 'native-disconnect';
+}
+
+function targetKey(target) {
+    return isNative(target) ? target.fingerprint : target.serial;
+}
+
 function run(argv) {
     var action = argv[0] || 'toggle';
     if (['status', 'off', 'on', 'toggle', 'watch', 'recover'].indexOf(action) < 0) {
@@ -73,6 +81,11 @@ function run(argv) {
         var state = readJSON(statePath);
         if (!state && !fm.fileExistsAtPath(statePath)) return null;
         if (!state || !Array.isArray(state.targets) || !state.targets.every(function (target) {
+            if (target && isNative(target)) {
+                return typeof target.fingerprint === 'string' && Number.isInteger(target.displayID) &&
+                    (target.method === 'native-disconnect' ||
+                        (Number.isFinite(target.brightness) && target.brightness >= 0 && target.brightness <= 1));
+            }
             return typeof target.serial === 'string' && target.serial.length > 0 &&
                 [undefined, 'darken', 'disconnect'].indexOf(target.method) >= 0 &&
                 typeof target.adaptivePaused === 'boolean' && typeof target.unmanaged === 'boolean';
@@ -159,10 +172,19 @@ function run(argv) {
             remove(errPath);
         }
     }
+    function native(action, target) {
+        var helper = scriptPath().replace(/screen-control\.js$/, 'native-display.js');
+        var args = ['-l', 'JavaScript', helper, action];
+        if (target) args.push(JSON.stringify(target));
+        return JSON.parse(command('/usr/bin/osascript', args, 'macOS display service'));
+    }
+    function runningLunar() {
+        return $.NSRunningApplication.runningApplicationsWithBundleIdentifier('fyi.lunar.Lunar').js[0];
+    }
     function lunar(args) {
-        var apps = $.NSRunningApplication.runningApplicationsWithBundleIdentifier('fyi.lunar.Lunar');
-        if (!apps.count) throw new Error('Open Lunar, then retry the display action.');
-        var path = ObjC.unwrap(apps.objectAtIndex(0).executableURL.path);
+        var app = runningLunar();
+        if (!app) throw new Error('Open Lunar, then retry the display action.');
+        var path = ObjC.unwrap(app.executableURL.path);
         return lunarCommand(path, args, function (candidate) { return fm.fileExistsAtPath(candidate); }, command);
     }
     function lunarDisplays() {
@@ -173,21 +195,34 @@ function run(argv) {
         }
     }
     function snapshot() {
-        var screens = $.NSScreen.screens.js;
+        var screens = native('list');
         if (!screens.length) return [];
+        if (screens.some(function (screen) { return screen.builtin; }) && screens.every(function (screen) { return screen.fingerprint; })) {
+            return screens.map(function (screen) {
+                if (!screen.builtin) return Object.assign(screen, {method: 'native-disconnect', blackout: false});
+                var backlight = native('read', screen);
+                if (!backlight) throw new Error('The built-in display is unavailable.');
+                return Object.assign(screen, backlight, {method: 'native-brightness', blackout: backlight.brightness < 0.0001});
+            });
+        }
         var entries = lunarDisplays();
         return screens.map(function (screen) {
-            var id = ObjC.unwrap(screen.deviceDescription.objectForKey('NSScreenNumber'));
-            var name = ObjC.unwrap(screen.localizedName);
-            var entry = entries.find(function (candidate) { return candidate.active && Number(candidate.id) === id; });
+            var name = screen.name;
+            var entry = entries.find(function (candidate) { return candidate.active && Number(candidate.id) === screen.displayID; });
             if (!entry || typeof entry.serial !== 'string' || !entry.serial ||
                 typeof entry.blackout !== 'boolean' || typeof entry.unmanaged !== 'boolean' ||
                 typeof entry.adaptivePaused !== 'boolean') {
                 throw new Error('Lunar did not report a restorable state for ' + name + '.');
             }
-            return {serial: entry.serial, name: name, blackout: entry.blackout, builtin: Boolean($.CGDisplayIsBuiltin(id)),
+            return {serial: entry.serial, name: name, blackout: entry.blackout, builtin: screen.builtin,
                 unmanaged: entry.unmanaged, adaptivePaused: entry.adaptivePaused};
         });
+    }
+    function lunarManagedPanel(target) {
+        if (!target || !runningLunar()) return null;
+        var entry = lunarDisplays().find(function (display) { return display.active && Number(display.id) === target.displayID; });
+        if (!entry || typeof entry.serial !== 'string' || entry.unmanaged !== false) return null;
+        return {serial: entry.serial, name: target.name};
     }
     function setLunarProperty(target, property, value) {
         var key = property + ':';
@@ -231,9 +266,16 @@ function run(argv) {
         }
         var pending = [];
         var errors = [];
+        var targets = state.targets.slice().reverse();
+        targets.filter(isNative).forEach(function (target) {
+            try {
+                if (!native('on', target)) pending.push(target);
+            } catch (error) { pending.push(target); errors.push(String(error)); }
+        });
+        var lunarTargets = targets.filter(function (target) { return !isNative(target); });
         try {
-            var entries = lunarDisplays();
-            state.targets.slice().reverse().forEach(function (target) {
+            var entries = lunarTargets.length ? lunarDisplays() : [];
+            lunarTargets.forEach(function (target) {
                 var entry = entries.find(function (display) { return display.serial === target.serial; });
                 if (!entry || (!entry.active && entry.blackout && target.method !== 'disconnect')) {
                     pending.push(target);
@@ -254,8 +296,14 @@ function run(argv) {
                 }
             });
         } catch (error) {
-            pending = state.targets;
+            pending = pending.concat(lunarTargets);
             errors.push(String(error));
+        }
+        if (state.nativeLunarTarget) {
+            try {
+                setLunarProperty(state.nativeLunarTarget, 'unmanaged', false);
+                delete state.nativeLunarTarget;
+            } catch (error) { errors.push(String(error)); }
         }
         if (state.resetSingleScreenBlackout) {
             try {
@@ -263,7 +311,7 @@ function run(argv) {
                 delete state.resetSingleScreenBlackout;
             } catch (error) { errors.push(String(error)); }
         }
-        if (pending.length || state.resetSingleScreenBlackout) {
+        if (pending.length || state.resetSingleScreenBlackout || state.nativeLunarTarget) {
             state.targets = pending;
             delete state.restoringPID;
             if (!retryErrors) state.armed = false;
@@ -382,7 +430,10 @@ function run(argv) {
         var current = snapshot();
         if (action === 'toggle') action = current.some(function (target) { return target.blackout; }) ? 'on' : 'off';
         if (action === 'on') {
-            return finishRestore({targets: current.filter(function (target) { return target.blackout; })});
+            return finishRestore({targets: current.filter(function (target) { return target.blackout; }).map(function (target) {
+                if (isNative(target)) target.brightness = 0.5;
+                return target;
+            })});
         }
         if (alive(saved) && current.every(function (target) { return target.blackout; })) {
             return {state: 'off', autoRestore: true};
@@ -395,11 +446,11 @@ function run(argv) {
         if (!current.length) throw new Error('No connected displays were found.');
         // Lunar can clear the built-in BlackOut when the other displays disconnect.
         var targets = current.filter(function (target) { return !target.blackout; }).map(function (target) {
-            target.method = target.builtin ? 'darken' : 'disconnect';
+            if (!isNative(target)) target.method = target.builtin ? 'darken' : 'disconnect';
             return target;
         }).sort(function (a, b) { return Number(a.builtin) - Number(b.builtin); });
         if (!targets.length) return {state: 'off', autoRestore: false};
-        lunar(['power', '--help']);
+        if (targets.some(function (target) { return !isNative(target); })) lunar(['power', '--help']);
 
         // Let the triggering key release finish before recording wake input.
         var deadline = Date.now() + 2000;
@@ -410,12 +461,14 @@ function run(argv) {
         var setupInput = inputCount();
         var pending = saved ? saved.targets : [];
         var restoreTargets = targets.map(function (target) {
-            var prior = pending.find(function (entry) { return entry.serial === target.serial; });
+            var prior = pending.find(function (entry) { return targetKey(entry) === targetKey(target); });
             return prior ? Object.assign({}, prior, {method: target.method}) : target;
         });
         pending.forEach(function (target) {
-            if (!restoreTargets.some(function (entry) { return entry.serial === target.serial; })) restoreTargets.push(target);
+            if (!restoreTargets.some(function (entry) { return targetKey(entry) === targetKey(target); })) restoreTargets.push(target);
         });
+        var nativeBacklight = targets.find(function (target) { return target.method === 'native-brightness'; });
+        var managedPanel = lunarManagedPanel(nativeBacklight);
         var session = {token: ObjC.unwrap($.NSUUID.UUID.UUIDString), armed: false,
             setupPID: $.NSProcessInfo.processInfo.processIdentifier, targets: restoreTargets};
         writeJSON(statePath, session);
@@ -423,19 +476,28 @@ function run(argv) {
             startWatcher(session);
             writeJSON(statePath, session);
             targets.forEach(function (target) {
+                if (isNative(target)) return;
                 if (!target.adaptivePaused) setLunarProperty(target, 'adaptivePaused', true);
                 if (target.unmanaged) setLunarProperty(target, 'unmanaged', false);
             });
-            if (targets.some(function (target) { return target.builtin; }) && !singleScreenBlackout()) {
+            if (targets.some(function (target) { return target.method === 'darken'; }) && !singleScreenBlackout()) {
                 session.resetSingleScreenBlackout = true;
                 writeJSON(statePath, session);
                 singleScreenBlackout(true);
+            }
+            if (managedPanel) {
+                session.nativeLunarTarget = managedPanel;
+                writeJSON(statePath, session);
+                setLunarProperty(managedPanel, 'unmanaged', true);
             }
             if (inputCount() !== setupInput) throw new Error('Input occurred while preparing screen off. Try again after releasing the keys.');
             session.inputCount = setupInput;
             session.armed = true;
             writeJSON(statePath, session);
-            targets.forEach(function (target) { setDisplayPower(target, true); });
+            targets.forEach(function (target) {
+                if (!isNative(target)) { setDisplayPower(target, true); return; }
+                if (!native('off', target)) throw new Error('macOS could not find ' + target.name + ' for screenoff.');
+            });
         } catch (error) {
             try { finishRestore(session); }
             catch (restoreError) { throw new Error(error.message + ' ' + restoreError.message); }

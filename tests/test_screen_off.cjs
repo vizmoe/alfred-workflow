@@ -7,6 +7,7 @@ const { test } = require('node:test');
 const context = { ObjC: { import() {}, bindFunction() {} } };
 const source = fs.readFileSync(path.join(__dirname, '../workflows/screen-off/screen-control.js'), 'utf8');
 vm.runInNewContext(source, context);
+const nativeSource = fs.readFileSync(path.join(__dirname, '../workflows/screen-off/native-display.js'), 'utf8');
 
 const app = '/Applications/Lunar.app/Contents/MacOS/Lunar';
 const helper = '/Applications/Lunar.app/Contents/Helpers/lunarCLI';
@@ -105,4 +106,54 @@ test('an unavailable running app does not fall back to launching the GUI', () =>
     throw new Error('Lunar is not running');
   }), /Lunar is not running/);
   assert.deepEqual(calls, [helper]);
+});
+
+function nativeDisplaySession({ builtin = true } = {}) {
+  const changes = [];
+  const online = new Set(builtin ? [1, 5] : [5]);
+  const native = {
+    ObjC: { import() {}, bindFunction() {}, unwrap: value => value },
+    Ref: () => [],
+    $: {
+      NSScreen: {
+        get screens() {
+          return { js: [...online].map(id => ({ localizedName: String(id), deviceDescription: { objectForKey: () => id } })) };
+        },
+      },
+      NSBundle: { bundleWithPath: () => ({ load: true }) },
+      CGDisplayVendorNumber: () => 12,
+      CGDisplayModelNumber: () => 34,
+      CGDisplaySerialNumber: id => id * 100,
+      CGDisplayUnitNumber: id => id,
+      CGDisplayIsBuiltin: id => Number(id === 1),
+      CGDisplayIsOnline: id => Number(online.has(id)),
+      CGBeginDisplayConfiguration(ref) { ref[0] = {}; return 0; },
+      SLSConfigureDisplayEnabled(config, id, enabled) { Object.assign(config, { id, enabled }); return 0; },
+      CGCompleteDisplayConfiguration({ id, enabled }, scope) {
+        changes.push({ id, enabled, scope });
+        if (enabled) online.add(id);
+        else online.delete(id);
+        return 0;
+      },
+      kCGConfigureForSession: 1,
+    },
+  };
+  vm.runInNewContext(nativeSource, native);
+  return { changes, action: (action, target) => JSON.parse(native.run([action, JSON.stringify(target)])) };
+}
+
+test('native disconnection and recovery use the matching display for this login session', () => {
+  const session = nativeDisplaySession();
+  const target = { displayID: 5, fingerprint: '12:34:500:5', builtin: false };
+  assert.equal(session.action('off', target), true);
+  assert.equal(session.action('on', { ...target, fingerprint: '12:34:900:5' }), false);
+  assert.equal(session.action('on', target), true);
+  assert.deepEqual(session.changes, [{ id: 5, enabled: false, scope: 1 }, { id: 5, enabled: true, scope: 1 }]);
+});
+
+test('native disconnection preserves a built-in display for recovery', () => {
+  const session = nativeDisplaySession({ builtin: false });
+  const target = { displayID: 5, fingerprint: '12:34:500:5', builtin: false };
+  assert.throws(() => session.action('off', target), /built-in display must be online/);
+  assert.deepEqual(session.changes, []);
 });
