@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 128 128">
+  <title>Toggle Display Backlights</title>
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#41516f"/><stop offset="1" stop-color="#182237"/></linearGradient>
+    <linearGradient id="frame" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#edf3fc"/><stop offset="1" stop-color="#9cacbf"/></linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#263954"/><stop offset="1" stop-color="#0d1526"/></linearGradient>
+  </defs>
+  <rect x="7" y="7" width="114" height="114" rx="29" fill="url(#tile)"/>
+  <rect x="7.7" y="7.7" width="112.6" height="112.6" rx="28.3" fill="none" stroke="white" stroke-opacity=".15" stroke-width="1.2"/>
+  <path d="M60 85h8v12h13a2.5 2.5 0 0 1 0 5H47a2.5 2.5 0 0 1 0-5h13z" fill="url(#frame)"/>
+  <rect x="24" y="29" width="80" height="58" rx="7" fill="url(#frame)"/>
+  <rect x="28" y="33" width="72" height="47" rx="3.5" fill="url(#screen)"/>
+  <path d="M75 44a17 17 0 1 1-22 0M64 36v22" stroke="#edf3ff" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <circle cx="64" cy="83.5" r="1" fill="#6b7d94"/>
+</svg>

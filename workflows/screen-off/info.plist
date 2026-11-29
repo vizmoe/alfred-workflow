@@ -1,0 +1,537 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>bundleid</key>
+	<string>moe.viz.screen-off.alfred</string>
+	<key>category</key>
+	<string>Tools</string>
+	<key>connections</key>
+	<dict>
+		<key>173B89FE-186F-503B-AF4A-01C00B0EC813</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>75786FC0-289D-5518-BD2F-C2F62153BD2E</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>1BB613EF-F10E-5534-8424-040FE10B4B12</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>C9196EE3-AC6A-5DDF-B705-6D598A34FBB7</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>2E7C9D1D-1AB3-59BF-9C94-758C71CEC4BA</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>3F753DD0-00DD-5860-B2D3-2BB732089834</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>3F753DD0-00DD-5860-B2D3-2BB732089834</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>1BB613EF-F10E-5534-8424-040FE10B4B12</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>63ED5684-0ED0-5399-8263-8A6FF43E4C88</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>A198A848-2F51-5487-8082-A00C6870D457</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>6F323151-80E1-51CE-A588-28FCCEACAE07</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>A198A848-2F51-5487-8082-A00C6870D457</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>75786FC0-289D-5518-BD2F-C2F62153BD2E</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>1BB613EF-F10E-5534-8424-040FE10B4B12</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>843A69EC-A7EF-595B-BE6E-4C1446F429B0</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>3F753DD0-00DD-5860-B2D3-2BB732089834</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>88AC33BE-2562-5270-AAEF-165B90A9B916</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>75786FC0-289D-5518-BD2F-C2F62153BD2E</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>A17E2C4E-3FED-518B-BF7C-DD56E9DEBF19</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>75786FC0-289D-5518-BD2F-C2F62153BD2E</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>A198A848-2F51-5487-8082-A00C6870D457</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>1BB613EF-F10E-5534-8424-040FE10B4B12</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+	</dict>
+	<key>createdby</key>
+	<string>vizmoe</string>
+	<key>description</key>
+	<string>Blank displays and restore brightness on input, preserving automatic lock and Apple Watch unlock.</string>
+	<key>disabled</key>
+	<false/>
+	<key>name</key>
+	<string>Screen Off</string>
+	<key>objects</key>
+	<array>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>argumenttype</key>
+				<integer>2</integer>
+				<key>keyword</key>
+				<string>screenoff</string>
+				<key>skipuniversalaction</key>
+				<true/>
+				<key>subtext</key>
+				<string>Move the mouse or press a key to restore brightness</string>
+				<key>text</key>
+				<string>Turn Display Backlights Off</string>
+				<key>withspace</key>
+				<false/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.keyword</string>
+			<key>uid</key>
+			<string>6F323151-80E1-51CE-A588-28FCCEACAE07</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>argument</key>
+				<string>off</string>
+				<key>passthroughargument</key>
+				<false/>
+				<key>variables</key>
+				<dict/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.utility.argument</string>
+			<key>uid</key>
+			<string>A198A848-2F51-5487-8082-A00C6870D457</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>availableviaurlhandler</key>
+				<false/>
+				<key>triggerid</key>
+				<string>off</string>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.trigger.external</string>
+			<key>uid</key>
+			<string>63ED5684-0ED0-5399-8263-8A6FF43E4C88</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>argumenttype</key>
+				<integer>2</integer>
+				<key>keyword</key>
+				<string>screenon</string>
+				<key>skipuniversalaction</key>
+				<true/>
+				<key>subtext</key>
+				<string>Restore the brightness saved before screenoff</string>
+				<key>text</key>
+				<string>Restore Display Brightness</string>
+				<key>withspace</key>
+				<false/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.keyword</string>
+			<key>uid</key>
+			<string>2E7C9D1D-1AB3-59BF-9C94-758C71CEC4BA</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>argument</key>
+				<string>on</string>
+				<key>passthroughargument</key>
+				<false/>
+				<key>variables</key>
+				<dict/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.utility.argument</string>
+			<key>uid</key>
+			<string>3F753DD0-00DD-5860-B2D3-2BB732089834</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>lastpathcomponent</key>
+				<false/>
+				<key>onlyshowifquerypopulated</key>
+				<true/>
+				<key>removeextension</key>
+				<false/>
+				<key>text</key>
+				<string>{query}</string>
+				<key>title</key>
+				<string>Screen Off</string>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.output.notification</string>
+			<key>uid</key>
+			<string>C9196EE3-AC6A-5DDF-B705-6D598A34FBB7</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>concurrently</key>
+				<false/>
+				<key>escaping</key>
+				<integer>102</integer>
+				<key>script</key>
+				<string></string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string>run.sh</string>
+				<key>type</key>
+				<integer>8</integer>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.action.script</string>
+			<key>uid</key>
+			<string>1BB613EF-F10E-5534-8424-040FE10B4B12</string>
+			<key>version</key>
+			<integer>2</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>availableviaurlhandler</key>
+				<false/>
+				<key>triggerid</key>
+				<string>on</string>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.trigger.external</string>
+			<key>uid</key>
+			<string>843A69EC-A7EF-595B-BE6E-4C1446F429B0</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>argument</key>
+				<string>toggle</string>
+				<key>passthroughargument</key>
+				<false/>
+				<key>variables</key>
+				<dict/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.utility.argument</string>
+			<key>uid</key>
+			<string>75786FC0-289D-5518-BD2F-C2F62153BD2E</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>argumenttype</key>
+				<integer>2</integer>
+				<key>keyword</key>
+				<string>screentoggle</string>
+				<key>skipuniversalaction</key>
+				<true/>
+				<key>subtext</key>
+				<string>Turn backlights off or restore their saved brightness</string>
+				<key>text</key>
+				<string>Toggle Display Backlights</string>
+				<key>withspace</key>
+				<false/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.keyword</string>
+			<key>uid</key>
+			<string>A17E2C4E-3FED-518B-BF7C-DD56E9DEBF19</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>availableviaurlhandler</key>
+				<false/>
+				<key>triggerid</key>
+				<string>toggle</string>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.trigger.external</string>
+			<key>uid</key>
+			<string>173B89FE-186F-503B-AF4A-01C00B0EC813</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>action</key>
+				<integer>0</integer>
+				<key>argument</key>
+				<integer>0</integer>
+				<key>focusedappvariable</key>
+				<false/>
+				<key>focusedappvariablename</key>
+				<string></string>
+				<key>hotkey</key>
+				<integer>0</integer>
+				<key>hotmod</key>
+				<integer>0</integer>
+				<key>leftcursor</key>
+				<false/>
+				<key>modsmode</key>
+				<integer>0</integer>
+				<key>relatedAppsMode</key>
+				<integer>0</integer>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.trigger.hotkey</string>
+			<key>uid</key>
+			<string>88AC33BE-2562-5270-AAEF-165B90A9B916</string>
+			<key>version</key>
+			<integer>2</integer>
+		</dict>
+	</array>
+	<key>readme</key>
+	<string># Screen Off
+
+Turn display backlights off from Alfred, then move the mouse or press any key to restore the previous brightness. Clicks, scrolling, and modifier keys also restore it. The input continues to the active application, so choose a harmless key if you do not want to type into it.
+
+- `screenoff`: Save the current display states and turn their backlights off.
+- `screenon`: Restore the saved states manually, including as a recovery command.
+- `screentoggle`: Switch between off and restored brightness.
+
+The workflow waits briefly for the Return key or hotkey release to finish before blanking. Continued input during preparation cancels the action. Temporary recovery processes run only for the off session and its cleanup; no login item or persistent service is installed.
+
+## Lunar automatic brightness
+
+When Lunar is running, the workflow saves the automatic-brightness pause setting for each connected display managed by Lunar, then pauses adaptation before turning off the backlights. It waits for an existing built-in brightness transition to finish. If Lunar cannot confirm the pause, the off action is cancelled and the saved settings are restored.
+
+Mouse or keyboard activity, `screenon`, and `screentoggle` restore the saved backlights and each display's previous Lunar pause setting. A display that was already paused remains paused. Once automatic brightness resumes, Lunar may adjust brightness to the current ambient light. Repeating `screenoff` keeps the original restore point.
+
+## Displays and setup
+
+The Mac's built-in display uses native brightness control. External displays require [BetterDisplay](https://betterdisplay.pro/) in `/Applications` or `~/Applications`, with working hardware brightness and backlight control for the monitor and its connection. The VG2481-4K was checked using this method. Other monitors and adapters may not support it. This workflow does not enable DDC or change BetterDisplay's settings for you.
+
+All connected supported displays are controlled together. If a connected display cannot be read, the off action stops before changing any display. A failed write triggers restoration of the saved states. External displays are identified by UUID to avoid restoring brightness to the wrong monitor after a reconnect. A disconnected display's restore point is kept; run `screenon` after reconnecting it.
+
+Double-click `Screen Off.alfredworkflow` to import it into Alfred. If the workflow is already installed, importing is unnecessary. An unassigned Hotkey is available in Alfred Preferences → Workflows → Screen Off. External triggers are `off`, `on`, and `toggle`; use the bundle ID shown in the workflow's details.
+
+## Locking and recovery
+
+This blanks the backlights without requesting macOS display sleep or locking the session. Your normal idle sleep and automatic lock timers still apply. Apple Watch unlock and password requirements remain unchanged. If macOS has locked in the meantime, restoring brightness does not bypass that lock.
+
+The helper checks aggregate input activity counters. It does not read key contents, suppress input, reset the idle timer, or request Input Monitoring access.
+
+If automatic restoration fails, use `screenon`. For the built-in display, the brightness-up key also provides a recovery path. For an external monitor, use BetterDisplay's hardware backlight control or the monitor's own controls. Failed restoration keeps its saved state and records details in `last-error.json` inside this workflow's Alfred data directory.
+
+If the workflow reports that macOS brightness control did not respond, and other apps cannot change brightness, restart macOS before retrying `screenon`. Saved restore points remain available after a timeout.
+
+A temporary supervisor and input watcher monitor each other. If either exits unexpectedly, the surviving process restores the backlights and Lunar settings. An interrupted setup also rolls back. If both processes are forcibly killed, the computer loses power, or Lunar is unavailable during recovery, automatic cleanup cannot be guaranteed. The saved restore point remains available to `screenon`; restart Lunar first if it was closed. Avoid changing Lunar's pause setting manually while a Screen Off session owns it, because restoration uses the setting from before that session.
+
+The built-in backlight interface is a private macOS API; a future system update may affect it. The workflow never falls back to a display sleep or lock command.
+</string>
+	<key>uidata</key>
+	<dict>
+		<key>173B89FE-186F-503B-AF4A-01C00B0EC813</key>
+		<dict>
+			<key>xpos</key>
+			<integer>40</integer>
+			<key>ypos</key>
+			<integer>440</integer>
+		</dict>
+		<key>1BB613EF-F10E-5534-8424-040FE10B4B12</key>
+		<dict>
+			<key>xpos</key>
+			<integer>720</integer>
+			<key>ypos</key>
+			<integer>240</integer>
+		</dict>
+		<key>2E7C9D1D-1AB3-59BF-9C94-758C71CEC4BA</key>
+		<dict>
+			<key>xpos</key>
+			<integer>40</integer>
+			<key>ypos</key>
+			<integer>180</integer>
+		</dict>
+		<key>3F753DD0-00DD-5860-B2D3-2BB732089834</key>
+		<dict>
+			<key>xpos</key>
+			<integer>400</integer>
+			<key>ypos</key>
+			<integer>180</integer>
+		</dict>
+		<key>63ED5684-0ED0-5399-8263-8A6FF43E4C88</key>
+		<dict>
+			<key>xpos</key>
+			<integer>40</integer>
+			<key>ypos</key>
+			<integer>80</integer>
+		</dict>
+		<key>6F323151-80E1-51CE-A588-28FCCEACAE07</key>
+		<dict>
+			<key>xpos</key>
+			<integer>40</integer>
+			<key>ypos</key>
+			<integer>0</integer>
+		</dict>
+		<key>75786FC0-289D-5518-BD2F-C2F62153BD2E</key>
+		<dict>
+			<key>xpos</key>
+			<integer>400</integer>
+			<key>ypos</key>
+			<integer>360</integer>
+		</dict>
+		<key>843A69EC-A7EF-595B-BE6E-4C1446F429B0</key>
+		<dict>
+			<key>xpos</key>
+			<integer>40</integer>
+			<key>ypos</key>
+			<integer>260</integer>
+		</dict>
+		<key>88AC33BE-2562-5270-AAEF-165B90A9B916</key>
+		<dict>
+			<key>xpos</key>
+			<integer>40</integer>
+			<key>ypos</key>
+			<integer>520</integer>
+		</dict>
+		<key>A17E2C4E-3FED-518B-BF7C-DD56E9DEBF19</key>
+		<dict>
+			<key>xpos</key>
+			<integer>40</integer>
+			<key>ypos</key>
+			<integer>360</integer>
+		</dict>
+		<key>A198A848-2F51-5487-8082-A00C6870D457</key>
+		<dict>
+			<key>xpos</key>
+			<integer>400</integer>
+			<key>ypos</key>
+			<integer>0</integer>
+		</dict>
+		<key>C9196EE3-AC6A-5DDF-B705-6D598A34FBB7</key>
+		<dict>
+			<key>xpos</key>
+			<integer>990</integer>
+			<key>ypos</key>
+			<integer>240</integer>
+		</dict>
+	</dict>
+	<key>userconfigurationconfig</key>
+	<array/>
+	<key>version</key>
+	<string>1.2.3</string>
+	<key>webaddress</key>
+	<string></string>
+</dict>
+</plist>
