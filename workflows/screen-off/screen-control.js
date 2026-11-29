@@ -13,9 +13,12 @@ ObjC.bindFunction('getppid', ['int', []]);
 
 function lunarCommand(path, args, exists, execute) {
     var helper = path.replace(/\/MacOS\/[^/]+$/, '/Helpers/lunarCLI');
-    if (helper !== path && exists(helper)) {
-        return execute(helper, ['v1', '--remote'].concat(args), 'Lunar');
+    var hasHelper = helper !== path && exists(helper);
+    if (args[0] === 'power') {
+        if (!hasHelper) throw new Error('Screen Off requires Lunar 7 with the power CLI.');
+        return execute(helper, args, 'Lunar');
     }
+    if (hasHelper) return execute(helper, ['v1', '--remote'].concat(args), 'Lunar');
     return execute(path, ['@', '--remote'].concat(args), 'Lunar');
 }
 
@@ -28,11 +31,7 @@ function run(argv) {
     var environment = $.NSProcessInfo.processInfo.environment;
     var dataDir = ObjC.unwrap(environment.objectForKey('alfred_workflow_data')) ||
         ObjC.unwrap($.NSHomeDirectory()) + '/Library/Application Support/Alfred/Workflow Data/moe.viz.screen-off.alfred';
-    var statePath = dataDir + '/brightness.json';
-    var betterDisplay = '/Applications/BetterDisplay.app/Contents/MacOS/BetterDisplay';
-    if (!fm.fileExistsAtPath(betterDisplay)) {
-        betterDisplay = ObjC.unwrap($.NSHomeDirectory()) + '/Applications/BetterDisplay.app/Contents/MacOS/BetterDisplay';
-    }
+    var statePath = dataDir + '/blackout.json';
 
     function scriptPath() {
         var args = $.NSProcessInfo.processInfo.arguments.js.map(function (x) { return ObjC.unwrap(x); });
@@ -57,23 +56,11 @@ function run(argv) {
     }
     function readState() {
         var state = readJSON(statePath);
-        // Keep the restore point from the original built-in-only workflow,
-        // including when the MacBook lid is currently closed.
-        if (state && !state.version && Number.isFinite(state.brightness) && state.brightness > 0 && state.brightness <= 1) {
-            return {version: 2, armed: false, targets: [{kind: 'native', displayID: state.displayID,
-                name: 'Built-in Display', brightness: state.brightness, backlight: true}]};
-        }
-        if (!state || state.version !== 2 || !Array.isArray(state.targets)) return null;
-        if (!state.targets.every(function (t) {
-            return ['native', 'ddc'].indexOf(t.kind) >= 0 && Number.isFinite(t.brightness) &&
-                t.brightness >= 0 && t.brightness <= 1 && typeof t.backlight === 'boolean' &&
-                (t.kind === 'native' || (typeof t.uuid === 'string' && /^[0-9A-F-]{36}$/i.test(t.uuid)));
-        })) return null;
-        if (state.lunarTargets && (!Array.isArray(state.lunarTargets) ||
-            typeof state.lunarPath !== 'string' || !state.lunarTargets.every(function (t) {
-                return typeof t.serial === 'string' && t.serial.length > 0 &&
-                    typeof t.adaptivePaused === 'boolean';
-            }))) throw new Error('Saved Lunar restore state is invalid. Screen off was cancelled.');
+        if (!state && !fm.fileExistsAtPath(statePath)) return null;
+        if (!state || !Array.isArray(state.targets) || !state.targets.every(function (target) {
+            return typeof target.serial === 'string' && target.serial.length > 0 &&
+                typeof target.adaptivePaused === 'boolean' && typeof target.unmanaged === 'boolean';
+        })) throw new Error('Saved Lunar restore state is invalid. Screen off was cancelled.');
         return state;
     }
     // kCGAnyInputEventType also counts non-input window/system traffic. Track
@@ -117,7 +104,6 @@ function run(argv) {
         } finally { $.close(fd); }
     }
     function command(path, args, label) {
-        label = label || 'BetterDisplay';
         var task = $.NSTask.alloc.init;
         task.launchPath = path;
         task.arguments = $(args);
@@ -157,183 +143,101 @@ function run(argv) {
             remove(errPath);
         }
     }
-    function bd(operation, selector, feature) {
-        if (!fm.fileExistsAtPath(betterDisplay)) throw new Error('BetterDisplay is required for external display backlight control.');
-        return command(betterDisplay, [operation, selector, feature]);
-    }
-    function connected() {
-        return $.NSScreen.screens.js.map(function (screen) {
-            var id = ObjC.unwrap(screen.deviceDescription.objectForKey('NSScreenNumber'));
-            return {displayID: id, kind: $.CGDisplayIsBuiltin(id) ? 'native' : 'ddc', name: ObjC.unwrap(screen.localizedName)};
-        });
-    }
-    function lunar(path, args) {
+    function lunar(args) {
+        var apps = $.NSRunningApplication.runningApplicationsWithBundleIdentifier('fyi.lunar.Lunar');
+        if (!apps.count) throw new Error('Open Lunar, then retry the display action.');
+        var path = ObjC.unwrap(apps.objectAtIndex(0).executableURL.path);
         return lunarCommand(path, args, function (candidate) { return fm.fileExistsAtPath(candidate); }, command);
     }
-    function captureLunar(displays) {
-        var apps = $.NSRunningApplication.runningApplicationsWithBundleIdentifier('fyi.lunar.Lunar');
-        if (!apps.count) return {targets: []};
-        var path = ObjC.unwrap(apps.objectAtIndex(0).executableURL.path);
-        var data;
-        try { data = JSON.parse(lunar(path, ['displays', '--json'])); }
-        catch (error) { throw new Error('Cannot read Lunar state before screen off: ' + error); }
-        var entries = Object.keys(data).map(function (key) { return data[key]; });
-        var targets = entries.filter(function (entry) {
-            return entry.active && displays.some(function (display) { return display.displayID === Number(entry.id); });
-        }).map(function (entry) {
-            if (typeof entry.serial !== 'string' || !entry.serial || typeof entry.adaptivePaused !== 'boolean') {
-                throw new Error('Lunar did not return a restorable pause state. Screen off was cancelled.');
-            }
-            return {serial: entry.serial, name: entry.name, adaptivePaused: entry.adaptivePaused};
-        });
-        return {path: path, targets: targets};
-    }
-    function setLunarPause(path, target, paused) {
-        // --all also restores the saved preference of a disconnected display.
-        var text = lunar(path, ['displays', '--all', target.serial,
-            'adaptivePaused', String(paused)]);
-        var matches = text.match(/adaptivePaused:\s*(true|false)/g) || [];
-        if (matches.length !== 1 || matches[0].replace(/\s/g, '') !== 'adaptivePaused:' + paused) {
-            throw new Error('Cannot verify Lunar pause state for ' + target.name + '. Try screenon.');
+    function lunarDisplays() {
+        try {
+            return Object.values(JSON.parse(lunar(['displays', '--all', '--json'])));
+        } catch (error) {
+            throw new Error('Cannot read Lunar display state: ' + error);
         }
-    }
-    function pauseLunar(state) {
-        (state.lunarTargets || []).forEach(function (target) {
-            setLunarPause(state.lunarPath, target, true);
-        });
-    }
-    function settleNativeBrightness(displays) {
-        var native = displays.filter(function (display) { return display.kind === 'native'; });
-        if (!native.length) return;
-        var previous = native.map(function (display) { return nativeBrightness(display.displayID); });
-        var stableSince = Date.now();
-        var deadline = Date.now() + 10000;
-        while (Date.now() - stableSince < 400) {
-            if (Date.now() > deadline) throw new Error('Brightness is still changing after pausing Lunar. Screen off was cancelled.');
-            delay(0.1);
-            var current = native.map(function (display) { return nativeBrightness(display.displayID); });
-            if (current.some(function (value, index) { return Math.abs(value - previous[index]) > 0.0001; })) stableSince = Date.now();
-            previous = current;
-        }
-    }
-    function identities() {
-        var text = bd('get', '-type=Display', '-identifiers');
-        try { return JSON.parse('[' + text + ']').filter(function (x) { return x.deviceType === 'Display'; }); }
-        catch (_) { throw new Error('Cannot read external display identities from BetterDisplay.'); }
-    }
-    function nativeBrightness(id, value) {
-        var helper = scriptPath().replace(/screen-control\.js$/, 'native-brightness.js');
-        var args = ['-l', 'JavaScript', helper, String(id)];
-        if (value !== undefined) args.push(String(value));
-        var text = command('/usr/bin/osascript', args, 'macOS brightness service');
-        var result;
-        try { result = JSON.parse(text); }
-        catch (_) { throw new Error('Cannot read the built-in display brightness.'); }
-        if (!Number.isFinite(result) || result < 0 || result > 1) {
-            throw new Error('Cannot read the built-in display brightness.');
-        }
-        if (value !== undefined && Math.abs(result - value) > 0.005) {
-            throw new Error('The built-in brightness did not reach its target. Check other brightness apps.');
-        }
-        return result;
     }
     function snapshot() {
-        var displays = connected();
-        if (!displays.length) throw new Error('No connected displays were found.');
-        var external = displays.some(function (x) { return x.kind === 'ddc'; }) ? identities() : [];
-        return displays.map(function (display) {
-            if (display.kind === 'native') {
-                display.brightness = nativeBrightness(display.displayID);
-                display.backlight = display.brightness > 0.0001;
-            } else {
-                var identity = external.find(function (x) { return Number(x.displayID) === display.displayID; });
-                if (!identity || !identity.UUID) throw new Error('BetterDisplay cannot identify ' + display.name + '.');
-                display.uuid = identity.UUID;
-                var selector = '-UUID=' + display.uuid;
-                display.brightness = Number(bd('get', selector, '-hardwareBrightness'));
-                var light = bd('get', selector, '-hardwareBacklight');
-                if (!Number.isFinite(display.brightness) || display.brightness < 0 || display.brightness > 1 || ['on', 'off'].indexOf(light) < 0) {
-                    throw new Error(display.name + ' does not support readable hardware backlight control in BetterDisplay.');
-                }
-                display.backlight = light === 'on';
+        var screens = $.NSScreen.screens.js;
+        if (!screens.length) throw new Error('No connected displays were found.');
+        var entries = lunarDisplays();
+        return screens.map(function (screen) {
+            var id = ObjC.unwrap(screen.deviceDescription.objectForKey('NSScreenNumber'));
+            var name = ObjC.unwrap(screen.localizedName);
+            var entry = entries.find(function (candidate) { return candidate.active && Number(candidate.id) === id; });
+            if (!entry || typeof entry.serial !== 'string' || !entry.serial ||
+                typeof entry.blackout !== 'boolean' || typeof entry.unmanaged !== 'boolean' ||
+                typeof entry.adaptivePaused !== 'boolean') {
+                throw new Error('Lunar did not report a restorable state for ' + name + '.');
             }
-            return display;
+            return {serial: entry.serial, name: name, blackout: entry.blackout,
+                unmanaged: entry.unmanaged, adaptivePaused: entry.adaptivePaused};
         });
     }
-    function sameDisplay(a, b) {
-        return a.kind === b.kind && (a.kind === 'native' || a.uuid === b.uuid);
+    function setLunarProperty(target, property, value) {
+        var key = property + ':';
+        var values = lunar(['displays', '--all', target.serial, property, String(value)])
+            .split('\n').map(function (line) { return line.trim(); })
+            .filter(function (line) { return line.indexOf(key) === 0; });
+        if (values.length !== 1 || values[0] !== key + ' ' + value) {
+            throw new Error('Lunar did not confirm ' + property + ' for ' + target.name + '.');
+        }
     }
-    function setDisplay(target, blank) {
-        if (target.kind === 'native') {
-            nativeBrightness(target.displayID, blank ? 0 : target.brightness);
-        } else {
-            var selector = '-UUID=' + target.uuid;
-            if (!blank) bd('set', selector, '-hardwareBrightness=' + target.brightness);
-            var light = !blank && target.backlight ? 'on' : 'off';
-            bd('set', selector, '-hardwareBacklight=' + light);
-            if (bd('get', selector, '-hardwareBacklight') !== light ||
-                (!blank && Math.abs(Number(bd('get', selector, '-hardwareBrightness')) - target.brightness) > 0.005)) {
-                throw new Error('Cannot verify the backlight state of ' + target.name + '. Try screenon.');
-            }
+    function setBlackOut(target, blackout) {
+        lunar(['power', blackout ? 'off' : 'on', '--method', 'darken', '--display', target.serial]);
+        var entry = lunarDisplays().find(function (display) { return display.serial === target.serial; });
+        if (!entry || entry.blackout !== blackout) {
+            throw new Error('Lunar did not confirm the BlackOut state of ' + target.name + '.');
         }
     }
     function finishRestore(state, retryErrors) {
         if (state.token) {
-            // The watcher must also recover a manual screenon process killed
-            // between restoring backlights and releasing the Lunar pause.
             state.restoringPID = $.NSProcessInfo.processInfo.processIdentifier;
             writeJSON(statePath, state);
         }
-        var present = connected();
-        var external = null;
         var pending = [];
-        var lunarPending = [];
         var errors = [];
-        state.targets.forEach(function (target) {
-            try {
-                var online;
-                if (target.kind === 'native') {
-                    online = present.find(function (x) { return x.kind === 'native'; });
-                } else if (present.some(function (x) { return x.kind === 'ddc'; })) {
-                    if (external === null) external = identities();
-                    var identity = external.find(function (x) { return x.UUID === target.uuid; });
-                    online = identity && present.find(function (x) { return x.displayID === Number(identity.displayID); });
+        try {
+            var entries = lunarDisplays();
+            state.targets.forEach(function (target) {
+                var entry = entries.find(function (display) { return display.serial === target.serial; });
+                if (!entry || (!entry.active && entry.blackout)) {
+                    pending.push(target);
+                    return;
                 }
-                if (!online) { pending.push(target); return; }
-                target.displayID = online.displayID;
-                setDisplay(target, false);
-            } catch (error) { pending.push(target); errors.push(String(error)); }
-        });
-        // Always release our Lunar pause, including after a display write fails.
-        // Restore each recorded boolean; a user-owned pause must remain paused.
-        (state.lunarTargets || []).forEach(function (target) {
-            try { setLunarPause(state.lunarPath, target, target.adaptivePaused); }
-            catch (error) { lunarPending.push(target); errors.push(String(error)); }
-        });
-        if (pending.length || lunarPending.length) {
-            var remaining = {version: 2, armed: false, targets: pending};
-            if (lunarPending.length) {
-                remaining.lunarPath = state.lunarPath;
-                remaining.lunarTargets = lunarPending;
-            }
-            if (errors.length) {
-                remaining.token = state.token;
-                if (retryErrors) {
-                    remaining.armed = true;
-                    remaining.watcherPID = state.watcherPID;
-                    remaining.supervisorPID = state.supervisorPID;
-                    remaining.inputCount = state.inputCount;
+                try {
+                    if (entry.blackout && entry.unmanaged) {
+                        setLunarProperty(target, 'unmanaged', false);
+                        entry.unmanaged = false;
+                    }
+                    if (entry.blackout) setBlackOut(target, false);
+                    if (entry.unmanaged !== target.unmanaged) setLunarProperty(target, 'unmanaged', target.unmanaged);
+                    if (entry.adaptivePaused !== target.adaptivePaused) {
+                        setLunarProperty(target, 'adaptivePaused', target.adaptivePaused);
+                    }
+                } catch (error) {
+                    pending.push(target);
+                    errors.push(String(error));
                 }
-            }
-            writeJSON(statePath, remaining);
+            });
+        } catch (error) {
+            pending = state.targets;
+            errors.push(String(error));
         }
-        else remove(statePath);
+        if (pending.length) {
+            state.targets = pending;
+            delete state.restoringPID;
+            if (!retryErrors) state.armed = false;
+            if (!errors.length) delete state.token;
+            writeJSON(statePath, state);
+        } else {
+            remove(statePath);
+        }
         if (errors.length) {
             writeJSON(dataDir + '/last-error.json', {time: new Date().toISOString(), errors: errors});
             throw new Error(errors.join(' '));
         }
         remove(dataDir + '/last-error.json');
-        return {state: 'restored', autoRestore: false, pendingDisplays: pending.map(function (x) { return x.name; })};
+        return {state: 'restored', autoRestore: false, pendingDisplays: pending.map(function (target) { return target.name; })};
     }
     function startWatcher(state) {
         var script = scriptPath();
@@ -430,71 +334,60 @@ function run(argv) {
     return JSON.stringify(withLock(function () {
         var saved = readState();
         if (action === 'toggle' && alive(saved)) action = 'on';
-        // Restoring saved targets must not depend on unrelated display support.
         if (action === 'on' && saved) return finishRestore(saved);
-        // An interrupted session must give back its Lunar state before taking
-        // another snapshot; otherwise true would overwrite the original false.
-        if (saved && !alive(saved) && saved.lunarTargets && saved.lunarTargets.length) {
+        if (saved && !alive(saved)) {
             finishRestore(saved);
             saved = readState();
         }
         var current = snapshot();
-        if (action === 'toggle') action = current.some(function (x) { return !x.backlight; }) ? 'on' : 'off';
+        if (action === 'toggle') action = current.some(function (target) { return target.blackout; }) ? 'on' : 'off';
         if (action === 'on') {
-            var fallback = current.filter(function (x) { return !x.backlight; });
-            fallback.forEach(function (x) {
-                x.backlight = true;
-                if (x.kind === 'native' && x.brightness <= 0.0001) x.brightness = 0.5;
-            });
-            return finishRestore({targets: fallback});
+            return finishRestore({targets: current.filter(function (target) { return target.blackout; })});
         }
-        if (alive(saved) && current.every(function (x) { return !x.backlight; })) {
+        if (alive(saved) && current.every(function (target) { return target.blackout; })) {
             return {state: 'off', autoRestore: true};
         }
         if (alive(saved)) {
-            // A repeated off after an external brightness change still ends the
-            // old lease first, preserving its original Lunar pause snapshot.
             finishRestore(saved);
             saved = readState();
             current = snapshot();
         }
-        var targets = current.map(function (target) {
-            var prior = saved && saved.targets.find(function (x) { return sameDisplay(x, target); });
-            return !target.backlight && prior ? prior : target;
-        });
-        if (saved) saved.targets.forEach(function (target) {
-            if (!targets.some(function (x) { return sameDisplay(x, target); })) targets.push(target);
-        });
-        // Let the Return/hotkey release finish before capturing the baseline.
-        // Continued typing cancels rather than silently swallowing wake input.
+        var targets = current.filter(function (target) { return !target.blackout; });
+        if (!targets.length) return {state: 'off', autoRestore: false};
+        lunar(['power', '--help']);
+
+        // Let the triggering key release finish before recording wake input.
         var deadline = Date.now() + 2000;
         while (inputIdleTime() < 0.35) {
             if (Date.now() > deadline) throw new Error('Input is still active. Release the keys and try screenoff again.');
             delay(0.05);
         }
         var setupInput = inputCount();
-        var lunar = captureLunar(current);
-        var session = {version: 2, token: ObjC.unwrap($.NSUUID.UUID.UUIDString), armed: false,
-            setupPID: $.NSProcessInfo.processInfo.processIdentifier, targets: targets};
-        if (lunar.targets.length) {
-            session.lunarPath = lunar.path;
-            session.lunarTargets = lunar.targets;
-        }
-        // Write the original state and start crash recovery before changing
-        // any Lunar preference or display. This is the rollback journal.
+        var pending = saved ? saved.targets : [];
+        var restoreTargets = targets.map(function (target) {
+            return pending.find(function (prior) { return prior.serial === target.serial; }) || target;
+        });
+        pending.forEach(function (target) {
+            if (!restoreTargets.some(function (entry) { return entry.serial === target.serial; })) restoreTargets.push(target);
+        });
+        var session = {token: ObjC.unwrap($.NSUUID.UUID.UUIDString), armed: false,
+            setupPID: $.NSProcessInfo.processInfo.processIdentifier, targets: restoreTargets};
         writeJSON(statePath, session);
         try {
             startWatcher(session);
             writeJSON(statePath, session);
-            pauseLunar(session);
-            if (lunar.targets.length) settleNativeBrightness(current);
+            targets.forEach(function (target) {
+                if (!target.adaptivePaused) setLunarProperty(target, 'adaptivePaused', true);
+                if (target.unmanaged) setLunarProperty(target, 'unmanaged', false);
+            });
             if (inputCount() !== setupInput) throw new Error('Input occurred while preparing screen off. Try again after releasing the keys.');
-            session.inputCount = inputCount();
+            session.inputCount = setupInput;
             session.armed = true;
             writeJSON(statePath, session);
-            current.forEach(function (target) { setDisplay(target, true); });
+            targets.forEach(function (target) { setBlackOut(target, true); });
         } catch (error) {
-            finishRestore(session);
+            try { finishRestore(session); }
+            catch (restoreError) { throw new Error(error.message + ' ' + restoreError.message); }
             throw error;
         }
         return {state: 'off', autoRestore: true};

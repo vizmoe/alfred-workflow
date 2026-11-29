@@ -30,6 +30,22 @@ test('Lunar 7 reads use the dedicated helper and the classic response format', (
   assert.deepEqual(command.calls, [{ executable: helper, args: ['v1', '--remote', 'displays', '--json'], label: 'Lunar' }]);
 });
 
+test('Lunar Darken uses the modern power command on the selected display', () => {
+  const command = record(candidate => candidate === helper);
+  command.run(['power', 'off', '--method', 'darken', '--display', 'saved-display-serial']);
+  assert.deepEqual(command.calls, [{
+    executable: helper,
+    args: ['power', 'off', '--method', 'darken', '--display', 'saved-display-serial'],
+    label: 'Lunar',
+  }]);
+});
+
+test('Darken reports an unsupported Lunar version without starting the app', () => {
+  const command = record(() => false);
+  assert.throws(() => command.run(['power', 'off']), /requires Lunar 7/);
+  assert.deepEqual(command.calls, []);
+});
+
 test('a saved main-app path restores pause state through the new helper after upgrading Lunar', () => {
   const command = record(candidate => candidate === helper);
   command.run(['displays', '--all', 'saved-display-serial', 'adaptivePaused', 'false']);
