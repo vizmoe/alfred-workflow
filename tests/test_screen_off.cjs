@@ -46,6 +46,42 @@ test('Darken reports an unsupported Lunar version without starting the app', () 
   assert.deepEqual(command.calls, []);
 });
 
+test('single-screen BlackOut settings use the modern Lunar CLI', () => {
+  const command = record(candidate => candidate === helper);
+  const args = ['settings', 'get', 'allowBlackOutOnSingleScreen', '--json'];
+  command.run(args);
+  assert.deepEqual(command.calls[0], { executable: helper, args, label: 'Lunar' });
+});
+
+test('external display power commands disconnect and reconnect the saved Lunar display', () => {
+  const target = { serial: 'saved-display-serial', method: 'disconnect' };
+  const command = record(candidate => candidate === helper);
+  command.run(context.displayPowerArgs(target, true));
+  command.run(context.displayPowerArgs(target, false));
+  assert.deepEqual(command.calls.map(call => call.args), [
+    ['power', 'off', '--method', 'disconnect', '--display', target.serial, '--force'],
+    ['power', 'on', '--method', 'disconnect', '--display', target.serial],
+  ]);
+});
+
+test('a Darken session saved by an older workflow still restores with Darken', () => {
+  const target = { serial: 'saved-display-serial' };
+  assert.deepEqual(Array.from(context.displayPowerArgs(target, false)),
+    ['power', 'on', '--method', 'darken', '--display', target.serial]);
+});
+
+test('a disconnected display is off even when Lunar reports BlackOut false', () => {
+  const target = { method: 'disconnect' };
+  const offline = { id: 5, active: false, blackout: false };
+  const online = { id: 5, active: true, blackout: false };
+  assert.equal(context.displayPowerReached(target, offline, true, () => false), true);
+  assert.equal(context.displayPowerReached(target, online, true, () => false), false);
+  assert.equal(context.displayPowerReached(target, offline, true, () => true), false);
+  assert.equal(context.displayPowerReached(target, offline, false, () => false), false);
+  assert.equal(context.displayPowerReached(target, online, false, () => false), false);
+  assert.equal(context.displayPowerReached(target, online, false, () => true), true);
+});
+
 test('a saved main-app path restores pause state through the new helper after upgrading Lunar', () => {
   const command = record(candidate => candidate === helper);
   command.run(['displays', '--all', 'saved-display-serial', 'adaptivePaused', 'false']);
