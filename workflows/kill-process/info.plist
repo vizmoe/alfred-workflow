@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>bundleid</key>
+	<string>moe.viz.kill-process.alfred</string>
+	<key>category</key>
+	<string>Tools</string>
+	<key>connections</key>
+	<dict>
+		<key>6EFCE174-A124-0C29-C5B1-5786133EE4B2</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>4FFFAF01-32CD-E641-0682-F805B58C1538</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+	</dict>
+	<key>createdby</key>
+	<string>vizmoe</string>
+	<key>description</key>
+	<string>Find, sort, and terminate running processes.</string>
+	<key>disabled</key>
+	<false/>
+	<key>name</key>
+	<string>Kill Process</string>
+	<key>objects</key>
+	<array>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>alfredfiltersresults</key>
+				<false/>
+				<key>alfredfiltersresultsmatchmode</key>
+				<integer>0</integer>
+				<key>argumenttreatemptyqueryasnil</key>
+				<false/>
+				<key>argumenttrimmode</key>
+				<integer>0</integer>
+				<key>argumenttype</key>
+				<integer>1</integer>
+				<key>escaping</key>
+				<integer>0</integer>
+				<key>keyword</key>
+				<string>{var:keyword}</string>
+				<key>queuedelaycustom</key>
+				<integer>3</integer>
+				<key>queuedelayimmediatelyinitially</key>
+				<true/>
+				<key>queuedelaymode</key>
+				<integer>0</integer>
+				<key>queuemode</key>
+				<integer>1</integer>
+				<key>runningsubtext</key>
+				<string>Loading...</string>
+				<key>script</key>
+				<string></string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string>filter.sh</string>
+				<key>subtext</key>
+				<string>Search running processes; prefix with cpu to sort by CPU</string>
+				<key>title</key>
+				<string>Kill Process</string>
+				<key>type</key>
+				<integer>8</integer>
+				<key>withspace</key>
+				<false/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.scriptfilter</string>
+			<key>uid</key>
+			<string>6EFCE174-A124-0C29-C5B1-5786133EE4B2</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>concurrently</key>
+				<false/>
+				<key>escaping</key>
+				<integer>102</integer>
+				<key>script</key>
+				<string></string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string>action.sh</string>
+				<key>type</key>
+				<integer>8</integer>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.action.script</string>
+			<key>uid</key>
+			<string>4FFFAF01-32CD-E641-0682-F805B58C1538</string>
+			<key>version</key>
+			<integer>2</integer>
+		</dict>
+	</array>
+	<key>readme</key>
+	<string>## Usage
+
+Type `kill` to list running processes, refreshed every 2 seconds while keeping your selected process highlighted. Add a search term to filter the list, or prefix with `cpu` / `mem` to override the default sort order.
+
+- Return: Terminate the selected process with SIGTERM.
+- Command-Return: Force quit with SIGKILL.
+- Option-Return: Terminate all processes with the same name.
+- Control-Return: Restart the process when a launch path is available.
+- Shift-Return: Copy the process path.
+
+Unassigned modifier combinations are disabled via Alfred 6 `strictmods` to avoid accidental termination. Configure the keyword and default sort order in **Configure Workflow…**.
+
+Adapted from the Raycast community extension `kill-process`.</string>
+	<key>uidata</key>
+	<dict>
+		<key>4FFFAF01-32CD-E641-0682-F805B58C1538</key>
+		<dict>
+			<key>xpos</key>
+			<real>420.0</real>
+			<key>ypos</key>
+			<real>120.0</real>
+		</dict>
+		<key>6EFCE174-A124-0C29-C5B1-5786133EE4B2</key>
+		<dict>
+			<key>xpos</key>
+			<real>120.0</real>
+			<key>ypos</key>
+			<real>120.0</real>
+		</dict>
+	</dict>
+	<key>userconfigurationconfig</key>
+	<array>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string>kill</string>
+				<key>placeholder</key>
+				<string>kill</string>
+				<key>required</key>
+				<true/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string>Keyword to list and terminate running processes.</string>
+			<key>label</key>
+			<string>Keyword</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>keyword</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string>memory</string>
+				<key>pairs</key>
+				<array>
+					<array>
+						<string>Memory Usage</string>
+						<string>memory</string>
+					</array>
+					<array>
+						<string>CPU Usage</string>
+						<string>cpu</string>
+					</array>
+				</array>
+			</dict>
+			<key>description</key>
+			<string>Default sort order when neither cpu nor mem is prefixed.</string>
+			<key>label</key>
+			<string>Default Sort</string>
+			<key>type</key>
+			<string>popupbutton</string>
+			<key>variable</key>
+			<string>default_sort</string>
+		</dict>
+	</array>
+	<key>version</key>
+	<string>1.1.0</string>
+	<key>webaddress</key>
+	<string>https://github.com/raycast/extensions/tree/b2293b093846d374e0b703c832787dd2015800b3/extensions/kill-process/</string>
+</dict>
+</plist>

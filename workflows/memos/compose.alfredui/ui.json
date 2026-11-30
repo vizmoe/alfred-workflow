@@ -1,0 +1,89 @@
+{
+  "bundleid": "moe.viz.memos.alfred.compose",
+  "iconpath": "../icon.png",
+  "variablesconfig": {
+    "memo_initial_text": { "src": "args[0]" },
+    "MEMOS_VISIBILITY": { "src": "variable", "default": "PRIVATE" }
+  },
+  "window": {
+    "title": "New Memo",
+    "size": { "width": 640, "height": 380 },
+    "padding": 12,
+    "root": {
+      "shortcuts": [
+        {
+          "shortcut": "⌘↩",
+          "action": {
+            "type": "json",
+            "variables": {
+              "memo_text": "{value:memo_input.text}",
+              "memo_vis": "{value:memo_visibility.selected.value}"
+            },
+            "src": {
+              "finish": {
+                "args": "{var:memo_text}",
+                "variables": { "MEMOS_VISIBILITY": "{var:memo_vis}" }
+              }
+            }
+          }
+        }
+      ],
+      "type": "view",
+      "layout": "border",
+      "spacing": 10,
+      "components": [
+        {
+          "constraints": { "region": "centre" },
+          "id": "memo_input",
+          "type": "textarea",
+          "focus": true,
+          "bordertype": "bezel",
+          "textinsets": { "horizontal": 8, "vertical": 8 },
+          "text": "{var:memo_initial_text}"
+        },
+        {
+          "constraints": { "region": "bottom" },
+          "type": "view",
+          "layout": "border",
+          "components": [
+            {
+              "constraints": { "region": "left" },
+              "id": "memo_visibility",
+              "type": "picker",
+              "selected": "{var:MEMOS_VISIBILITY}",
+              "items": [
+                { "text": "Private", "value": "PRIVATE" },
+                { "text": "Protected", "value": "PROTECTED" },
+                { "text": "Public", "value": "PUBLIC" }
+              ]
+            },
+            {
+              "constraints": { "region": "right" },
+              "type": "button",
+              "text": "Save Memo",
+              "shortcut": "⌘S",
+              "events": [
+                {
+                  "triggers": "actioned",
+                  "action": {
+                    "type": "json",
+                    "variables": {
+                      "memo_text": "{value:memo_input.text}",
+                      "memo_vis": "{value:memo_visibility.selected.value}"
+                    },
+                    "src": {
+                      "finish": {
+                        "args": "{var:memo_text}",
+                        "variables": { "MEMOS_VISIBILITY": "{var:memo_vis}" }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

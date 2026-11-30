@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 64 64" role="img">
+<title>Flatten workspace: nested window groups become siblings</title>
+<rect x="1" y="1" width="62" height="62" rx="14" fill="#17212E" stroke="#46566B" stroke-width="1.5"/>
+<rect x="9" y="10" width="15" height="14" rx="2" fill="#9CB8CE"/>
+<rect x="28" y="9" width="27" height="16" rx="3" fill="#0D151F" stroke="#FFD17C" stroke-width="2"/>
+<rect x="32" y="13" width="7" height="8" rx="1" fill="#9CB8CE"/>
+<rect x="43" y="13" width="7" height="8" rx="1" fill="#9CB8CE"/>
+<path d="M32 29 V36 M27 32 L32 37 L37 32" fill="none" stroke="#FFD17C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="9" y="43" width="13" height="12" rx="2" fill="#FFD17C"/>
+<rect x="26" y="43" width="13" height="12" rx="2" fill="#FFD17C"/>
+<rect x="43" y="43" width="13" height="12" rx="2" fill="#FFD17C"/>
+</svg>

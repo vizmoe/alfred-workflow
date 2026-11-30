@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 128 128">
+  <title>Capture Active Window</title>
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2=".8" y2="1">
+      <stop stop-color="#416fff"/><stop offset="1" stop-color="#163ed8"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="28" fill="url(#tile)" stroke="#97b4ff" stroke-opacity=".45" stroke-width="1.5"/>
+  <g fill="none" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="30" y="34" width="68" height="60" rx="7"/><path d="M30 48h68"/><circle cx="39" cy="41" r="1.5" fill="white" stroke="none"/><rect x="44" y="59" width="40" height="24" rx="3" fill="white" fill-opacity=".2"/><path d="M57 71h14m-7-7v14"/>
+  </g>
+</svg>

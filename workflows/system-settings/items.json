@@ -1,0 +1,2409 @@
+{
+  "cache": {
+    "seconds": 86400
+  },
+  "strictmods": true,
+  "iconresize": "fit",
+  "items": [
+    {
+      "uid": "about",
+      "title": "About",
+      "subtitle": "System Settings → General → About",
+      "arg": "x-apple.systempreferences:com.apple.SystemProfiler.AboutExtension",
+      "valid": true,
+      "match": "About about System Settings → General → About",
+      "autocomplete": "About",
+      "icon": {
+        "path": "35325F14-3A02-48C2-8193-76B67651119B.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.SystemProfiler.AboutExtension",
+        "largetype": "System Settings → General → About"
+      }
+    },
+    {
+      "uid": "accessibility",
+      "title": "Accessibility",
+      "subtitle": "System Settings → Accessibility",
+      "arg": "x-apple.systempreferences:com.apple.Accessibility-Settings.extension",
+      "valid": true,
+      "match": "Accessibility accessibility Accessibility System Settings → Accessibility",
+      "autocomplete": "Accessibility",
+      "icon": {
+        "path": "B7B9D159-E1DE-4C44-B7A9-8C7577CD5DBE.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Accessibility-Settings.extension",
+        "largetype": "System Settings → Accessibility"
+      }
+    },
+    {
+      "uid": "airdrop",
+      "title": "AirDrop & Continuity",
+      "subtitle": "System Settings → General → AirDrop & Continuity",
+      "arg": "x-apple.systempreferences:com.apple.AirDrop-Handoff-Settings.extension",
+      "valid": true,
+      "match": "AirDrop & Continuity airdrop handoff continuity AirDrop & Handoff System Settings → General → AirDrop & Continuity",
+      "autocomplete": "AirDrop & Continuity",
+      "icon": {
+        "path": "55D2217C-FA9F-4BB3-9BEC-E9933DFFF9F5.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.AirDrop-Handoff-Settings.extension",
+        "largetype": "System Settings → General → AirDrop & Continuity"
+      }
+    },
+    {
+      "uid": "appearance",
+      "title": "Appearance",
+      "subtitle": "System Settings → Appearance",
+      "arg": "x-apple.systempreferences:com.apple.Appearance-Settings.extension",
+      "valid": true,
+      "match": "Appearance appearance System Settings → Appearance",
+      "autocomplete": "Appearance",
+      "icon": {
+        "path": "354F777D-BBCC-4FB8-BA07-1F9C33490800.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Appearance-Settings.extension",
+        "largetype": "System Settings → Appearance"
+      }
+    },
+    {
+      "uid": "appleid",
+      "title": "Apple Account",
+      "subtitle": "System Settings → Apple Account",
+      "arg": "x-apple.systempreferences:com.apple.systempreferences.AppleIDSettings",
+      "valid": true,
+      "match": "Apple Account appleid apple account apple id Apple ID System Settings → Apple Account",
+      "autocomplete": "Apple Account",
+      "icon": {
+        "path": "10BB0E7F-7A7B-47CA-B6BF-A2E88447DBDA.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.systempreferences.AppleIDSettings",
+        "largetype": "System Settings → Apple Account"
+      }
+    },
+    {
+      "uid": "battery",
+      "title": "Battery",
+      "subtitle": "System Settings → Battery",
+      "arg": "x-apple.systempreferences:com.apple.Battery-Settings.extension",
+      "valid": true,
+      "match": "Battery battery Battery System Settings → Battery",
+      "autocomplete": "Battery",
+      "icon": {
+        "path": "596333A1-85AF-425D-9B53-F8B3DD44C701.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Battery-Settings.extension",
+        "largetype": "System Settings → Battery"
+      }
+    },
+    {
+      "uid": "bluetooth",
+      "title": "Bluetooth",
+      "subtitle": "System Settings → Bluetooth",
+      "arg": "x-apple.systempreferences:com.apple.BluetoothSettings",
+      "valid": true,
+      "match": "Bluetooth bluetooth System Settings → Bluetooth",
+      "autocomplete": "Bluetooth",
+      "icon": {
+        "path": "98B79881-C483-4E18-B1F2-21BDAFB920AA.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.BluetoothSettings",
+        "largetype": "System Settings → Bluetooth"
+      }
+    },
+    {
+      "uid": "control-centre",
+      "title": "Menu Bar",
+      "subtitle": "System Settings → Menu Bar",
+      "arg": "x-apple.systempreferences:com.apple.ControlCenter-Settings.extension",
+      "valid": true,
+      "match": "Menu Bar control centre menu bar control center Control Centre menu icons clock menubar System Settings → Menu Bar",
+      "autocomplete": "Menu Bar",
+      "icon": {
+        "path": "61A9FAE2-8E37-46E6-A135-95CE170C8204.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.ControlCenter-Settings.extension",
+        "largetype": "System Settings → Menu Bar"
+      }
+    },
+    {
+      "uid": "date",
+      "title": "Date & Time",
+      "subtitle": "System Settings → General → Date & Time",
+      "arg": "x-apple.systempreferences:com.apple.Date-Time-Settings.extension",
+      "valid": true,
+      "match": "Date & Time date time Date & Time System Settings → General → Date & Time",
+      "autocomplete": "Date & Time",
+      "icon": {
+        "path": "35DB0201-99C4-495D-BDFF-165691C694EE.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Date-Time-Settings.extension",
+        "largetype": "System Settings → General → Date & Time"
+      }
+    },
+    {
+      "uid": "desktop",
+      "title": "Desktop & Dock",
+      "subtitle": "System Settings → Desktop & Dock",
+      "arg": "x-apple.systempreferences:com.apple.Desktop-Settings.extension",
+      "valid": true,
+      "match": "Desktop & Dock desktop dock System Settings → Desktop & Dock",
+      "autocomplete": "Desktop & Dock",
+      "icon": {
+        "path": "EA53A7BA-07DA-4429-8B26-5002562C3AF9.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Desktop-Settings.extension",
+        "largetype": "System Settings → Desktop & Dock"
+      }
+    },
+    {
+      "uid": "displays",
+      "title": "Displays",
+      "subtitle": "System Settings → Displays",
+      "arg": "x-apple.systempreferences:com.apple.Displays-Settings.extension",
+      "valid": true,
+      "match": "Displays displays System Settings → Displays",
+      "autocomplete": "Displays",
+      "icon": {
+        "path": "75E7AEB3-32A3-4654-812F-AA40D6A56427.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Displays-Settings.extension",
+        "largetype": "System Settings → Displays"
+      }
+    },
+    {
+      "uid": "extensions",
+      "title": "Extensions",
+      "subtitle": "System Settings → General → Login Items & Extensions → Extensions",
+      "arg": "x-apple.systempreferences:com.apple.LoginItems-Settings.extension?ExtensionItems",
+      "valid": true,
+      "match": "Extensions extensions Extensions System Settings → General → Login Items & Extensions → Extensions",
+      "autocomplete": "Extensions",
+      "icon": {
+        "path": "A86C58CA-97B6-4C26-B2D0-4F9DAC129FE4.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.LoginItems-Settings.extension?ExtensionItems",
+        "largetype": "System Settings → General → Login Items & Extensions → Extensions"
+      }
+    },
+    {
+      "uid": "family",
+      "title": "Family",
+      "subtitle": "System Settings → Family",
+      "arg": "x-apple.systempreferences:com.apple.Family-Settings.extension",
+      "valid": true,
+      "match": "Family family Family System Settings → Family",
+      "autocomplete": "Family",
+      "icon": {
+        "path": "2D4E769A-79E7-45F8-8541-475DBB9BC514.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Family-Settings.extension",
+        "largetype": "System Settings → Family"
+      }
+    },
+    {
+      "uid": "focus",
+      "title": "Focus",
+      "subtitle": "System Settings → Focus",
+      "arg": "x-apple.systempreferences:com.apple.Focus-Settings.extension",
+      "valid": true,
+      "match": "Focus focus System Settings → Focus",
+      "autocomplete": "Focus",
+      "icon": {
+        "path": "CE6F2E60-0B14-4A59-9089-2EED137CDDC9.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Focus-Settings.extension",
+        "largetype": "System Settings → Focus"
+      }
+    },
+    {
+      "uid": "general",
+      "title": "General",
+      "subtitle": "System Settings → General",
+      "arg": "x-apple.systempreferences:com.apple.systempreferences.GeneralSettings",
+      "valid": true,
+      "match": "General general System Settings → General",
+      "autocomplete": "General",
+      "icon": {
+        "path": "EC2F7B52-566A-4DD8-BC3A-3D15153C540D.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.systempreferences.GeneralSettings",
+        "largetype": "System Settings → General"
+      }
+    },
+    {
+      "uid": "game-centre",
+      "title": "Game Center",
+      "subtitle": "System Settings → Game Center",
+      "arg": "x-apple.systempreferences:com.apple.Game-Center-Settings.extension",
+      "valid": true,
+      "match": "Game Center game centre game center Game Centre System Settings → Game Center",
+      "autocomplete": "Game Center",
+      "icon": {
+        "path": "B2AE61F2-C9A8-4664-BDE2-1039857F20CB.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Game-Center-Settings.extension",
+        "largetype": "System Settings → Game Center"
+      }
+    },
+    {
+      "uid": "game-controllers",
+      "title": "Game Controllers",
+      "subtitle": "System Settings → Game Controllers",
+      "arg": "x-apple.systempreferences:com.apple.Game-Controller-Settings.extension",
+      "valid": true,
+      "match": "Game Controllers game controllers System Settings → Game Controllers",
+      "autocomplete": "Game Controllers",
+      "icon": {
+        "path": "EE309342-D86A-4A30-8A1B-151AED4891AE.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Game-Controller-Settings.extension",
+        "largetype": "System Settings → Game Controllers"
+      }
+    },
+    {
+      "uid": "icloud",
+      "title": "iCloud",
+      "subtitle": "System Settings → iCloud",
+      "arg": "x-apple.systempreferences:com.apple.systempreferences.AppleIDSettings?iCloud",
+      "valid": true,
+      "match": "iCloud icloud iCloud System Settings → iCloud",
+      "autocomplete": "iCloud",
+      "icon": {
+        "path": "547737F2-57EC-406C-B04D-8F482318EB66.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.systempreferences.AppleIDSettings?iCloud",
+        "largetype": "System Settings → iCloud"
+      }
+    },
+    {
+      "uid": "internet-accounts",
+      "title": "Internet Accounts",
+      "subtitle": "System Settings → Internet Accounts",
+      "arg": "x-apple.systempreferences:com.apple.Internet-Accounts-Settings.extension",
+      "valid": true,
+      "match": "Internet Accounts internet accounts System Settings → Internet Accounts",
+      "autocomplete": "Internet Accounts",
+      "icon": {
+        "path": "843B7B23-A1DD-4CB9-9401-EFF0D0038B2F.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Internet-Accounts-Settings.extension",
+        "largetype": "System Settings → Internet Accounts"
+      }
+    },
+    {
+      "uid": "keyboard",
+      "title": "Keyboard",
+      "subtitle": "System Settings → Keyboard",
+      "arg": "x-apple.systempreferences:com.apple.Keyboard-Settings.extension",
+      "valid": true,
+      "match": "Keyboard keyboard System Settings → Keyboard",
+      "autocomplete": "Keyboard",
+      "icon": {
+        "path": "C3A62EE5-CC39-4509-8D4B-77BDC6C34961.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Keyboard-Settings.extension",
+        "largetype": "System Settings → Keyboard"
+      }
+    },
+    {
+      "uid": "language",
+      "title": "Language & Region",
+      "subtitle": "System Settings → General → Language & Region",
+      "arg": "x-apple.systempreferences:com.apple.Localization-Settings.extension",
+      "valid": true,
+      "match": "Language & Region language region System Settings → General → Language & Region",
+      "autocomplete": "Language & Region",
+      "icon": {
+        "path": "3A9BB8B2-8264-4D58-96D8-CB947F8EB2F1.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Localization-Settings.extension",
+        "largetype": "System Settings → General → Language & Region"
+      }
+    },
+    {
+      "uid": "lock-screen",
+      "title": "Lock Screen",
+      "subtitle": "System Settings → Lock Screen",
+      "arg": "x-apple.systempreferences:com.apple.Lock-Screen-Settings.extension",
+      "valid": true,
+      "match": "Lock Screen lock screen System Settings → Lock Screen",
+      "autocomplete": "Lock Screen",
+      "icon": {
+        "path": "5C30707B-B5FD-4FB9-BFE1-70B378C691F6.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Lock-Screen-Settings.extension",
+        "largetype": "System Settings → Lock Screen"
+      }
+    },
+    {
+      "uid": "login-items",
+      "title": "Login Items & Extensions",
+      "subtitle": "System Settings → General → Login Items & Extensions",
+      "arg": "x-apple.systempreferences:com.apple.LoginItems-Settings.extension",
+      "valid": true,
+      "match": "Login Items & Extensions login items Login Items System Settings → General → Login Items & Extensions",
+      "autocomplete": "Login Items & Extensions",
+      "icon": {
+        "path": "4184F0E9-B4CF-4A6F-AD11-864009D6A8B5.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.LoginItems-Settings.extension",
+        "largetype": "System Settings → General → Login Items & Extensions"
+      }
+    },
+    {
+      "uid": "mouse",
+      "title": "Mouse",
+      "subtitle": "System Settings → Mouse",
+      "arg": "x-apple.systempreferences:com.apple.Mouse-Settings.extension",
+      "valid": true,
+      "match": "Mouse mouse System Settings → Mouse",
+      "autocomplete": "Mouse",
+      "icon": {
+        "path": "0FE978FA-DA25-4DD4-95F6-72F1FF0A81D3.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Mouse-Settings.extension",
+        "largetype": "System Settings → Mouse"
+      }
+    },
+    {
+      "uid": "network",
+      "title": "Network",
+      "subtitle": "System Settings → Network",
+      "arg": "x-apple.systempreferences:com.apple.Network-Settings.extension",
+      "valid": true,
+      "match": "Network network dns proxy proxies tcp ip ipv4 ipv6 virtual interfaces System Settings → Network",
+      "autocomplete": "Network",
+      "icon": {
+        "path": "753E9EF2-1E25-4B02-BD3C-E3BD78988871.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Network-Settings.extension",
+        "largetype": "System Settings → Network"
+      }
+    },
+    {
+      "uid": "notifications",
+      "title": "Notifications",
+      "subtitle": "System Settings → Notifications",
+      "arg": "x-apple.systempreferences:com.apple.Notifications-Settings.extension",
+      "valid": true,
+      "match": "Notifications notifications Notifications System Settings → Notifications",
+      "autocomplete": "Notifications",
+      "icon": {
+        "path": "A1DB4053-BABB-4A4E-88B3-294D84AB3FCE.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Notifications-Settings.extension",
+        "largetype": "System Settings → Notifications"
+      }
+    },
+    {
+      "uid": "passwords",
+      "title": "AutoFill & Passwords",
+      "subtitle": "System Settings → General → AutoFill & Passwords",
+      "arg": "x-apple.systempreferences:com.apple.Passwords-Settings.extension",
+      "valid": true,
+      "match": "AutoFill & Passwords passwords autofill Passwords System Settings → General → AutoFill & Passwords",
+      "autocomplete": "AutoFill & Passwords",
+      "icon": {
+        "path": "06E6F7FA-B33E-4568-B37C-D470DD8D69EF.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Passwords-Settings.extension",
+        "largetype": "System Settings → General → AutoFill & Passwords"
+      }
+    },
+    {
+      "uid": "printers",
+      "title": "Printers & Scanners",
+      "subtitle": "System Settings → Printers & Scanners",
+      "arg": "x-apple.systempreferences:com.apple.Print-Scan-Settings.extension",
+      "valid": true,
+      "match": "Printers & Scanners printers scanners System Settings → Printers & Scanners",
+      "autocomplete": "Printers & Scanners",
+      "icon": {
+        "path": "8D037CC0-0F11-4AA9-89F5-CB529CF3FED1.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Print-Scan-Settings.extension",
+        "largetype": "System Settings → Printers & Scanners"
+      }
+    },
+    {
+      "uid": "privacy",
+      "title": "Privacy & Security",
+      "subtitle": "System Settings → Privacy & Security",
+      "arg": "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension",
+      "valid": true,
+      "match": "Privacy & Security privacy security Privacy & Security System Settings → Privacy & Security",
+      "autocomplete": "Privacy & Security",
+      "icon": {
+        "path": "3E5DFC7D-070E-4320-8410-E9670DFF38E8.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension",
+        "largetype": "System Settings → Privacy & Security"
+      }
+    },
+    {
+      "uid": "profiles",
+      "title": "Device Management",
+      "subtitle": "System Settings → General → Device Management",
+      "arg": "x-apple.systempreferences:com.apple.Profiles-Settings.extension",
+      "valid": true,
+      "match": "Device Management profiles device management Profiles System Settings → General → Device Management",
+      "autocomplete": "Device Management",
+      "icon": {
+        "path": "A0B1D547-3565-4F71-A2E8-F76814C81588.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Profiles-Settings.extension",
+        "largetype": "System Settings → General → Device Management"
+      }
+    },
+    {
+      "uid": "screen-saver",
+      "title": "Screen Saver",
+      "subtitle": "System Settings → Wallpaper → Screen Saver",
+      "arg": "x-apple.systempreferences:com.apple.Wallpaper-Settings.extension?ScreenSaver",
+      "valid": true,
+      "match": "Screen Saver screen saver System Settings → Wallpaper → Screen Saver",
+      "autocomplete": "Screen Saver",
+      "icon": {
+        "path": "C9EA832B-7612-48A7-87AF-E8AA452D13D1.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Wallpaper-Settings.extension?ScreenSaver",
+        "largetype": "System Settings → Wallpaper → Screen Saver"
+      }
+    },
+    {
+      "uid": "screen-time",
+      "title": "Screen Time",
+      "subtitle": "System Settings → Screen Time",
+      "arg": "x-apple.systempreferences:com.apple.Screen-Time-Settings.extension",
+      "valid": true,
+      "match": "Screen Time screen time Screen Time System Settings → Screen Time",
+      "autocomplete": "Screen Time",
+      "icon": {
+        "path": "6223847C-07DF-417D-850C-938595F8A5C0.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Screen-Time-Settings.extension",
+        "largetype": "System Settings → Screen Time"
+      }
+    },
+    {
+      "uid": "sharing",
+      "title": "Sharing",
+      "subtitle": "System Settings → General → Sharing",
+      "arg": "x-apple.systempreferences:com.apple.Sharing-Settings.extension",
+      "valid": true,
+      "match": "Sharing sharing Sharing System Settings → General → Sharing",
+      "autocomplete": "Sharing",
+      "icon": {
+        "path": "CC63467F-8C0A-45C0-9CE5-29996DDA3199.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Sharing-Settings.extension",
+        "largetype": "System Settings → General → Sharing"
+      }
+    },
+    {
+      "uid": "siri",
+      "title": "Siri",
+      "subtitle": "System Settings → Siri",
+      "arg": "x-apple.systempreferences:com.apple.Siri-Settings.extension",
+      "valid": true,
+      "match": "Siri siri Apple Intelligence assistant System Settings → Siri",
+      "autocomplete": "Siri",
+      "icon": {
+        "path": "954C1736-08E0-4113-A5A2-4914FF0C15C8.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Siri-Settings.extension",
+        "largetype": "System Settings → Siri"
+      }
+    },
+    {
+      "uid": "software-update",
+      "title": "Software Update",
+      "subtitle": "System Settings → General → Software Update",
+      "arg": "x-apple.systempreferences:com.apple.Software-Update-Settings.extension",
+      "valid": true,
+      "match": "Software Update software update Software Update System Settings → General → Software Update",
+      "autocomplete": "Software Update",
+      "icon": {
+        "path": "115B40CE-5832-44BB-A48D-124EA294C8A7.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Software-Update-Settings.extension",
+        "largetype": "System Settings → General → Software Update"
+      }
+    },
+    {
+      "uid": "sound",
+      "title": "Sound",
+      "subtitle": "System Settings → Sound",
+      "arg": "x-apple.systempreferences:com.apple.Sound-Settings.extension",
+      "valid": true,
+      "match": "Sound sound System Settings → Sound",
+      "autocomplete": "Sound",
+      "icon": {
+        "path": "760F70B4-1DAF-4342-93FC-13273C4A9207.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Sound-Settings.extension",
+        "largetype": "System Settings → Sound"
+      }
+    },
+    {
+      "uid": "startup-disk",
+      "title": "Startup Disk",
+      "subtitle": "System Settings → General → Startup Disk",
+      "arg": "x-apple.systempreferences:com.apple.Startup-Disk-Settings.extension",
+      "valid": true,
+      "match": "Startup Disk startup disk System Settings → General → Startup Disk",
+      "autocomplete": "Startup Disk",
+      "icon": {
+        "path": "2D4876F3-DFBE-4C89-9410-864A25B0DBC9.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Startup-Disk-Settings.extension",
+        "largetype": "System Settings → General → Startup Disk"
+      }
+    },
+    {
+      "uid": "storage",
+      "title": "Storage",
+      "subtitle": "System Settings → General → Storage",
+      "arg": "x-apple.systempreferences:com.apple.settings.Storage",
+      "valid": true,
+      "match": "Storage storage System Settings → General → Storage",
+      "autocomplete": "Storage",
+      "icon": {
+        "path": "1F30947A-6478-415C-8496-35E5FF7E3183.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.settings.Storage",
+        "largetype": "System Settings → General → Storage"
+      }
+    },
+    {
+      "uid": "time-machine",
+      "title": "Time Machine",
+      "subtitle": "System Settings → General → Time Machine",
+      "arg": "x-apple.systempreferences:com.apple.Time-Machine-Settings.extension",
+      "valid": true,
+      "match": "Time Machine time machine System Settings → General → Time Machine",
+      "autocomplete": "Time Machine",
+      "icon": {
+        "path": "9DA9A047-0B3E-4DA3-95A2-BB02218CC277.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Time-Machine-Settings.extension",
+        "largetype": "System Settings → General → Time Machine"
+      }
+    },
+    {
+      "uid": "touch-id",
+      "title": "Touch ID & Password",
+      "subtitle": "System Settings → Touch ID & Password",
+      "arg": "x-apple.systempreferences:com.apple.Touch-ID-Settings.extension",
+      "valid": true,
+      "match": "Touch ID & Password touch id password Touch ID & Password System Settings → Touch ID & Password",
+      "autocomplete": "Touch ID & Password",
+      "icon": {
+        "path": "69B4D9BB-4FB0-4F07-91E2-270B5E41F5A4.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Touch-ID-Settings.extension",
+        "largetype": "System Settings → Touch ID & Password"
+      }
+    },
+    {
+      "uid": "trackpad",
+      "title": "Trackpad",
+      "subtitle": "System Settings → Trackpad",
+      "arg": "x-apple.systempreferences:com.apple.Trackpad-Settings.extension",
+      "valid": true,
+      "match": "Trackpad trackpad System Settings → Trackpad",
+      "autocomplete": "Trackpad",
+      "icon": {
+        "path": "418001B9-F077-4607-AEF8-0CFD7291C229.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Trackpad-Settings.extension",
+        "largetype": "System Settings → Trackpad"
+      }
+    },
+    {
+      "uid": "transfer",
+      "title": "Transfer or Reset",
+      "subtitle": "System Settings → General → Transfer or Reset",
+      "arg": "x-apple.systempreferences:com.apple.Transfer-Reset-Settings.extension",
+      "valid": true,
+      "match": "Transfer or Reset transfer reset System Settings → General → Transfer or Reset",
+      "autocomplete": "Transfer or Reset",
+      "icon": {
+        "path": "20B9EAC8-6D3C-41EC-9197-032A38287211.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Transfer-Reset-Settings.extension",
+        "largetype": "System Settings → General → Transfer or Reset"
+      }
+    },
+    {
+      "uid": "users",
+      "title": "Users & Groups",
+      "subtitle": "System Settings → Users & Groups",
+      "arg": "x-apple.systempreferences:com.apple.Users-Groups-Settings.extension",
+      "valid": true,
+      "match": "Users & Groups users groups System Settings → Users & Groups",
+      "autocomplete": "Users & Groups",
+      "icon": {
+        "path": "7C5D0F9E-0580-4CF5-8346-B333F6F1BB53.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Users-Groups-Settings.extension",
+        "largetype": "System Settings → Users & Groups"
+      }
+    },
+    {
+      "uid": "vpn",
+      "title": "VPN",
+      "subtitle": "System Settings → VPN",
+      "arg": "x-apple.systempreferences:com.apple.NetworkExtensionSettingsUI.NESettingsUIExtension",
+      "valid": true,
+      "match": "VPN vpn System Settings → VPN",
+      "autocomplete": "VPN",
+      "icon": {
+        "path": "120960EE-4CFF-423E-BC97-113B7F3C232D.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.NetworkExtensionSettingsUI.NESettingsUIExtension",
+        "largetype": "System Settings → VPN"
+      }
+    },
+    {
+      "uid": "wallet",
+      "title": "Wallet & Apple Pay",
+      "subtitle": "System Settings → Wallet & Apple Pay",
+      "arg": "x-apple.systempreferences:com.apple.WalletSettingsExtension",
+      "valid": true,
+      "match": "Wallet & Apple Pay wallet apple pay System Settings → Wallet & Apple Pay",
+      "autocomplete": "Wallet & Apple Pay",
+      "icon": {
+        "path": "89E73D2A-C97E-4827-8845-125CA6AD451C.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.WalletSettingsExtension",
+        "largetype": "System Settings → Wallet & Apple Pay"
+      }
+    },
+    {
+      "uid": "wallpaper",
+      "title": "Wallpaper",
+      "subtitle": "System Settings → Wallpaper",
+      "arg": "x-apple.systempreferences:com.apple.Wallpaper-Settings.extension",
+      "valid": true,
+      "match": "Wallpaper wallpaper System Settings → Wallpaper",
+      "autocomplete": "Wallpaper",
+      "icon": {
+        "path": "791156A0-115E-4EC5-891C-494DCCF5A7A9.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Wallpaper-Settings.extension",
+        "largetype": "System Settings → Wallpaper"
+      }
+    },
+    {
+      "uid": "wifi",
+      "title": "Wi-Fi",
+      "subtitle": "System Settings → Wi-Fi",
+      "arg": "x-apple.systempreferences:com.apple.wifi-settings-extension",
+      "valid": true,
+      "match": "Wi-Fi wifi wi-fi System Settings → Wi-Fi",
+      "autocomplete": "Wi-Fi",
+      "icon": {
+        "path": "BF58136F-A1F6-40D4-B6E7-74BFA588DAD4.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.wifi-settings-extension",
+        "largetype": "System Settings → Wi-Fi"
+      }
+    },
+    {
+      "uid": "spotlight",
+      "title": "Spotlight",
+      "subtitle": "System Settings → Spotlight",
+      "arg": "x-apple.systempreferences:com.apple.Spotlight-Settings.extension",
+      "valid": true,
+      "match": "Spotlight spotlight search indexing System Settings → Spotlight",
+      "autocomplete": "Spotlight",
+      "icon": {
+        "path": "spotlight.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Spotlight-Settings.extension",
+        "largetype": "System Settings → Spotlight"
+      }
+    },
+    {
+      "uid": "applecare-warranty",
+      "title": "AppleCare & Warranty",
+      "subtitle": "System Settings → General → AppleCare & Warranty",
+      "arg": "x-apple.systempreferences:com.apple.Coverage-Settings.extension",
+      "valid": true,
+      "match": "AppleCare & Warranty applecare warranty coverage System Settings → General → AppleCare & Warranty",
+      "autocomplete": "AppleCare & Warranty",
+      "icon": {
+        "path": "EC2F7B52-566A-4DD8-BC3A-3D15153C540D.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Coverage-Settings.extension",
+        "largetype": "System Settings → General → AppleCare & Warranty"
+      }
+    },
+    {
+      "uid": "background-security-improvements",
+      "title": "Background Security Improvements",
+      "subtitle": "System Settings → Privacy & Security → Background Security Improvements",
+      "arg": "x-apple.systempreferences:com.apple.SecurityImprovements-Settings.extension",
+      "valid": true,
+      "match": "Background Security Improvements rapid security response security updates System Settings → Privacy & Security → Background Security Improvements",
+      "autocomplete": "Background Security Improvements",
+      "icon": {
+        "path": "3E5DFC7D-070E-4320-8410-E9670DFF38E8.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.SecurityImprovements-Settings.extension",
+        "largetype": "System Settings → Privacy & Security → Background Security Improvements"
+      }
+    },
+    {
+      "uid": "accessibility-access",
+      "title": "Accessibility Access",
+      "subtitle": "System Settings → Privacy & Security → Accessibility Access",
+      "arg": "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_Accessibility",
+      "valid": true,
+      "match": "Accessibility Access accessibility permissions assistive control System Settings → Privacy & Security → Accessibility Access",
+      "autocomplete": "Accessibility Access",
+      "icon": {
+        "path": "3E5DFC7D-070E-4320-8410-E9670DFF38E8.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_Accessibility",
+        "largetype": "System Settings → Privacy & Security → Accessibility Access"
+      }
+    },
+    {
+      "uid": "full-disk-access",
+      "title": "Full Disk Access",
+      "subtitle": "System Settings → Privacy & Security → Full Disk Access",
+      "arg": "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_AllFiles",
+      "valid": true,
+      "match": "Full Disk Access full disk access fda all files System Settings → Privacy & Security → Full Disk Access",
+      "autocomplete": "Full Disk Access",
+      "icon": {
+        "path": "3E5DFC7D-070E-4320-8410-E9670DFF38E8.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_AllFiles",
+        "largetype": "System Settings → Privacy & Security → Full Disk Access"
+      }
+    },
+    {
+      "uid": "files-folders-access",
+      "title": "Files & Folders Access",
+      "subtitle": "System Settings → Privacy & Security → Files & Folders Access",
+      "arg": "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_FilesAndFolders",
+      "valid": true,
+      "match": "Files & Folders Access documents desktop downloads System Settings → Privacy & Security → Files & Folders Access",
+      "autocomplete": "Files & Folders Access",
+      "icon": {
+        "path": "3E5DFC7D-070E-4320-8410-E9670DFF38E8.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_FilesAndFolders",
+        "largetype": "System Settings → Privacy & Security → Files & Folders Access"
+      }
+    },
+    {
+      "uid": "app-management",
+      "title": "App Management",
+      "subtitle": "System Settings → Privacy & Security → App Management",
+      "arg": "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_AppBundles",
+      "valid": true,
+      "match": "App Management app management update delete apps System Settings → Privacy & Security → App Management",
+      "autocomplete": "App Management",
+      "icon": {
+        "path": "3E5DFC7D-070E-4320-8410-E9670DFF38E8.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_AppBundles",
+        "largetype": "System Settings → Privacy & Security → App Management"
+      }
+    },
+    {
+      "uid": "calendar-access",
+      "title": "Calendar Access",
+      "subtitle": "System Settings → Privacy & Security → Calendar Access",
+      "arg": "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_Calendars",
+      "valid": true,
+      "match": "Calendar Access calendar permissions System Settings → Privacy & Security → Calendar Access",
+      "autocomplete": "Calendar Access",
+      "icon": {
+        "path": "3E5DFC7D-070E-4320-8410-E9670DFF38E8.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_Calendars",
+        "largetype": "System Settings → Privacy & Security → Calendar Access"
+      }
+    },
+    {
+      "uid": "camera-access",
+      "title": "Camera Access",
+      "subtitle": "System Settings → Privacy & Security → Camera Access",
+      "arg": "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_Camera",
+      "valid": true,
+      "match": "Camera Access camera permissions camera privacy webcam System Settings → Privacy & Security → Camera Access",
+      "autocomplete": "Camera Access",
+      "icon": {
+        "path": "3E5DFC7D-070E-4320-8410-E9670DFF38E8.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_Camera",
+        "largetype": "System Settings → Privacy & Security → Camera Access"
+      }
+    },
+    {
+      "uid": "microphone-access",
+      "title": "Microphone Access",
+      "subtitle": "System Settings → Privacy & Security → Microphone Access",
+      "arg": "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_Microphone",
+      "valid": true,
+      "match": "Microphone Access microphone permissions mic privacy System Settings → Privacy & Security → Microphone Access",
+      "autocomplete": "Microphone Access",
+      "icon": {
+        "path": "3E5DFC7D-070E-4320-8410-E9670DFF38E8.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_Microphone",
+        "largetype": "System Settings → Privacy & Security → Microphone Access"
+      }
+    },
+    {
+      "uid": "contacts-access",
+      "title": "Contacts Access",
+      "subtitle": "System Settings → Privacy & Security → Contacts Access",
+      "arg": "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_Contacts",
+      "valid": true,
+      "match": "Contacts Access address book permissions System Settings → Privacy & Security → Contacts Access",
+      "autocomplete": "Contacts Access",
+      "icon": {
+        "path": "3E5DFC7D-070E-4320-8410-E9670DFF38E8.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_Contacts",
+        "largetype": "System Settings → Privacy & Security → Contacts Access"
+      }
+    },
+    {
+      "uid": "location-services",
+      "title": "Location Services",
+      "subtitle": "System Settings → Privacy & Security → Location Services",
+      "arg": "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_LocationServices",
+      "valid": true,
+      "match": "Location Services location services gps location privacy System Settings → Privacy & Security → Location Services",
+      "autocomplete": "Location Services",
+      "icon": {
+        "path": "3E5DFC7D-070E-4320-8410-E9670DFF38E8.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_LocationServices",
+        "largetype": "System Settings → Privacy & Security → Location Services"
+      }
+    },
+    {
+      "uid": "location-system-services",
+      "title": "Location System Services",
+      "subtitle": "System Settings → Privacy & Security → Location System Services",
+      "arg": "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_SystemServices",
+      "valid": true,
+      "match": "Location System Services time zone find my location System Settings → Privacy & Security → Location System Services",
+      "autocomplete": "Location System Services",
+      "icon": {
+        "path": "3E5DFC7D-070E-4320-8410-E9670DFF38E8.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_SystemServices",
+        "largetype": "System Settings → Privacy & Security → Location System Services"
+      }
+    },
+    {
+      "uid": "reminders-access",
+      "title": "Reminders Access",
+      "subtitle": "System Settings → Privacy & Security → Reminders Access",
+      "arg": "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_Reminders",
+      "valid": true,
+      "match": "Reminders Access reminder permissions System Settings → Privacy & Security → Reminders Access",
+      "autocomplete": "Reminders Access",
+      "icon": {
+        "path": "3E5DFC7D-070E-4320-8410-E9670DFF38E8.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_Reminders",
+        "largetype": "System Settings → Privacy & Security → Reminders Access"
+      }
+    },
+    {
+      "uid": "photos-access",
+      "title": "Photos Access",
+      "subtitle": "System Settings → Privacy & Security → Photos Access",
+      "arg": "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_Photos",
+      "valid": true,
+      "match": "Photos Access photo library permissions System Settings → Privacy & Security → Photos Access",
+      "autocomplete": "Photos Access",
+      "icon": {
+        "path": "3E5DFC7D-070E-4320-8410-E9670DFF38E8.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_Photos",
+        "largetype": "System Settings → Privacy & Security → Photos Access"
+      }
+    },
+    {
+      "uid": "bluetooth-access",
+      "title": "Bluetooth Access",
+      "subtitle": "System Settings → Privacy & Security → Bluetooth Access",
+      "arg": "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_Bluetooth",
+      "valid": true,
+      "match": "Bluetooth Access bluetooth privacy permissions System Settings → Privacy & Security → Bluetooth Access",
+      "autocomplete": "Bluetooth Access",
+      "icon": {
+        "path": "3E5DFC7D-070E-4320-8410-E9670DFF38E8.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_Bluetooth",
+        "largetype": "System Settings → Privacy & Security → Bluetooth Access"
+      }
+    },
+    {
+      "uid": "home-access",
+      "title": "Home Access",
+      "subtitle": "System Settings → Privacy & Security → Home Access",
+      "arg": "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_HomeKit",
+      "valid": true,
+      "match": "Home Access homekit permissions System Settings → Privacy & Security → Home Access",
+      "autocomplete": "Home Access",
+      "icon": {
+        "path": "3E5DFC7D-070E-4320-8410-E9670DFF38E8.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_HomeKit",
+        "largetype": "System Settings → Privacy & Security → Home Access"
+      }
+    },
+    {
+      "uid": "speech-recognition-access",
+      "title": "Speech Recognition Access",
+      "subtitle": "System Settings → Privacy & Security → Speech Recognition Access",
+      "arg": "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_SpeechRecognition",
+      "valid": true,
+      "match": "Speech Recognition Access speech privacy System Settings → Privacy & Security → Speech Recognition Access",
+      "autocomplete": "Speech Recognition Access",
+      "icon": {
+        "path": "3E5DFC7D-070E-4320-8410-E9670DFF38E8.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_SpeechRecognition",
+        "largetype": "System Settings → Privacy & Security → Speech Recognition Access"
+      }
+    },
+    {
+      "uid": "media-apple-music-access",
+      "title": "Media & Apple Music Access",
+      "subtitle": "System Settings → Privacy & Security → Media & Apple Music Access",
+      "arg": "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_Media",
+      "valid": true,
+      "match": "Media & Apple Music Access media library privacy System Settings → Privacy & Security → Media & Apple Music Access",
+      "autocomplete": "Media & Apple Music Access",
+      "icon": {
+        "path": "3E5DFC7D-070E-4320-8410-E9670DFF38E8.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_Media",
+        "largetype": "System Settings → Privacy & Security → Media & Apple Music Access"
+      }
+    },
+    {
+      "uid": "focus-status-access",
+      "title": "Focus Status Access",
+      "subtitle": "System Settings → Privacy & Security → Focus Status Access",
+      "arg": "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_Focus",
+      "valid": true,
+      "match": "Focus Status Access dnd do not disturb availability System Settings → Privacy & Security → Focus Status Access",
+      "autocomplete": "Focus Status Access",
+      "icon": {
+        "path": "3E5DFC7D-070E-4320-8410-E9670DFF38E8.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_Focus",
+        "largetype": "System Settings → Privacy & Security → Focus Status Access"
+      }
+    },
+    {
+      "uid": "input-monitoring",
+      "title": "Input Monitoring",
+      "subtitle": "System Settings → Privacy & Security → Input Monitoring",
+      "arg": "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_ListenEvent",
+      "valid": true,
+      "match": "Input Monitoring input monitoring keyboard event listen permissions System Settings → Privacy & Security → Input Monitoring",
+      "autocomplete": "Input Monitoring",
+      "icon": {
+        "path": "3E5DFC7D-070E-4320-8410-E9670DFF38E8.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_ListenEvent",
+        "largetype": "System Settings → Privacy & Security → Input Monitoring"
+      }
+    },
+    {
+      "uid": "remote-desktop-access",
+      "title": "Remote Desktop Access",
+      "subtitle": "System Settings → Privacy & Security → Remote Desktop Access",
+      "arg": "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_RemoteDesktop",
+      "valid": true,
+      "match": "Remote Desktop Access remote desktop permissions System Settings → Privacy & Security → Remote Desktop Access",
+      "autocomplete": "Remote Desktop Access",
+      "icon": {
+        "path": "3E5DFC7D-070E-4320-8410-E9670DFF38E8.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_RemoteDesktop",
+        "largetype": "System Settings → Privacy & Security → Remote Desktop Access"
+      }
+    },
+    {
+      "uid": "screen-system-audio-recording",
+      "title": "Screen & System Audio Recording",
+      "subtitle": "System Settings → Privacy & Security → Screen & System Audio Recording",
+      "arg": "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_ScreenCapture",
+      "valid": true,
+      "match": "Screen & System Audio Recording screen recording screen capture audio recording broadcast permissions System Settings → Privacy & Security → Screen & System Audio Recording",
+      "autocomplete": "Screen & System Audio Recording",
+      "icon": {
+        "path": "3E5DFC7D-070E-4320-8410-E9670DFF38E8.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_ScreenCapture",
+        "largetype": "System Settings → Privacy & Security → Screen & System Audio Recording"
+      }
+    },
+    {
+      "uid": "automation",
+      "title": "Automation",
+      "subtitle": "System Settings → Privacy & Security → Automation",
+      "arg": "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_Automation",
+      "valid": true,
+      "match": "Automation automation permissions apple events control other apps System Settings → Privacy & Security → Automation",
+      "autocomplete": "Automation",
+      "icon": {
+        "path": "3E5DFC7D-070E-4320-8410-E9670DFF38E8.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_Automation",
+        "largetype": "System Settings → Privacy & Security → Automation"
+      }
+    },
+    {
+      "uid": "developer-tools",
+      "title": "Developer Tools",
+      "subtitle": "System Settings → Privacy & Security → Developer Tools",
+      "arg": "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_DevTools",
+      "valid": true,
+      "match": "Developer Tools developer tools debug instruments processor trace System Settings → Privacy & Security → Developer Tools",
+      "autocomplete": "Developer Tools",
+      "icon": {
+        "path": "3E5DFC7D-070E-4320-8410-E9670DFF38E8.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_DevTools",
+        "largetype": "System Settings → Privacy & Security → Developer Tools"
+      }
+    },
+    {
+      "uid": "passkeys-access-for-web-browsers",
+      "title": "Passkeys Access for Web Browsers",
+      "subtitle": "System Settings → Privacy & Security → Passkeys Access for Web Browsers",
+      "arg": "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_PasskeyAccess",
+      "valid": true,
+      "match": "Passkeys Access for Web Browsers webauthn browser passkeys System Settings → Privacy & Security → Passkeys Access for Web Browsers",
+      "autocomplete": "Passkeys Access for Web Browsers",
+      "icon": {
+        "path": "3E5DFC7D-070E-4320-8410-E9670DFF38E8.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_PasskeyAccess",
+        "largetype": "System Settings → Privacy & Security → Passkeys Access for Web Browsers"
+      }
+    },
+    {
+      "uid": "analytics-improvements",
+      "title": "Analytics & Improvements",
+      "subtitle": "System Settings → Privacy & Security → Analytics & Improvements",
+      "arg": "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_Analytics",
+      "valid": true,
+      "match": "Analytics & Improvements telemetry diagnostic usage data System Settings → Privacy & Security → Analytics & Improvements",
+      "autocomplete": "Analytics & Improvements",
+      "icon": {
+        "path": "3E5DFC7D-070E-4320-8410-E9670DFF38E8.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_Analytics",
+        "largetype": "System Settings → Privacy & Security → Analytics & Improvements"
+      }
+    },
+    {
+      "uid": "apple-advertising",
+      "title": "Apple Advertising",
+      "subtitle": "System Settings → Privacy & Security → Apple Advertising",
+      "arg": "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_Advertising",
+      "valid": true,
+      "match": "Apple Advertising personalized ads tracking System Settings → Privacy & Security → Apple Advertising",
+      "autocomplete": "Apple Advertising",
+      "icon": {
+        "path": "3E5DFC7D-070E-4320-8410-E9670DFF38E8.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_Advertising",
+        "largetype": "System Settings → Privacy & Security → Apple Advertising"
+      }
+    },
+    {
+      "uid": "location-access-report",
+      "title": "Location Access Report",
+      "subtitle": "System Settings → Privacy & Security → Location Access Report",
+      "arg": "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Location_Access_Report",
+      "valid": true,
+      "match": "Location Access Report location audit System Settings → Privacy & Security → Location Access Report",
+      "autocomplete": "Location Access Report",
+      "icon": {
+        "path": "3E5DFC7D-070E-4320-8410-E9670DFF38E8.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Location_Access_Report",
+        "largetype": "System Settings → Privacy & Security → Location Access Report"
+      }
+    },
+    {
+      "uid": "security-app-downloads",
+      "title": "Security & App Downloads",
+      "subtitle": "System Settings → Privacy & Security → Security & App Downloads",
+      "arg": "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Security",
+      "valid": true,
+      "match": "Security & App Downloads gatekeeper accessories usb allowed apps System Settings → Privacy & Security → Security & App Downloads",
+      "autocomplete": "Security & App Downloads",
+      "icon": {
+        "path": "3E5DFC7D-070E-4320-8410-E9670DFF38E8.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Security",
+        "largetype": "System Settings → Privacy & Security → Security & App Downloads"
+      }
+    },
+    {
+      "uid": "filevault",
+      "title": "FileVault",
+      "subtitle": "System Settings → Privacy & Security → FileVault",
+      "arg": "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?FileVault",
+      "valid": true,
+      "match": "FileVault filevault disk encryption recovery key System Settings → Privacy & Security → FileVault",
+      "autocomplete": "FileVault",
+      "icon": {
+        "path": "3E5DFC7D-070E-4320-8410-E9670DFF38E8.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?FileVault",
+        "largetype": "System Settings → Privacy & Security → FileVault"
+      }
+    },
+    {
+      "uid": "lockdown-mode",
+      "title": "Lockdown Mode",
+      "subtitle": "System Settings → Privacy & Security → Lockdown Mode",
+      "arg": "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?LockdownMode",
+      "valid": true,
+      "match": "Lockdown Mode lockdown mode security protection System Settings → Privacy & Security → Lockdown Mode",
+      "autocomplete": "Lockdown Mode",
+      "icon": {
+        "path": "3E5DFC7D-070E-4320-8410-E9670DFF38E8.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?LockdownMode",
+        "largetype": "System Settings → Privacy & Security → Lockdown Mode"
+      }
+    },
+    {
+      "uid": "advanced-security-settings",
+      "title": "Advanced Security Settings",
+      "subtitle": "System Settings → Privacy & Security → Advanced Security Settings",
+      "arg": "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Advanced",
+      "valid": true,
+      "match": "Advanced Security Settings log out idle administrator password System Settings → Privacy & Security → Advanced Security Settings",
+      "autocomplete": "Advanced Security Settings",
+      "icon": {
+        "path": "3E5DFC7D-070E-4320-8410-E9670DFF38E8.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Advanced",
+        "largetype": "System Settings → Privacy & Security → Advanced Security Settings"
+      }
+    },
+    {
+      "uid": "voiceover",
+      "title": "VoiceOver",
+      "subtitle": "System Settings → Accessibility → VoiceOver",
+      "arg": "x-apple.systempreferences:com.apple.Accessibility-Settings.extension?AX_VOICEOVER_ENABLED",
+      "valid": true,
+      "match": "VoiceOver voiceover screen reader System Settings → Accessibility → VoiceOver",
+      "autocomplete": "VoiceOver",
+      "icon": {
+        "path": "B7B9D159-E1DE-4C44-B7A9-8C7577CD5DBE.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Accessibility-Settings.extension?AX_VOICEOVER_ENABLED",
+        "largetype": "System Settings → Accessibility → VoiceOver"
+      }
+    },
+    {
+      "uid": "zoom",
+      "title": "Zoom",
+      "subtitle": "System Settings → Accessibility → Zoom",
+      "arg": "x-apple.systempreferences:com.apple.Accessibility-Settings.extension?AX_FEATURE_ZOOM",
+      "valid": true,
+      "match": "Zoom magnify screen System Settings → Accessibility → Zoom",
+      "autocomplete": "Zoom",
+      "icon": {
+        "path": "B7B9D159-E1DE-4C44-B7A9-8C7577CD5DBE.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Accessibility-Settings.extension?AX_FEATURE_ZOOM",
+        "largetype": "System Settings → Accessibility → Zoom"
+      }
+    },
+    {
+      "uid": "read-speak",
+      "title": "Read & Speak",
+      "subtitle": "System Settings → Accessibility → Read & Speak",
+      "arg": "x-apple.systempreferences:com.apple.Accessibility-Settings.extension?AX_FEATURE_SPOKENCONTENT",
+      "valid": true,
+      "match": "Read & Speak spoken content text to speech tts System Settings → Accessibility → Read & Speak",
+      "autocomplete": "Read & Speak",
+      "icon": {
+        "path": "B7B9D159-E1DE-4C44-B7A9-8C7577CD5DBE.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Accessibility-Settings.extension?AX_FEATURE_SPOKENCONTENT",
+        "largetype": "System Settings → Accessibility → Read & Speak"
+      }
+    },
+    {
+      "uid": "accessibility-reader",
+      "title": "Accessibility Reader",
+      "subtitle": "System Settings → Accessibility → Accessibility Reader",
+      "arg": "x-apple.systempreferences:com.apple.Accessibility-Settings.extension?AX_FEATURE_READER",
+      "valid": true,
+      "match": "Accessibility Reader read aloud System Settings → Accessibility → Accessibility Reader",
+      "autocomplete": "Accessibility Reader",
+      "icon": {
+        "path": "B7B9D159-E1DE-4C44-B7A9-8C7577CD5DBE.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Accessibility-Settings.extension?AX_FEATURE_READER",
+        "largetype": "System Settings → Accessibility → Accessibility Reader"
+      }
+    },
+    {
+      "uid": "audio-descriptions",
+      "title": "Audio Descriptions",
+      "subtitle": "System Settings → Accessibility → Audio Descriptions",
+      "arg": "x-apple.systempreferences:com.apple.Accessibility-Settings.extension?AX_FEATURE_DESCRIPTIONS",
+      "valid": true,
+      "match": "Audio Descriptions spoken media description System Settings → Accessibility → Audio Descriptions",
+      "autocomplete": "Audio Descriptions",
+      "icon": {
+        "path": "B7B9D159-E1DE-4C44-B7A9-8C7577CD5DBE.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Accessibility-Settings.extension?AX_FEATURE_DESCRIPTIONS",
+        "largetype": "System Settings → Accessibility → Audio Descriptions"
+      }
+    },
+    {
+      "uid": "accessibility-audio",
+      "title": "Accessibility Audio",
+      "subtitle": "System Settings → Accessibility → Accessibility Audio",
+      "arg": "x-apple.systempreferences:com.apple.Accessibility-Settings.extension?AX_FEATURE_AUDIO",
+      "valid": true,
+      "match": "Accessibility Audio mono audio background sounds System Settings → Accessibility → Accessibility Audio",
+      "autocomplete": "Accessibility Audio",
+      "icon": {
+        "path": "B7B9D159-E1DE-4C44-B7A9-8C7577CD5DBE.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Accessibility-Settings.extension?AX_FEATURE_AUDIO",
+        "largetype": "System Settings → Accessibility → Accessibility Audio"
+      }
+    },
+    {
+      "uid": "subtitles-captioning",
+      "title": "Subtitles & Captioning",
+      "subtitle": "System Settings → Accessibility → Subtitles & Captioning",
+      "arg": "x-apple.systempreferences:com.apple.Accessibility-Settings.extension?AX_FEATURE_CAPTIONS",
+      "valid": true,
+      "match": "Subtitles & Captioning closed captions cc sdh System Settings → Accessibility → Subtitles & Captioning",
+      "autocomplete": "Subtitles & Captioning",
+      "icon": {
+        "path": "B7B9D159-E1DE-4C44-B7A9-8C7577CD5DBE.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Accessibility-Settings.extension?AX_FEATURE_CAPTIONS",
+        "largetype": "System Settings → Accessibility → Subtitles & Captioning"
+      }
+    },
+    {
+      "uid": "hearing-devices",
+      "title": "Hearing Devices",
+      "subtitle": "System Settings → Accessibility → Hearing Devices",
+      "arg": "x-apple.systempreferences:com.apple.Accessibility-Settings.extension?AX_FEATURE_HEARINGAIDS",
+      "valid": true,
+      "match": "Hearing Devices hearing aids System Settings → Accessibility → Hearing Devices",
+      "autocomplete": "Hearing Devices",
+      "icon": {
+        "path": "B7B9D159-E1DE-4C44-B7A9-8C7577CD5DBE.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Accessibility-Settings.extension?AX_FEATURE_HEARINGAIDS",
+        "largetype": "System Settings → Accessibility → Hearing Devices"
+      }
+    },
+    {
+      "uid": "accessibility-keyboard",
+      "title": "Accessibility Keyboard",
+      "subtitle": "System Settings → Accessibility → Accessibility Keyboard",
+      "arg": "x-apple.systempreferences:com.apple.Accessibility-Settings.extension?AX_FEATURE_KEYBOARD",
+      "valid": true,
+      "match": "Accessibility Keyboard sticky keys slow keys System Settings → Accessibility → Accessibility Keyboard",
+      "autocomplete": "Accessibility Keyboard",
+      "icon": {
+        "path": "B7B9D159-E1DE-4C44-B7A9-8C7577CD5DBE.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Accessibility-Settings.extension?AX_FEATURE_KEYBOARD",
+        "largetype": "System Settings → Accessibility → Accessibility Keyboard"
+      }
+    },
+    {
+      "uid": "pointer-control",
+      "title": "Pointer Control",
+      "subtitle": "System Settings → Accessibility → Pointer Control",
+      "arg": "x-apple.systempreferences:com.apple.Accessibility-Settings.extension?AX_FEATURE_POINTERCONTROL",
+      "valid": true,
+      "match": "Pointer Control mouse trackpad head pointer System Settings → Accessibility → Pointer Control",
+      "autocomplete": "Pointer Control",
+      "icon": {
+        "path": "B7B9D159-E1DE-4C44-B7A9-8C7577CD5DBE.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Accessibility-Settings.extension?AX_FEATURE_POINTERCONTROL",
+        "largetype": "System Settings → Accessibility → Pointer Control"
+      }
+    },
+    {
+      "uid": "touch-accommodations",
+      "title": "Touch Accommodations",
+      "subtitle": "System Settings → Accessibility → Touch Accommodations",
+      "arg": "x-apple.systempreferences:com.apple.Accessibility-Settings.extension?AX_FEATURE_TOUCHACCOMMODATIONS",
+      "valid": true,
+      "match": "Touch Accommodations touch input System Settings → Accessibility → Touch Accommodations",
+      "autocomplete": "Touch Accommodations",
+      "icon": {
+        "path": "B7B9D159-E1DE-4C44-B7A9-8C7577CD5DBE.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Accessibility-Settings.extension?AX_FEATURE_TOUCHACCOMMODATIONS",
+        "largetype": "System Settings → Accessibility → Touch Accommodations"
+      }
+    },
+    {
+      "uid": "accessibility-shortcut",
+      "title": "Accessibility Shortcut",
+      "subtitle": "System Settings → Accessibility → Accessibility Shortcut",
+      "arg": "x-apple.systempreferences:com.apple.Accessibility-Settings.extension?AX_FEATURE_SHORTCUT",
+      "valid": true,
+      "match": "Accessibility Shortcut triple click touch id f5 System Settings → Accessibility → Accessibility Shortcut",
+      "autocomplete": "Accessibility Shortcut",
+      "icon": {
+        "path": "B7B9D159-E1DE-4C44-B7A9-8C7577CD5DBE.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Accessibility-Settings.extension?AX_FEATURE_SHORTCUT",
+        "largetype": "System Settings → Accessibility → Accessibility Shortcut"
+      }
+    },
+    {
+      "uid": "accessibility-siri",
+      "title": "Accessibility Siri",
+      "subtitle": "System Settings → Accessibility → Accessibility Siri",
+      "arg": "x-apple.systempreferences:com.apple.Accessibility-Settings.extension?AX_FEATURE_SIRI",
+      "valid": true,
+      "match": "Accessibility Siri type to siri System Settings → Accessibility → Accessibility Siri",
+      "autocomplete": "Accessibility Siri",
+      "icon": {
+        "path": "B7B9D159-E1DE-4C44-B7A9-8C7577CD5DBE.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Accessibility-Settings.extension?AX_FEATURE_SIRI",
+        "largetype": "System Settings → Accessibility → Accessibility Siri"
+      }
+    },
+    {
+      "uid": "vocal-shortcuts",
+      "title": "Vocal Shortcuts",
+      "subtitle": "System Settings → Accessibility → Vocal Shortcuts",
+      "arg": "x-apple.systempreferences:com.apple.Accessibility-Settings.extension?AX_FEATURE_AVS",
+      "valid": true,
+      "match": "Vocal Shortcuts voice phrase actions System Settings → Accessibility → Vocal Shortcuts",
+      "autocomplete": "Vocal Shortcuts",
+      "icon": {
+        "path": "B7B9D159-E1DE-4C44-B7A9-8C7577CD5DBE.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Accessibility-Settings.extension?AX_FEATURE_AVS",
+        "largetype": "System Settings → Accessibility → Vocal Shortcuts"
+      }
+    },
+    {
+      "uid": "personal-voice",
+      "title": "Personal Voice",
+      "subtitle": "System Settings → Accessibility → Personal Voice",
+      "arg": "x-apple.systempreferences:com.apple.Accessibility-Settings.extension?AX_FEATURE_PERSONALVOICE",
+      "valid": true,
+      "match": "Personal Voice speech voice System Settings → Accessibility → Personal Voice",
+      "autocomplete": "Personal Voice",
+      "icon": {
+        "path": "B7B9D159-E1DE-4C44-B7A9-8C7577CD5DBE.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Accessibility-Settings.extension?AX_FEATURE_PERSONALVOICE",
+        "largetype": "System Settings → Accessibility → Personal Voice"
+      }
+    },
+    {
+      "uid": "live-speech",
+      "title": "Live Speech",
+      "subtitle": "System Settings → Accessibility → Live Speech",
+      "arg": "x-apple.systempreferences:com.apple.Accessibility-Settings.extension?AX_LIVE_SPEECH_ENABLED",
+      "valid": true,
+      "match": "Live Speech type speak System Settings → Accessibility → Live Speech",
+      "autocomplete": "Live Speech",
+      "icon": {
+        "path": "B7B9D159-E1DE-4C44-B7A9-8C7577CD5DBE.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Accessibility-Settings.extension?AX_LIVE_SPEECH_ENABLED",
+        "largetype": "System Settings → Accessibility → Live Speech"
+      }
+    },
+    {
+      "uid": "switch-control",
+      "title": "Switch Control",
+      "subtitle": "System Settings → Accessibility → Switch Control",
+      "arg": "x-apple.systempreferences:com.apple.Accessibility-Settings.extension?AX_SWITCH_CONTROL_ENABLE",
+      "valid": true,
+      "match": "Switch Control adaptive switches System Settings → Accessibility → Switch Control",
+      "autocomplete": "Switch Control",
+      "icon": {
+        "path": "B7B9D159-E1DE-4C44-B7A9-8C7577CD5DBE.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Accessibility-Settings.extension?AX_SWITCH_CONTROL_ENABLE",
+        "largetype": "System Settings → Accessibility → Switch Control"
+      }
+    },
+    {
+      "uid": "color-filters",
+      "title": "Color Filters",
+      "subtitle": "System Settings → Accessibility → Color Filters",
+      "arg": "x-apple.systempreferences:com.apple.Accessibility-Settings.extension?AX_DISPLAY_FILTER_ENABLED",
+      "valid": true,
+      "match": "Color Filters colour filters colorblind display System Settings → Accessibility → Color Filters",
+      "autocomplete": "Color Filters",
+      "icon": {
+        "path": "B7B9D159-E1DE-4C44-B7A9-8C7577CD5DBE.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Accessibility-Settings.extension?AX_DISPLAY_FILTER_ENABLED",
+        "largetype": "System Settings → Accessibility → Color Filters"
+      }
+    },
+    {
+      "uid": "reduce-motion",
+      "title": "Reduce Motion",
+      "subtitle": "System Settings → Accessibility → Reduce Motion",
+      "arg": "x-apple.systempreferences:com.apple.Accessibility-Settings.extension?AX_REDUCE_MOTION",
+      "valid": true,
+      "match": "Reduce Motion animation accessibility display System Settings → Accessibility → Reduce Motion",
+      "autocomplete": "Reduce Motion",
+      "icon": {
+        "path": "B7B9D159-E1DE-4C44-B7A9-8C7577CD5DBE.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Accessibility-Settings.extension?AX_REDUCE_MOTION",
+        "largetype": "System Settings → Accessibility → Reduce Motion"
+      }
+    },
+    {
+      "uid": "reduce-transparency",
+      "title": "Reduce Transparency",
+      "subtitle": "System Settings → Accessibility → Reduce Transparency",
+      "arg": "x-apple.systempreferences:com.apple.Accessibility-Settings.extension?AX_REDUCE_TRANSPARENCY",
+      "valid": true,
+      "match": "Reduce Transparency opaque accessibility display System Settings → Accessibility → Reduce Transparency",
+      "autocomplete": "Reduce Transparency",
+      "icon": {
+        "path": "B7B9D159-E1DE-4C44-B7A9-8C7577CD5DBE.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Accessibility-Settings.extension?AX_REDUCE_TRANSPARENCY",
+        "largetype": "System Settings → Accessibility → Reduce Transparency"
+      }
+    },
+    {
+      "uid": "increase-contrast",
+      "title": "Increase Contrast",
+      "subtitle": "System Settings → Accessibility → Increase Contrast",
+      "arg": "x-apple.systempreferences:com.apple.Accessibility-Settings.extension?AX_INCREASE_CONTRAST",
+      "valid": true,
+      "match": "Increase Contrast accessibility display contrast System Settings → Accessibility → Increase Contrast",
+      "autocomplete": "Increase Contrast",
+      "icon": {
+        "path": "B7B9D159-E1DE-4C44-B7A9-8C7577CD5DBE.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Accessibility-Settings.extension?AX_INCREASE_CONTRAST",
+        "largetype": "System Settings → Accessibility → Increase Contrast"
+      }
+    },
+    {
+      "uid": "vehicle-motion-cues",
+      "title": "Vehicle Motion Cues",
+      "subtitle": "System Settings → Accessibility → Vehicle Motion Cues",
+      "arg": "x-apple.systempreferences:com.apple.Accessibility-Settings.extension?AX_MOTION_CUES",
+      "valid": true,
+      "match": "Vehicle Motion Cues motion sickness System Settings → Accessibility → Vehicle Motion Cues",
+      "autocomplete": "Vehicle Motion Cues",
+      "icon": {
+        "path": "B7B9D159-E1DE-4C44-B7A9-8C7577CD5DBE.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Accessibility-Settings.extension?AX_MOTION_CUES",
+        "largetype": "System Settings → Accessibility → Vehicle Motion Cues"
+      }
+    },
+    {
+      "uid": "mouse-keys",
+      "title": "Mouse Keys",
+      "subtitle": "System Settings → Accessibility → Mouse Keys",
+      "arg": "x-apple.systempreferences:com.apple.Accessibility-Settings.extension?AX_MOUSE_KEYS",
+      "valid": true,
+      "match": "Mouse Keys keyboard pointer System Settings → Accessibility → Mouse Keys",
+      "autocomplete": "Mouse Keys",
+      "icon": {
+        "path": "B7B9D159-E1DE-4C44-B7A9-8C7577CD5DBE.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Accessibility-Settings.extension?AX_MOUSE_KEYS",
+        "largetype": "System Settings → Accessibility → Mouse Keys"
+      }
+    },
+    {
+      "uid": "head-pointer",
+      "title": "Head Pointer",
+      "subtitle": "System Settings → Accessibility → Head Pointer",
+      "arg": "x-apple.systempreferences:com.apple.Accessibility-Settings.extension?AX_HEAD_MOUSE",
+      "valid": true,
+      "match": "Head Pointer head tracking cursor System Settings → Accessibility → Head Pointer",
+      "autocomplete": "Head Pointer",
+      "icon": {
+        "path": "B7B9D159-E1DE-4C44-B7A9-8C7577CD5DBE.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Accessibility-Settings.extension?AX_HEAD_MOUSE",
+        "largetype": "System Settings → Accessibility → Head Pointer"
+      }
+    },
+    {
+      "uid": "keyboard-shortcuts",
+      "title": "Keyboard Shortcuts",
+      "subtitle": "System Settings → Keyboard → Keyboard Shortcuts",
+      "arg": "x-apple.systempreferences:com.apple.Keyboard-Settings.extension?Shortcuts",
+      "valid": true,
+      "match": "Keyboard Shortcuts keyboard shortcuts hotkeys keybindings System Settings → Keyboard → Keyboard Shortcuts",
+      "autocomplete": "Keyboard Shortcuts",
+      "icon": {
+        "path": "C3A62EE5-CC39-4509-8D4B-77BDC6C34961.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Keyboard-Settings.extension?Shortcuts",
+        "largetype": "System Settings → Keyboard → Keyboard Shortcuts"
+      }
+    },
+    {
+      "uid": "input-sources",
+      "title": "Input Sources",
+      "subtitle": "System Settings → Keyboard → Input Sources",
+      "arg": "x-apple.systempreferences:com.apple.Keyboard-Settings.extension?InputSources",
+      "valid": true,
+      "match": "Input Sources input sources keyboard layout input method ime System Settings → Keyboard → Input Sources",
+      "autocomplete": "Input Sources",
+      "icon": {
+        "path": "C3A62EE5-CC39-4509-8D4B-77BDC6C34961.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Keyboard-Settings.extension?InputSources",
+        "largetype": "System Settings → Keyboard → Input Sources"
+      }
+    },
+    {
+      "uid": "text-replacements",
+      "title": "Text Replacements",
+      "subtitle": "System Settings → Keyboard → Text Replacements",
+      "arg": "x-apple.systempreferences:com.apple.Keyboard-Settings.extension?TextReplacements",
+      "valid": true,
+      "match": "Text Replacements text replacements snippets substitutions System Settings → Keyboard → Text Replacements",
+      "autocomplete": "Text Replacements",
+      "icon": {
+        "path": "C3A62EE5-CC39-4509-8D4B-77BDC6C34961.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Keyboard-Settings.extension?TextReplacements",
+        "largetype": "System Settings → Keyboard → Text Replacements"
+      }
+    },
+    {
+      "uid": "dictation",
+      "title": "Dictation",
+      "subtitle": "System Settings → Keyboard → Dictation",
+      "arg": "x-apple.systempreferences:com.apple.Keyboard-Settings.extension?Dictation",
+      "valid": true,
+      "match": "Dictation dictation speech to text voice typing System Settings → Keyboard → Dictation",
+      "autocomplete": "Dictation",
+      "icon": {
+        "path": "C3A62EE5-CC39-4509-8D4B-77BDC6C34961.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Keyboard-Settings.extension?Dictation",
+        "largetype": "System Settings → Keyboard → Dictation"
+      }
+    },
+    {
+      "uid": "modifier-keys",
+      "title": "Modifier Keys",
+      "subtitle": "System Settings → Keyboard → Modifier Keys",
+      "arg": "x-apple.systempreferences:com.apple.Keyboard-Settings.extension?CustomizeModifierKeys",
+      "valid": true,
+      "match": "Modifier Keys modifier keys caps lock control command option System Settings → Keyboard → Modifier Keys",
+      "autocomplete": "Modifier Keys",
+      "icon": {
+        "path": "C3A62EE5-CC39-4509-8D4B-77BDC6C34961.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Keyboard-Settings.extension?CustomizeModifierKeys",
+        "largetype": "System Settings → Keyboard → Modifier Keys"
+      }
+    },
+    {
+      "uid": "function-keys",
+      "title": "Function Keys",
+      "subtitle": "System Settings → Keyboard → Function Keys",
+      "arg": "x-apple.systempreferences:com.apple.Keyboard-Settings.extension?FunctionKeys",
+      "valid": true,
+      "match": "Function Keys fn f1 f12 System Settings → Keyboard → Function Keys",
+      "autocomplete": "Function Keys",
+      "icon": {
+        "path": "C3A62EE5-CC39-4509-8D4B-77BDC6C34961.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Keyboard-Settings.extension?FunctionKeys",
+        "largetype": "System Settings → Keyboard → Function Keys"
+      }
+    },
+    {
+      "uid": "spelling-prediction",
+      "title": "Spelling & Prediction",
+      "subtitle": "System Settings → Keyboard → Spelling & Prediction",
+      "arg": "x-apple.systempreferences:com.apple.Keyboard-Settings.extension?Spelling",
+      "valid": true,
+      "match": "Spelling & Prediction autocorrect predictive text System Settings → Keyboard → Spelling & Prediction",
+      "autocomplete": "Spelling & Prediction",
+      "icon": {
+        "path": "C3A62EE5-CC39-4509-8D4B-77BDC6C34961.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Keyboard-Settings.extension?Spelling",
+        "largetype": "System Settings → Keyboard → Spelling & Prediction"
+      }
+    },
+    {
+      "uid": "smart-quotes-dashes",
+      "title": "Smart Quotes & Dashes",
+      "subtitle": "System Settings → Keyboard → Smart Quotes & Dashes",
+      "arg": "x-apple.systempreferences:com.apple.Keyboard-Settings.extension?UseSmartQuotes",
+      "valid": true,
+      "match": "Smart Quotes & Dashes typography punctuation System Settings → Keyboard → Smart Quotes & Dashes",
+      "autocomplete": "Smart Quotes & Dashes",
+      "icon": {
+        "path": "C3A62EE5-CC39-4509-8D4B-77BDC6C34961.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Keyboard-Settings.extension?UseSmartQuotes",
+        "largetype": "System Settings → Keyboard → Smart Quotes & Dashes"
+      }
+    },
+    {
+      "uid": "caps-lock-input-switching",
+      "title": "Caps Lock Input Switching",
+      "subtitle": "System Settings → Keyboard → Caps Lock Input Switching",
+      "arg": "x-apple.systempreferences:com.apple.Keyboard-Settings.extension?CapsLockInputSources",
+      "valid": true,
+      "match": "Caps Lock Input Switching input sources language switch System Settings → Keyboard → Caps Lock Input Switching",
+      "autocomplete": "Caps Lock Input Switching",
+      "icon": {
+        "path": "C3A62EE5-CC39-4509-8D4B-77BDC6C34961.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Keyboard-Settings.extension?CapsLockInputSources",
+        "largetype": "System Settings → Keyboard → Caps Lock Input Switching"
+      }
+    },
+    {
+      "uid": "spotlight-keyboard-shortcuts",
+      "title": "Spotlight Keyboard Shortcuts",
+      "subtitle": "System Settings → Keyboard → Spotlight Keyboard Shortcuts",
+      "arg": "x-apple.systempreferences:com.apple.Keyboard-Settings.extension?Spotlight",
+      "valid": true,
+      "match": "Spotlight Keyboard Shortcuts search hotkey System Settings → Keyboard → Spotlight Keyboard Shortcuts",
+      "autocomplete": "Spotlight Keyboard Shortcuts",
+      "icon": {
+        "path": "C3A62EE5-CC39-4509-8D4B-77BDC6C34961.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Keyboard-Settings.extension?Spotlight",
+        "largetype": "System Settings → Keyboard → Spotlight Keyboard Shortcuts"
+      }
+    },
+    {
+      "uid": "accessibility-keyboard-shortcuts",
+      "title": "Accessibility Keyboard Shortcuts",
+      "subtitle": "System Settings → Keyboard → Accessibility Keyboard Shortcuts",
+      "arg": "x-apple.systempreferences:com.apple.Keyboard-Settings.extension?Accessibility",
+      "valid": true,
+      "match": "Accessibility Keyboard Shortcuts accessibility hotkey System Settings → Keyboard → Accessibility Keyboard Shortcuts",
+      "autocomplete": "Accessibility Keyboard Shortcuts",
+      "icon": {
+        "path": "C3A62EE5-CC39-4509-8D4B-77BDC6C34961.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Keyboard-Settings.extension?Accessibility",
+        "largetype": "System Settings → Keyboard → Accessibility Keyboard Shortcuts"
+      }
+    },
+    {
+      "uid": "services-keyboard-shortcuts",
+      "title": "Services Keyboard Shortcuts",
+      "subtitle": "System Settings → Keyboard → Services Keyboard Shortcuts",
+      "arg": "x-apple.systempreferences:com.apple.Keyboard-Settings.extension?Services",
+      "valid": true,
+      "match": "Services Keyboard Shortcuts service hotkeys System Settings → Keyboard → Services Keyboard Shortcuts",
+      "autocomplete": "Services Keyboard Shortcuts",
+      "icon": {
+        "path": "C3A62EE5-CC39-4509-8D4B-77BDC6C34961.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Keyboard-Settings.extension?Services",
+        "largetype": "System Settings → Keyboard → Services Keyboard Shortcuts"
+      }
+    },
+    {
+      "uid": "file-sharing",
+      "title": "File Sharing",
+      "subtitle": "System Settings → General → Sharing → File Sharing",
+      "arg": "x-apple.systempreferences:com.apple.Sharing-Settings.extension?Services_PersonalFileSharing",
+      "valid": true,
+      "match": "File Sharing file sharing smb folders System Settings → General → Sharing → File Sharing",
+      "autocomplete": "File Sharing",
+      "icon": {
+        "path": "CC63467F-8C0A-45C0-9CE5-29996DDA3199.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Sharing-Settings.extension?Services_PersonalFileSharing",
+        "largetype": "System Settings → General → Sharing → File Sharing"
+      }
+    },
+    {
+      "uid": "screen-sharing",
+      "title": "Screen Sharing",
+      "subtitle": "System Settings → General → Sharing → Screen Sharing",
+      "arg": "x-apple.systempreferences:com.apple.Sharing-Settings.extension?Services_ScreenSharing",
+      "valid": true,
+      "match": "Screen Sharing screen sharing vnc System Settings → General → Sharing → Screen Sharing",
+      "autocomplete": "Screen Sharing",
+      "icon": {
+        "path": "CC63467F-8C0A-45C0-9CE5-29996DDA3199.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Sharing-Settings.extension?Services_ScreenSharing",
+        "largetype": "System Settings → General → Sharing → Screen Sharing"
+      }
+    },
+    {
+      "uid": "remote-login",
+      "title": "Remote Login",
+      "subtitle": "System Settings → General → Sharing → Remote Login",
+      "arg": "x-apple.systempreferences:com.apple.Sharing-Settings.extension?Services_RemoteLogin",
+      "valid": true,
+      "match": "Remote Login remote login ssh sftp System Settings → General → Sharing → Remote Login",
+      "autocomplete": "Remote Login",
+      "icon": {
+        "path": "CC63467F-8C0A-45C0-9CE5-29996DDA3199.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Sharing-Settings.extension?Services_RemoteLogin",
+        "largetype": "System Settings → General → Sharing → Remote Login"
+      }
+    },
+    {
+      "uid": "remote-management",
+      "title": "Remote Management",
+      "subtitle": "System Settings → General → Sharing → Remote Management",
+      "arg": "x-apple.systempreferences:com.apple.Sharing-Settings.extension?Services_ARDService",
+      "valid": true,
+      "match": "Remote Management apple remote desktop ard System Settings → General → Sharing → Remote Management",
+      "autocomplete": "Remote Management",
+      "icon": {
+        "path": "CC63467F-8C0A-45C0-9CE5-29996DDA3199.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Sharing-Settings.extension?Services_ARDService",
+        "largetype": "System Settings → General → Sharing → Remote Management"
+      }
+    },
+    {
+      "uid": "remote-application-scripting",
+      "title": "Remote Application Scripting",
+      "subtitle": "System Settings → General → Sharing → Remote Application Scripting",
+      "arg": "x-apple.systempreferences:com.apple.Sharing-Settings.extension?Services_RemoteAppleEvent",
+      "valid": true,
+      "match": "Remote Application Scripting remote apple events System Settings → General → Sharing → Remote Application Scripting",
+      "autocomplete": "Remote Application Scripting",
+      "icon": {
+        "path": "CC63467F-8C0A-45C0-9CE5-29996DDA3199.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Sharing-Settings.extension?Services_RemoteAppleEvent",
+        "largetype": "System Settings → General → Sharing → Remote Application Scripting"
+      }
+    },
+    {
+      "uid": "internet-sharing",
+      "title": "Internet Sharing",
+      "subtitle": "System Settings → General → Sharing → Internet Sharing",
+      "arg": "x-apple.systempreferences:com.apple.Sharing-Settings.extension?Internet",
+      "valid": true,
+      "match": "Internet Sharing internet sharing hotspot connection System Settings → General → Sharing → Internet Sharing",
+      "autocomplete": "Internet Sharing",
+      "icon": {
+        "path": "CC63467F-8C0A-45C0-9CE5-29996DDA3199.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Sharing-Settings.extension?Internet",
+        "largetype": "System Settings → General → Sharing → Internet Sharing"
+      }
+    },
+    {
+      "uid": "printer-sharing",
+      "title": "Printer Sharing",
+      "subtitle": "System Settings → General → Sharing → Printer Sharing",
+      "arg": "x-apple.systempreferences:com.apple.Sharing-Settings.extension?Services_PrinterSharing",
+      "valid": true,
+      "match": "Printer Sharing network printer System Settings → General → Sharing → Printer Sharing",
+      "autocomplete": "Printer Sharing",
+      "icon": {
+        "path": "CC63467F-8C0A-45C0-9CE5-29996DDA3199.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Sharing-Settings.extension?Services_PrinterSharing",
+        "largetype": "System Settings → General → Sharing → Printer Sharing"
+      }
+    },
+    {
+      "uid": "content-caching",
+      "title": "Content Caching",
+      "subtitle": "System Settings → General → Sharing → Content Caching",
+      "arg": "x-apple.systempreferences:com.apple.Sharing-Settings.extension?Services_ContentCaching",
+      "valid": true,
+      "match": "Content Caching content caching cache apple updates System Settings → General → Sharing → Content Caching",
+      "autocomplete": "Content Caching",
+      "icon": {
+        "path": "CC63467F-8C0A-45C0-9CE5-29996DDA3199.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Sharing-Settings.extension?Services_ContentCaching",
+        "largetype": "System Settings → General → Sharing → Content Caching"
+      }
+    },
+    {
+      "uid": "bluetooth-sharing",
+      "title": "Bluetooth Sharing",
+      "subtitle": "System Settings → General → Sharing → Bluetooth Sharing",
+      "arg": "x-apple.systempreferences:com.apple.Sharing-Settings.extension?Services_BluetoothSharing",
+      "valid": true,
+      "match": "Bluetooth Sharing bluetooth transfer System Settings → General → Sharing → Bluetooth Sharing",
+      "autocomplete": "Bluetooth Sharing",
+      "icon": {
+        "path": "CC63467F-8C0A-45C0-9CE5-29996DDA3199.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Sharing-Settings.extension?Services_BluetoothSharing",
+        "largetype": "System Settings → General → Sharing → Bluetooth Sharing"
+      }
+    },
+    {
+      "uid": "media-sharing",
+      "title": "Media Sharing",
+      "subtitle": "System Settings → General → Sharing → Media Sharing",
+      "arg": "x-apple.systempreferences:com.apple.Sharing-Settings.extension?Services_MediaSharing",
+      "valid": true,
+      "match": "Media Sharing home sharing music System Settings → General → Sharing → Media Sharing",
+      "autocomplete": "Media Sharing",
+      "icon": {
+        "path": "CC63467F-8C0A-45C0-9CE5-29996DDA3199.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Sharing-Settings.extension?Services_MediaSharing",
+        "largetype": "System Settings → General → Sharing → Media Sharing"
+      }
+    },
+    {
+      "uid": "local-hostname",
+      "title": "Local Hostname",
+      "subtitle": "System Settings → General → Sharing → Local Hostname",
+      "arg": "x-apple.systempreferences:com.apple.Sharing-Settings.extension?Hostname",
+      "valid": true,
+      "match": "Local Hostname computer name bonjour System Settings → General → Sharing → Local Hostname",
+      "autocomplete": "Local Hostname",
+      "icon": {
+        "path": "CC63467F-8C0A-45C0-9CE5-29996DDA3199.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Sharing-Settings.extension?Hostname",
+        "largetype": "System Settings → General → Sharing → Local Hostname"
+      }
+    },
+    {
+      "uid": "night-shift",
+      "title": "Night Shift",
+      "subtitle": "System Settings → Displays → Night Shift",
+      "arg": "x-apple.systempreferences:com.apple.Displays-Settings.extension?nightShiftSection",
+      "valid": true,
+      "match": "Night Shift night shift warm colors blue light System Settings → Displays → Night Shift",
+      "autocomplete": "Night Shift",
+      "icon": {
+        "path": "75E7AEB3-32A3-4654-812F-AA40D6A56427.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Displays-Settings.extension?nightShiftSection",
+        "largetype": "System Settings → Displays → Night Shift"
+      }
+    },
+    {
+      "uid": "display-arrangement",
+      "title": "Display Arrangement",
+      "subtitle": "System Settings → Displays → Display Arrangement",
+      "arg": "x-apple.systempreferences:com.apple.Displays-Settings.extension?arrangementSection",
+      "valid": true,
+      "match": "Display Arrangement position monitors main display System Settings → Displays → Display Arrangement",
+      "autocomplete": "Display Arrangement",
+      "icon": {
+        "path": "75E7AEB3-32A3-4654-812F-AA40D6A56427.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Displays-Settings.extension?arrangementSection",
+        "largetype": "System Settings → Displays → Display Arrangement"
+      }
+    },
+    {
+      "uid": "display-brightness-true-tone",
+      "title": "Display Brightness & True Tone",
+      "subtitle": "System Settings → Displays → Display Brightness & True Tone",
+      "arg": "x-apple.systempreferences:com.apple.Displays-Settings.extension?ambienceSection",
+      "valid": true,
+      "match": "Display Brightness & True Tone auto brightness ambient System Settings → Displays → Display Brightness & True Tone",
+      "autocomplete": "Display Brightness & True Tone",
+      "icon": {
+        "path": "75E7AEB3-32A3-4654-812F-AA40D6A56427.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Displays-Settings.extension?ambienceSection",
+        "largetype": "System Settings → Displays → Display Brightness & True Tone"
+      }
+    },
+    {
+      "uid": "display-resolution",
+      "title": "Display Resolution",
+      "subtitle": "System Settings → Displays → Display Resolution",
+      "arg": "x-apple.systempreferences:com.apple.Displays-Settings.extension?resolutionSection",
+      "valid": true,
+      "match": "Display Resolution scaled resolution text size System Settings → Displays → Display Resolution",
+      "autocomplete": "Display Resolution",
+      "icon": {
+        "path": "75E7AEB3-32A3-4654-812F-AA40D6A56427.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Displays-Settings.extension?resolutionSection",
+        "largetype": "System Settings → Displays → Display Resolution"
+      }
+    },
+    {
+      "uid": "refresh-rate-hdr",
+      "title": "Refresh Rate & HDR",
+      "subtitle": "System Settings → Displays → Refresh Rate & HDR",
+      "arg": "x-apple.systempreferences:com.apple.Displays-Settings.extension?miscellaneousSection",
+      "valid": true,
+      "match": "Refresh Rate & HDR promotion high dynamic range hertz System Settings → Displays → Refresh Rate & HDR",
+      "autocomplete": "Refresh Rate & HDR",
+      "icon": {
+        "path": "75E7AEB3-32A3-4654-812F-AA40D6A56427.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Displays-Settings.extension?miscellaneousSection",
+        "largetype": "System Settings → Displays → Refresh Rate & HDR"
+      }
+    },
+    {
+      "uid": "display-color-profiles",
+      "title": "Display Color Profiles",
+      "subtitle": "System Settings → Displays → Display Color Profiles",
+      "arg": "x-apple.systempreferences:com.apple.Displays-Settings.extension?profileSection",
+      "valid": true,
+      "match": "Display Color Profiles color calibration presets System Settings → Displays → Display Color Profiles",
+      "autocomplete": "Display Color Profiles",
+      "icon": {
+        "path": "75E7AEB3-32A3-4654-812F-AA40D6A56427.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Displays-Settings.extension?profileSection",
+        "largetype": "System Settings → Displays → Display Color Profiles"
+      }
+    },
+    {
+      "uid": "display-rotation",
+      "title": "Display Rotation",
+      "subtitle": "System Settings → Displays → Display Rotation",
+      "arg": "x-apple.systempreferences:com.apple.Displays-Settings.extension?characteristicSection",
+      "valid": true,
+      "match": "Display Rotation portrait landscape overscan System Settings → Displays → Display Rotation",
+      "autocomplete": "Display Rotation",
+      "icon": {
+        "path": "75E7AEB3-32A3-4654-812F-AA40D6A56427.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Displays-Settings.extension?characteristicSection",
+        "largetype": "System Settings → Displays → Display Rotation"
+      }
+    },
+    {
+      "uid": "sidecar",
+      "title": "Sidecar",
+      "subtitle": "System Settings → Displays → Sidecar",
+      "arg": "x-apple.systempreferences:com.apple.Displays-Settings.extension?sidecarSection",
+      "valid": true,
+      "match": "Sidecar sidecar ipad second display System Settings → Displays → Sidecar",
+      "autocomplete": "Sidecar",
+      "icon": {
+        "path": "75E7AEB3-32A3-4654-812F-AA40D6A56427.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Displays-Settings.extension?sidecarSection",
+        "largetype": "System Settings → Displays → Sidecar"
+      }
+    },
+    {
+      "uid": "advanced-displays-universal-control",
+      "title": "Advanced Displays & Universal Control",
+      "subtitle": "System Settings → Displays → Advanced Displays & Universal Control",
+      "arg": "x-apple.systempreferences:com.apple.Displays-Settings.extension?advancedSection",
+      "valid": true,
+      "match": "Advanced Displays & Universal Control universal control keyboard mouse ipad System Settings → Displays → Advanced Displays & Universal Control",
+      "autocomplete": "Advanced Displays & Universal Control",
+      "icon": {
+        "path": "75E7AEB3-32A3-4654-812F-AA40D6A56427.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Displays-Settings.extension?advancedSection",
+        "largetype": "System Settings → Displays → Advanced Displays & Universal Control"
+      }
+    },
+    {
+      "uid": "sound-input",
+      "title": "Sound Input",
+      "subtitle": "System Settings → Sound → Sound Input",
+      "arg": "x-apple.systempreferences:com.apple.Sound-Settings.extension?input",
+      "valid": true,
+      "match": "Sound Input microphone recording device System Settings → Sound → Sound Input",
+      "autocomplete": "Sound Input",
+      "icon": {
+        "path": "760F70B4-1DAF-4342-93FC-13273C4A9207.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Sound-Settings.extension?input",
+        "largetype": "System Settings → Sound → Sound Input"
+      }
+    },
+    {
+      "uid": "sound-output",
+      "title": "Sound Output",
+      "subtitle": "System Settings → Sound → Sound Output",
+      "arg": "x-apple.systempreferences:com.apple.Sound-Settings.extension?output",
+      "valid": true,
+      "match": "Sound Output speakers headphones airplay System Settings → Sound → Sound Output",
+      "autocomplete": "Sound Output",
+      "icon": {
+        "path": "760F70B4-1DAF-4342-93FC-13273C4A9207.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Sound-Settings.extension?output",
+        "largetype": "System Settings → Sound → Sound Output"
+      }
+    },
+    {
+      "uid": "sound-effects",
+      "title": "Sound Effects",
+      "subtitle": "System Settings → Sound → Sound Effects",
+      "arg": "x-apple.systempreferences:com.apple.Sound-Settings.extension?effects",
+      "valid": true,
+      "match": "Sound Effects alerts volume System Settings → Sound → Sound Effects",
+      "autocomplete": "Sound Effects",
+      "icon": {
+        "path": "760F70B4-1DAF-4342-93FC-13273C4A9207.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Sound-Settings.extension?effects",
+        "largetype": "System Settings → Sound → Sound Effects"
+      }
+    },
+    {
+      "uid": "airplay-receiver",
+      "title": "AirPlay Receiver",
+      "subtitle": "System Settings → General → AirDrop & Continuity → AirPlay Receiver",
+      "arg": "x-apple.systempreferences:com.apple.AirDrop-Handoff-Settings.extension?AirPlay_Receiver",
+      "valid": true,
+      "match": "AirPlay Receiver airplay mac streaming System Settings → General → AirDrop & Continuity → AirPlay Receiver",
+      "autocomplete": "AirPlay Receiver",
+      "icon": {
+        "path": "55D2217C-FA9F-4BB3-9BEC-E9933DFFF9F5.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.AirDrop-Handoff-Settings.extension?AirPlay_Receiver",
+        "largetype": "System Settings → General → AirDrop & Continuity → AirPlay Receiver"
+      }
+    },
+    {
+      "uid": "iphone-mirroring",
+      "title": "iPhone Mirroring",
+      "subtitle": "System Settings → General → AirDrop & Continuity → iPhone Mirroring",
+      "arg": "x-apple.systempreferences:com.apple.AirDrop-Handoff-Settings.extension?iPhone_Mirroring",
+      "valid": true,
+      "match": "iPhone Mirroring continuity iphone System Settings → General → AirDrop & Continuity → iPhone Mirroring",
+      "autocomplete": "iPhone Mirroring",
+      "icon": {
+        "path": "55D2217C-FA9F-4BB3-9BEC-E9933DFFF9F5.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.AirDrop-Handoff-Settings.extension?iPhone_Mirroring",
+        "largetype": "System Settings → General → AirDrop & Continuity → iPhone Mirroring"
+      }
+    },
+    {
+      "uid": "iphone-widgets",
+      "title": "iPhone Widgets",
+      "subtitle": "System Settings → General → AirDrop & Continuity → iPhone Widgets",
+      "arg": "x-apple.systempreferences:com.apple.AirDrop-Handoff-Settings.extension?Widgets",
+      "valid": true,
+      "match": "iPhone Widgets desktop widgets System Settings → General → AirDrop & Continuity → iPhone Widgets",
+      "autocomplete": "iPhone Widgets",
+      "icon": {
+        "path": "55D2217C-FA9F-4BB3-9BEC-E9933DFFF9F5.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.AirDrop-Handoff-Settings.extension?Widgets",
+        "largetype": "System Settings → General → AirDrop & Continuity → iPhone Widgets"
+      }
+    },
+    {
+      "uid": "battery-health",
+      "title": "Battery Health",
+      "subtitle": "System Settings → Battery → Battery Health",
+      "arg": "x-apple.systempreferences:com.apple.Battery-Settings.extension?batteryhealth",
+      "valid": true,
+      "match": "Battery Health battery capacity optimized charging System Settings → Battery → Battery Health",
+      "autocomplete": "Battery Health",
+      "icon": {
+        "path": "596333A1-85AF-425D-9B53-F8B3DD44C701.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Battery-Settings.extension?batteryhealth",
+        "largetype": "System Settings → Battery → Battery Health"
+      }
+    },
+    {
+      "uid": "energy-mode",
+      "title": "Energy Mode",
+      "subtitle": "System Settings → Battery → Energy Mode",
+      "arg": "x-apple.systempreferences:com.apple.Battery-Settings.extension?currentSource",
+      "valid": true,
+      "match": "Energy Mode low power mode battery System Settings → Battery → Energy Mode",
+      "autocomplete": "Energy Mode",
+      "icon": {
+        "path": "596333A1-85AF-425D-9B53-F8B3DD44C701.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Battery-Settings.extension?currentSource",
+        "largetype": "System Settings → Battery → Energy Mode"
+      }
+    },
+    {
+      "uid": "battery-options",
+      "title": "Battery Options",
+      "subtitle": "System Settings → Battery → Battery Options",
+      "arg": "x-apple.systempreferences:com.apple.Battery-Settings.extension?options",
+      "valid": true,
+      "match": "Battery Options power nap wake network sleep System Settings → Battery → Battery Options",
+      "autocomplete": "Battery Options",
+      "icon": {
+        "path": "596333A1-85AF-425D-9B53-F8B3DD44C701.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Battery-Settings.extension?options",
+        "largetype": "System Settings → Battery → Battery Options"
+      }
+    },
+    {
+      "uid": "spotlight-privacy",
+      "title": "Spotlight Privacy",
+      "subtitle": "System Settings → Spotlight → Spotlight Privacy",
+      "arg": "x-apple.systempreferences:com.apple.Spotlight-Settings.extension?privacy",
+      "valid": true,
+      "match": "Spotlight Privacy excluded folders search indexing System Settings → Spotlight → Spotlight Privacy",
+      "autocomplete": "Spotlight Privacy",
+      "icon": {
+        "path": "spotlight.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Spotlight-Settings.extension?privacy",
+        "largetype": "System Settings → Spotlight → Spotlight Privacy"
+      }
+    },
+    {
+      "uid": "spotlight-search-results",
+      "title": "Spotlight Search Results",
+      "subtitle": "System Settings → Spotlight → Spotlight Search Results",
+      "arg": "x-apple.systempreferences:com.apple.Spotlight-Settings.extension?searchResults",
+      "valid": true,
+      "match": "Spotlight Search Results search categories System Settings → Spotlight → Spotlight Search Results",
+      "autocomplete": "Spotlight Search Results",
+      "icon": {
+        "path": "spotlight.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Spotlight-Settings.extension?searchResults",
+        "largetype": "System Settings → Spotlight → Spotlight Search Results"
+      }
+    },
+    {
+      "uid": "open-at-login-background-activity",
+      "title": "Open at Login & Background Activity",
+      "subtitle": "System Settings → General → Login Items & Extensions → Open at Login & Background Activity",
+      "arg": "x-apple.systempreferences:com.apple.LoginItems-Settings.extension?startupItemsPref",
+      "valid": true,
+      "match": "Open at Login & Background Activity startup apps launch agents daemons background items System Settings → General → Login Items & Extensions → Open at Login & Background Activity",
+      "autocomplete": "Open at Login & Background Activity",
+      "icon": {
+        "path": "4184F0E9-B4CF-4A6F-AD11-864009D6A8B5.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.LoginItems-Settings.extension?startupItemsPref",
+        "largetype": "System Settings → General → Login Items & Extensions → Open at Login & Background Activity"
+      }
+    },
+    {
+      "uid": "firewall",
+      "title": "Firewall",
+      "subtitle": "System Settings → Network → Firewall • Open Network, then choose Firewall",
+      "arg": "x-apple.systempreferences:com.apple.Network-Settings.extension",
+      "valid": true,
+      "match": "Firewall firewall stealth mode network security System Settings → Network → Firewall",
+      "autocomplete": "Firewall",
+      "icon": {
+        "path": "753E9EF2-1E25-4B02-BD3C-E3BD78988871.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.Network-Settings.extension",
+        "largetype": "System Settings → Network → Firewall"
+      }
+    },
+    {
+      "uid": "pasteboard-access",
+      "title": "Paste from Other Apps",
+      "subtitle": "System Settings → Privacy & Security → Paste from Other Apps",
+      "arg": "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_Pasteboard",
+      "valid": true,
+      "match": "Paste from Other Apps pasteboard permissions clipboard copy paste privacy pasteboard System Settings → Privacy & Security → Paste from Other Apps",
+      "autocomplete": "Paste from Other Apps",
+      "icon": {
+        "path": "3E5DFC7D-070E-4320-8410-E9670DFF38E8.png"
+      },
+      "text": {
+        "copy": "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_Pasteboard",
+        "largetype": "System Settings → Privacy & Security → Paste from Other Apps"
+      }
+    }
+  ]
+}

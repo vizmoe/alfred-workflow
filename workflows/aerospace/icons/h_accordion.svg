@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 64 64" role="img">
+<title>Horizontal accordion: expanded window with folded windows at the sides</title>
+<rect x="1" y="1" width="62" height="62" rx="14" fill="#17212E" stroke="#46566B" stroke-width="1.5"/>
+<rect x="6" y="10" width="52" height="44" rx="5" fill="#0D151F" stroke="#8298AF" stroke-width="1.5"/>
+<rect x="10" y="20" width="44" height="24" rx="2" fill="#786BA5"/>
+<rect x="16" y="17" width="32" height="30" rx="2" fill="#A08CCB" stroke="#0D151F" stroke-width="2"/>
+<rect x="22" y="14" width="20" height="36" rx="2" fill="#C4AEFF" stroke="#0D151F" stroke-width="2"/>
+</svg>

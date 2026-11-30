@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>bundleid</key>
+	<string>moe.viz.now-playing.alfred</string>
+	<key>category</key>
+	<string>Tools</string>
+	<key>connections</key>
+	<dict>
+		<key>A770E872-6BBE-45D3-E625-CAD99E193A6D</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>3999F92C-0078-CF05-6E29-E4181F9F603E</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+	</dict>
+	<key>createdby</key>
+	<string>vizmoe</string>
+	<key>description</key>
+	<string>View the current track and control media playback.</string>
+	<key>disabled</key>
+	<true/>
+	<key>name</key>
+	<string>Now Playing</string>
+	<key>objects</key>
+	<array>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>alfredfiltersresults</key>
+				<false/>
+				<key>alfredfiltersresultsmatchmode</key>
+				<integer>0</integer>
+				<key>argumenttreatemptyqueryasnil</key>
+				<false/>
+				<key>argumenttrimmode</key>
+				<integer>0</integer>
+				<key>argumenttype</key>
+				<integer>1</integer>
+				<key>escaping</key>
+				<integer>102</integer>
+				<key>keyword</key>
+				<string>{var:keyword}</string>
+				<key>queuedelaycustom</key>
+				<integer>3</integer>
+				<key>queuedelayimmediatelyinitially</key>
+				<true/>
+				<key>queuedelaymode</key>
+				<integer>0</integer>
+				<key>queuemode</key>
+				<integer>1</integer>
+				<key>runningsubtext</key>
+				<string>Loading...</string>
+				<key>script</key>
+				<string></string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string>filter.sh</string>
+				<key>subtext</key>
+				<string>View the current track, control playback, or copy track details</string>
+				<key>title</key>
+				<string>Now Playing</string>
+				<key>type</key>
+				<integer>8</integer>
+				<key>withspace</key>
+				<false/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.scriptfilter</string>
+			<key>uid</key>
+			<string>A770E872-6BBE-45D3-E625-CAD99E193A6D</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>concurrently</key>
+				<false/>
+				<key>escaping</key>
+				<integer>102</integer>
+				<key>script</key>
+				<string></string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string>action.sh</string>
+				<key>type</key>
+				<integer>8</integer>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.action.script</string>
+			<key>uid</key>
+			<string>3999F92C-0078-CF05-6E29-E4181F9F603E</string>
+			<key>version</key>
+			<integer>2</integer>
+		</dict>
+	</array>
+	<key>readme</key>
+	<string>## Usage
+
+Type `np` or `nowplaying` to view the current track and available playback controls. While a track is playing, Alfred automatically refreshes elapsed time every second while preserving your selection. Add a search term to filter the results.
+
+On the current track:
+- Return: Copy the track summary.
+- Command-Return: Toggle play/pause.
+- Option-Return: Skip to the next track.
+- Control-Return: Go to the previous track.
+- Shift-Return: Copy the raw track metadata as JSON.
+
+Choose a control to play, pause, skip tracks, or seek by 15 seconds when playback position is available. You can also open the media app when it provides an app identifier.
+
+## Requirements
+
+Install `nowplaying-cli` with Homebrew: `brew install nowplaying-cli`. The workflow uses the version in `/opt/homebrew/bin` when available, then searches PATH. Media information and controls depend on what the current app exposes through macOS MediaRemote, a private Apple framework.</string>
+	<key>uidata</key>
+	<dict>
+		<key>3999F92C-0078-CF05-6E29-E4181F9F603E</key>
+		<dict>
+			<key>xpos</key>
+			<integer>420</integer>
+			<key>ypos</key>
+			<integer>120</integer>
+		</dict>
+		<key>A770E872-6BBE-45D3-E625-CAD99E193A6D</key>
+		<dict>
+			<key>xpos</key>
+			<integer>120</integer>
+			<key>ypos</key>
+			<integer>120</integer>
+		</dict>
+	</dict>
+	<key>userconfigurationconfig</key>
+	<array>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string>np||nowplaying</string>
+				<key>placeholder</key>
+				<string>np||nowplaying</string>
+				<key>required</key>
+				<true/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string>Keywords separated by || to open Now Playing.</string>
+			<key>label</key>
+			<string>Keywords</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>keyword</string>
+		</dict>
+	</array>
+	<key>version</key>
+	<string>1.1.0</string>
+	<key>webaddress</key>
+	<string>https://github.com/raycast/extensions/tree/main/extensions/nowplaying-cli/</string>
+</dict>
+</plist>

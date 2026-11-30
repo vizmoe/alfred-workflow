@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 128 128">
+  <title>Open Annotation Editor</title>
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2=".8" y2="1">
+      <stop stop-color="#416fff"/><stop offset="1" stop-color="#163ed8"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="28" fill="url(#tile)" stroke="#97b4ff" stroke-opacity=".45" stroke-width="1.5"/>
+  <g fill="none" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M70 32H38a6 6 0 0 0-6 6v52a6 6 0 0 0 6 6h52a6 6 0 0 0 6-6V65"/><path d="m50 71 38-38 12 12-38 38-17 5z" fill="white" fill-opacity=".2"/><path d="m81 40 12 12M50 71l12 12"/>
+  </g>
+</svg>

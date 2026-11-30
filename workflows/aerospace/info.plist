@@ -1,0 +1,358 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>bundleid</key>
+	<string>moe.viz.aerospace.alfred</string>
+	<key>category</key>
+	<string>Tools</string>
+	<key>connections</key>
+	<dict>
+		<key>40AB5B3D-BE66-5BDE-9803-F2E889291792</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>58023F23-8D9A-56AB-B712-D4481C419D68</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>41C51506-EBB3-57E1-AB20-52AAF8953CFB</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>40AB5B3D-BE66-5BDE-9803-F2E889291792</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>DDF16B31-0E48-5ADE-AB43-4F55B9861849</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>40AB5B3D-BE66-5BDE-9803-F2E889291792</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+	</dict>
+	<key>createdby</key>
+	<string>vizmoe</string>
+	<key>description</key>
+	<string>Set workspace and focused container layouts, window modes, fullscreen, and flatten workspace trees.</string>
+	<key>disabled</key>
+	<false/>
+	<key>name</key>
+	<string>AeroSpace</string>
+	<key>objects</key>
+	<array>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>alfredfiltersresults</key>
+				<false/>
+				<key>alfredfiltersresultsmatchmode</key>
+				<integer>0</integer>
+				<key>argumenttreatemptyqueryasnil</key>
+				<false/>
+				<key>argumenttrimmode</key>
+				<integer>0</integer>
+				<key>argumenttype</key>
+				<integer>1</integer>
+				<key>escaping</key>
+				<integer>0</integer>
+				<key>keyword</key>
+				<string>{var:keyword}</string>
+				<key>queuedelaycustom</key>
+				<integer>2</integer>
+				<key>queuedelayimmediatelyinitially</key>
+				<true/>
+				<key>queuedelaymode</key>
+				<integer>0</integer>
+				<key>queuemode</key>
+				<integer>1</integer>
+				<key>runningsubtext</key>
+				<string>Reading the focused workspace and window…</string>
+				<key>script</key>
+				<string></string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string>filter.sh</string>
+				<key>subtext</key>
+				<string>Choose workspace or container, then an explicit command</string>
+				<key>title</key>
+				<string>AeroSpace Control</string>
+				<key>type</key>
+				<integer>8</integer>
+				<key>withspace</key>
+				<true/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.scriptfilter</string>
+			<key>uid</key>
+			<string>DDF16B31-0E48-5ADE-AB43-4F55B9861849</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>concurrently</key>
+				<false/>
+				<key>escaping</key>
+				<integer>0</integer>
+				<key>script</key>
+				<string></string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string>run.sh</string>
+				<key>type</key>
+				<integer>8</integer>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.action.script</string>
+			<key>uid</key>
+			<string>40AB5B3D-BE66-5BDE-9803-F2E889291792</string>
+			<key>version</key>
+			<integer>2</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>lastpathcomponent</key>
+				<false/>
+				<key>onlyshowifquerypopulated</key>
+				<true/>
+				<key>removeextension</key>
+				<false/>
+				<key>text</key>
+				<string>{query}</string>
+				<key>title</key>
+				<string>AeroSpace Control</string>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.output.notification</string>
+			<key>uid</key>
+			<string>58023F23-8D9A-56AB-B712-D4481C419D68</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>availableviaurlhandler</key>
+				<false/>
+				<key>triggerid</key>
+				<string>action</string>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.trigger.external</string>
+			<key>uid</key>
+			<string>41C51506-EBB3-57E1-AB20-52AAF8953CFB</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+	</array>
+	<key>readme</key>
+	<string># AeroSpace Control
+
+Set workspace layouts and the focused window or container from Alfred. All workflow controls, configuration, and messages are in English. Every operation selects an explicit state.
+
+## Usage
+
+Type `aerospace` in Alfred, choose **Workspace** or **Container / Window**, then choose a command. You can also type the full input directly. Press Return to run a selected command. Tab completes a scope or command.
+
+### Workspace commands
+
+Type `aerospace workspace` to list commands for the focused workspace. Its layout has exactly four choices:
+
+- `aerospace workspace h_tiles`: **Horizontal Tiles** — arrange the workspace root side-by-side.
+- `aerospace workspace v_tiles`: **Vertical Tiles** — arrange the workspace root top-to-bottom.
+- `aerospace workspace h_accordion`: **Horizontal Accordion** — use an accordion along the horizontal axis.
+- `aerospace workspace v_accordion`: **Vertical Accordion** — use an accordion along the vertical axis.
+
+`aerospace workspace flatten-workspace-tree` removes nested tiling groups in the focused workspace.
+
+### Container and window commands
+
+Type `aerospace container` to list commands for the focused window or its parent container:
+
+- `aerospace container h_tiles` / `v_tiles`: arrange the focused window's parent container side-by-side / top-to-bottom.
+- `aerospace container h_accordion` / `v_accordion`: set its parent container to a horizontal / vertical accordion.
+- `aerospace container floating`: exit AeroSpace fullscreen and make the focused window floating.
+- `aerospace container tiling`: exit AeroSpace fullscreen and make the focused window tiling.
+- `aerospace container fullscreen on`: enter AeroSpace fullscreen.
+- `aerospace container fullscreen off`: exit AeroSpace fullscreen.
+
+These are Alfred inputs. Workspace layout commands call `aerospace layout --root --workspace &lt;name&gt; &lt;layout&gt;`. Container layout commands call `aerospace layout --window-id &lt;id&gt; &lt;layout&gt;` to change that window's parent container. Container layout choices are unavailable for floating windows; choose **Tiling** first.
+
+Workspace layout commands target the **workspace root**, including when the focused window floats. Nested groups remain intact until you choose **Flatten Workspace Tree**. Flattening does not run `balance-sizes` or change floating windows to tiling.
+
+Fullscreen means **AeroSpace fullscreen**. It stays in the AeroSpace workspace and preserves configured outer gaps. It does not create a macOS native fullscreen Space.
+
+The menu shows the target workspace, application, and current layout. Selection captures a workspace name or window ID and passes it explicitly to AeroSpace. If that window closes before execution, the action reports an error instead of falling back to another window. Container and window commands are unavailable on an empty workspace; workspace commands remain available.
+
+## Requirements and installation
+
+- macOS with Alfred 5 or Alfred 6 and a Powerpack license.
+- AeroSpace running with Accessibility permission. Tested with **AeroSpace 0.21.3-Beta**; requires `layout --root --workspace` and the current JSON list format.
+- Only built-in macOS `zsh` and JavaScript for Automation are used at runtime. No Python, Node.js, or additional package installation is required.
+
+Double-click **AeroSpace Control.alfredworkflow** to import. If already installed, use it directly.
+
+Open Workflow Configuration to change:
+
+- **Keyword**: `aerospace` by default.
+- **AeroSpace CLI Path**: leave blank to search `/opt/homebrew/bin/aerospace`, `/usr/local/bin/aerospace`, then `PATH`. Set an absolute path if using a custom installation.
+- **Success Notifications**: off by default. Errors are sent to an Alfred notification and the workflow debugger.
+
+## External trigger
+
+Bundle ID: `moe.viz.aerospace.alfred`. Trigger ID: `action`. Pass a scoped command without the Alfred keyword, for example `workspace h_tiles`, `workspace flatten-workspace-tree`, `container floating`, or `container fullscreen off`. The accepted commands are the same as those listed above. Unscoped commands are rejected.
+
+## Troubleshooting
+
+If `AeroSpace.app` is not running when a command or menu is invoked, the workflow starts `AeroSpace.app` in the background and waits for the server to become ready. If the menu still reports that AeroSpace is unavailable, verify that `AeroSpace.app` is installed and has Accessibility access in System Settings. For a missing executable, set AeroSpace CLI Path in Workflow Configuration. Failed or timed-out commands appear in the Alfred debugger. Commands time out after four seconds; reopening the menu refreshes the target.
+
+## Credits
+
+Created by **shiro** · Category **Tools**.
+
+Independent Alfred integration for [AeroSpace](https://github.com/nikitabobko/AeroSpace). The workflow's main icon is converted from AeroSpace 0.21.3-Beta's application icon. AeroSpace and its icon are distributed under the MIT license; see `AEROSPACE-LICENSE.txt`. The command diagrams are original artwork, with editable SVG sources and PNG exports in `icons/`, covered by the workflow's MIT license; see `LICENSE.txt`.
+
+Command reference: [layout](https://nikitabobko.github.io/AeroSpace/commands#layout), [fullscreen](https://nikitabobko.github.io/AeroSpace/commands#fullscreen), and [flatten-workspace-tree](https://nikitabobko.github.io/AeroSpace/commands#flatten-workspace-tree).
+</string>
+	<key>uidata</key>
+	<dict>
+		<key>40AB5B3D-BE66-5BDE-9803-F2E889291792</key>
+		<dict>
+			<key>note</key>
+			<string>Uses the captured target</string>
+			<key>xpos</key>
+			<integer>390</integer>
+			<key>ypos</key>
+			<integer>120</integer>
+		</dict>
+		<key>41C51506-EBB3-57E1-AB20-52AAF8953CFB</key>
+		<dict>
+			<key>note</key>
+			<string>Pass a scoped command</string>
+			<key>xpos</key>
+			<integer>40</integer>
+			<key>ypos</key>
+			<integer>200</integer>
+		</dict>
+		<key>58023F23-8D9A-56AB-B712-D4481C419D68</key>
+		<dict>
+			<key>note</key>
+			<string>Errors and optional confirmations</string>
+			<key>xpos</key>
+			<integer>700</integer>
+			<key>ypos</key>
+			<integer>120</integer>
+		</dict>
+		<key>DDF16B31-0E48-5ADE-AB43-4F55B9861849</key>
+		<dict>
+			<key>note</key>
+			<string>Choose an action</string>
+			<key>xpos</key>
+			<integer>40</integer>
+			<key>ypos</key>
+			<integer>40</integer>
+		</dict>
+	</dict>
+	<key>userconfigurationconfig</key>
+	<array>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string>aerospace</string>
+				<key>placeholder</key>
+				<string>aerospace</string>
+				<key>required</key>
+				<true/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string>Use aerospace workspace &lt;command&gt; or aerospace container &lt;command&gt;.</string>
+			<key>label</key>
+			<string>Keyword</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>keyword</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string></string>
+				<key>placeholder</key>
+				<string>/opt/homebrew/bin/aerospace</string>
+				<key>required</key>
+				<false/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string>Optional absolute path. Leave blank to detect Homebrew installations and PATH.</string>
+			<key>label</key>
+			<string>AeroSpace CLI Path</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>aerospace_path</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<false/>
+				<key>required</key>
+				<false/>
+				<key>text</key>
+				<string>Notify after successful actions</string>
+			</dict>
+			<key>description</key>
+			<string>Errors are always reported. Enable this to also confirm successful actions.</string>
+			<key>label</key>
+			<string>Success Notifications</string>
+			<key>type</key>
+			<string>checkbox</string>
+			<key>variable</key>
+			<string>notify_success</string>
+		</dict>
+	</array>
+	<key>variables</key>
+	<dict>
+		<key>aerospace_path</key>
+		<string></string>
+		<key>keyword</key>
+		<string>aerospace</string>
+		<key>notify_success</key>
+		<string>0</string>
+	</dict>
+	<key>variablesdontexport</key>
+	<array/>
+	<key>version</key>
+	<string>1.2.0</string>
+	<key>webaddress</key>
+	<string>https://nikitabobko.github.io/AeroSpace/commands</string>
+</dict>
+</plist>

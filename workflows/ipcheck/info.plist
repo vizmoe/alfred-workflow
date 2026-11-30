@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>bundleid</key>
+	<string>moe.viz.ipcheck.alfred</string>
+	<key>category</key>
+	<string>Tools</string>
+	<key>connections</key>
+	<dict>
+		<key>19060AC3-BC68-9376-59D7-8E9ADE78EEF4</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>9B2E4E4A-8A3F-4E91-9D6C-4C1F8B7E2A10</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>8D613710-D5AD-6A13-B11F-2D8EC4F781B1</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>19060AC3-BC68-9376-59D7-8E9ADE78EEF4</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+	</dict>
+	<key>createdby</key>
+	<string>vizmoe</string>
+	<key>description</key>
+	<string>View and copy local and public IP addresses.</string>
+	<key>disabled</key>
+	<false/>
+	<key>name</key>
+	<string>IPCheck</string>
+	<key>objects</key>
+	<array>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>alfredfiltersresults</key>
+				<true/>
+				<key>alfredfiltersresultsmatchmode</key>
+				<integer>2</integer>
+				<key>argumenttreatemptyqueryasnil</key>
+				<false/>
+				<key>argumenttrimmode</key>
+				<integer>0</integer>
+				<key>argumenttype</key>
+				<integer>1</integer>
+				<key>escaping</key>
+				<integer>102</integer>
+				<key>keyword</key>
+				<string>{var:keyword}</string>
+				<key>queuedelaycustom</key>
+				<integer>3</integer>
+				<key>queuedelayimmediatelyinitially</key>
+				<true/>
+				<key>queuedelaymode</key>
+				<integer>0</integer>
+				<key>queuemode</key>
+				<integer>1</integer>
+				<key>runningsubtext</key>
+				<string>Loading...</string>
+				<key>script</key>
+				<string></string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string>filter.sh</string>
+				<key>subtext</key>
+				<string>View local and public IP addresses; type to filter</string>
+				<key>title</key>
+				<string>IPCheck</string>
+				<key>type</key>
+				<integer>8</integer>
+				<key>withspace</key>
+				<false/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.scriptfilter</string>
+			<key>uid</key>
+			<string>8D613710-D5AD-6A13-B11F-2D8EC4F781B1</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>concurrently</key>
+				<false/>
+				<key>escaping</key>
+				<integer>102</integer>
+				<key>script</key>
+				<string></string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string>action.sh</string>
+				<key>type</key>
+				<integer>8</integer>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.action.script</string>
+			<key>uid</key>
+			<string>19060AC3-BC68-9376-59D7-8E9ADE78EEF4</string>
+			<key>version</key>
+			<integer>2</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>lastpathcomponent</key>
+				<false/>
+				<key>onlyshowifquerypopulated</key>
+				<true/>
+				<key>removeextension</key>
+				<false/>
+				<key>text</key>
+				<string>{query}</string>
+				<key>title</key>
+				<string>IPCheck</string>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.output.notification</string>
+			<key>uid</key>
+			<string>9B2E4E4A-8A3F-4E91-9D6C-4C1F8B7E2A10</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+	</array>
+	<key>readme</key>
+	<string>## Usage
+
+Type `ipcheck` to view local, Tailnet, and public IP addresses from multiple sources. Add search terms in any order to filter the results instantly in Alfred.
+
+- Return: Copy the selected IP address.
+- Command-Return: Open the address on IPCheck.ing.
+- Option-Return: Copy the address with its source and details.
+
+Public IP lookups require an internet connection. IPv6-only sources also need a working IPv6 route through the current network or VPN. A local IPv6 address does not guarantee public IPv6 connectivity. Unavailable sources show the network or HTTP error and cannot be copied as an address.
+
+Interface addresses are labelled Local IPv4 or Local IPv6. Tailnet addresses (IPv4 100.64.0.0/10 and IPv6 fd7a:115c:a1e0::/48) are detected from tunnel interfaces, the Tailscale CLI, or active Surge Tailscale policies and labelled Tailnet IPv4 or Tailnet IPv6. Location and country flags are shown for addresses returned by public lookup services using Alfred 6's native `fit` icon resizing. Results use short loose-reload caching so reopening is instant while fresh IP lookups run in the background.
+
+Adapted from the Raycast community extension `ipcheck-ing`.</string>
+	<key>uidata</key>
+	<dict>
+		<key>8D613710-D5AD-6A13-B11F-2D8EC4F781B1</key>
+		<dict>
+			<key>xpos</key>
+			<integer>120</integer>
+			<key>ypos</key>
+			<integer>120</integer>
+		</dict>
+		<key>19060AC3-BC68-9376-59D7-8E9ADE78EEF4</key>
+		<dict>
+			<key>xpos</key>
+			<integer>420</integer>
+			<key>ypos</key>
+			<integer>120</integer>
+		</dict>
+		<key>9B2E4E4A-8A3F-4E91-9D6C-4C1F8B7E2A10</key>
+		<dict>
+			<key>xpos</key>
+			<integer>720</integer>
+			<key>ypos</key>
+			<integer>120</integer>
+		</dict>
+	</dict>
+	<key>userconfigurationconfig</key>
+	<array>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string>ipcheck</string>
+				<key>placeholder</key>
+				<string>ipcheck</string>
+				<key>required</key>
+				<true/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string>Keyword to open IPCheck in Alfred.</string>
+			<key>label</key>
+			<string>Keyword</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>keyword</string>
+		</dict>
+	</array>
+	<key>version</key>
+	<string>1.1.0</string>
+	<key>webaddress</key>
+	<string>https://github.com/raycast/extensions/tree/870667fc671801a467deb7c4c7fc72992efe3820/extensions/ipcheck-ing/</string>
+</dict>
+</plist>

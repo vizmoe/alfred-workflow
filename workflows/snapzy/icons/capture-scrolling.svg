@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 128 128">
+  <title>Capture Scrolling Page</title>
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2=".8" y2="1">
+      <stop stop-color="#416fff"/><stop offset="1" stop-color="#163ed8"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="28" fill="url(#tile)" stroke="#97b4ff" stroke-opacity=".45" stroke-width="1.5"/>
+  <g fill="none" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="32" y="28" width="48" height="72" rx="6"/><path d="M44 43h24M44 56h24M44 69h13M44 82h13M94 49v45m-9-9 9 9 9-9"/>
+  </g>
+</svg>

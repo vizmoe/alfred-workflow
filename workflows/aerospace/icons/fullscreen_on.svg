@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 64 64" role="img">
+<title>Enter fullscreen: expand a window toward the screen corners</title>
+<rect x="1" y="1" width="62" height="62" rx="14" fill="#17212E" stroke="#46566B" stroke-width="1.5"/>
+<rect x="6" y="10" width="52" height="44" rx="5" fill="#0D151F" stroke="#8298AF" stroke-width="1.5"/>
+<rect x="25" y="26" width="14" height="12" rx="2" fill="#72C7FF"/>
+<path d="M23 23 L14 17 M14 24 V17 H21 M41 23 L50 17 M43 17 H50 V24 M23 41 L14 47 M14 40 V47 H21 M41 41 L50 47 M43 47 H50 V40" fill="none" stroke="#72C7FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

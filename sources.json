@@ -1,0 +1,191 @@
+[
+  {
+    "directory": "aerospace",
+    "name": "AeroSpace",
+    "source": "synced",
+    "source_directory": "user.workflow.FB32A314-1DC7-424B-8121-8BC3332E1D98",
+    "original_bundle_id": "moe.viz.aerospace",
+    "original_created_by": "vizmoe",
+    "original_website": "https://nikitabobko.github.io/AeroSpace/commands"
+  },
+  {
+    "directory": "betterzip",
+    "name": "BetterZip",
+    "source": "synced",
+    "source_directory": "user.workflow.E5296C1A-59AF-46BD-B661-5FF6246FA802",
+    "original_bundle_id": "com.macitbetter.betterzip.alfred",
+    "original_created_by": "Robert Rezabek",
+    "original_website": "https://macitbetter.com"
+  },
+  {
+    "directory": "bob",
+    "name": "Bob",
+    "source": "synced",
+    "source_directory": "user.workflow.CFF94940-6914-4ECC-95D3-21E412E8DB0C",
+    "original_bundle_id": "com.shiro.bobcontrol",
+    "original_created_by": "vizmoe",
+    "original_website": "https://bobtranslate.com/guide/integration/applescript.html"
+  },
+  {
+    "directory": "calculate-anything",
+    "name": "Calculate Anything",
+    "source": "synced",
+    "source_directory": "user.workflow.9D9A787B-0409-4026-A9D6-BFA174568517",
+    "original_bundle_id": "com.alfred.calculateanything",
+    "original_created_by": "Biati Digital",
+    "original_website": "https://github.com/biati-digital/alfred-calculate-anything"
+  },
+  {
+    "directory": "cleanshot-x",
+    "name": "CleanShot X",
+    "source": "local",
+    "source_directory": "user.workflow.9F93FE9A-21F8-4A42-9E05-6B9A72D59F59",
+    "original_bundle_id": "com.codex.alfred.cleanshotx",
+    "original_created_by": "vizmoe",
+    "original_website": "https://github.com/raycast/extensions/tree/870667fc671801a467deb7c4c7fc72992efe3820/extensions/cleanshotx/"
+  },
+  {
+    "directory": "dash",
+    "name": "Dash",
+    "source": "local",
+    "source_directory": "user.workflow.24C06810-B0AE-4E75-AA63-63D813FE573A",
+    "original_bundle_id": "com.kapeli.dash.workflow",
+    "original_created_by": "Kapeli",
+    "original_website": "kapeli.com"
+  },
+  {
+    "directory": "eudic",
+    "name": "Eudic",
+    "source": "synced",
+    "source_directory": "user.workflow.D4870077-79F1-4B9A-A766-018BCC5D735C",
+    "original_bundle_id": "blog.jingyi.eudic",
+    "original_created_by": "jingyi",
+    "original_website": "https://jingyi.blog"
+  },
+  {
+    "directory": "index-converter",
+    "name": "Index Converter",
+    "source": "synced",
+    "source_directory": "user.workflow.E1AF8547-7884-4AEE-BA0F-A363A2ED2261",
+    "original_bundle_id": "moe.viz.alfred.index-converter",
+    "original_created_by": "vizmoe",
+    "original_website": "https://github.com/vizmoe/serverless/tree/main/index-converter"
+  },
+  {
+    "directory": "ipcheck",
+    "name": "IPCheck",
+    "source": "synced",
+    "source_directory": "user.workflow.2D93F8CC-7B20-4D9B-B7D8-7F2F14B05C91",
+    "original_bundle_id": "com.codex.alfred.ipcheck",
+    "original_created_by": "vizmoe",
+    "original_website": "https://github.com/raycast/extensions/tree/870667fc671801a467deb7c4c7fc72992efe3820/extensions/ipcheck-ing/"
+  },
+  {
+    "directory": "kill-process",
+    "name": "Kill Process",
+    "source": "synced",
+    "source_directory": "user.workflow.6F3BAAE0-1B5E-4F69-A1C8-3F5B035D2D01",
+    "original_bundle_id": "com.codex.alfred.kill-process",
+    "original_created_by": "vizmoe",
+    "original_website": "https://github.com/raycast/extensions/tree/b2293b093846d374e0b703c832787dd2015800b3/extensions/kill-process/"
+  },
+  {
+    "directory": "memos",
+    "name": "Memos",
+    "source": "local",
+    "source_directory": "user.workflow.4817E106-EE7E-4ED3-B4C3-B26EEC5403F7",
+    "original_bundle_id": "moe.viz.saveclipboard",
+    "original_created_by": "vizmoe",
+    "original_website": ""
+  },
+  {
+    "directory": "now-playing",
+    "name": "Now Playing",
+    "source": "synced",
+    "source_directory": "user.workflow.0C7E287B-05F5-47CB-9C75-59F8F0F5C7A7",
+    "original_bundle_id": "moe.viz.alfred.nowplaying",
+    "original_created_by": "vizmoe",
+    "original_website": "https://github.com/raycast/extensions/tree/main/extensions/nowplaying-cli/"
+  },
+  {
+    "directory": "rime-custom-phrase",
+    "name": "Rime Custom Phrase",
+    "source": "synced",
+    "source_directory": "user.workflow.BF1913BB-3C59-43FB-BF1B-B72FD007F8A9",
+    "original_bundle_id": "moe.viz.alfred.create-custom-phrase",
+    "original_created_by": "vizmoe",
+    "original_website": "https://github.com/vizmoe/rime"
+  },
+  {
+    "directory": "screen-off",
+    "name": "Screen Off",
+    "source": "synced",
+    "source_directory": "user.workflow.E6A1680F-5FA5-5A5C-9123-8A1CB0F009E6",
+    "original_bundle_id": "moe.viz.alfred.screenoff",
+    "original_created_by": "vizmoe",
+    "original_website": ""
+  },
+  {
+    "directory": "share-with-airdrop",
+    "name": "Share with AirDrop",
+    "source": "synced",
+    "source_directory": "user.workflow.5B4BB5E6-83E6-44D1-AB85-C662516B46D3",
+    "original_bundle_id": "com.alfredapp.vitor.sharewithairdrop",
+    "original_created_by": "Vítor Galvão",
+    "original_website": "https://github.com/alfredapp/share-with-airdrop-workflow/"
+  },
+  {
+    "directory": "shrieking-chimes",
+    "name": "Shrieking Chimes",
+    "source": "synced",
+    "source_directory": "user.workflow.0C18FE4B-697F-419B-AB7F-459F41257279",
+    "original_bundle_id": "com.vitorgalvao.alfred.shriekingchimes",
+    "original_created_by": "Vítor Galvão",
+    "original_website": "https://github.com/vitorgalvao/shrieking-chimes-workflow/"
+  },
+  {
+    "directory": "snapzy",
+    "name": "Snapzy",
+    "source": "synced",
+    "source_directory": "user.workflow.68C7AC2D-BDE0-4851-972E-CC43E6F593D0",
+    "original_bundle_id": "moe.viz.snapzy",
+    "original_created_by": "vizmoe",
+    "original_website": "https://snapzy.app/docs/url-scheme/"
+  },
+  {
+    "directory": "soulver",
+    "name": "Soulver",
+    "source": "synced",
+    "source_directory": "user.workflow.E9457E15-6F57-4755-93ED-BC003305B7BC",
+    "original_bundle_id": "app.soulver.alfredworkflow",
+    "original_created_by": "Soulver.app",
+    "original_website": "https://soulver.app"
+  },
+  {
+    "directory": "system-settings",
+    "name": "System Settings",
+    "source": "synced",
+    "source_directory": "user.workflow.028FFE37-C801-49C4-8BC3-6FE29AAC8831",
+    "original_bundle_id": "moe.viz.alfred.systemsettings",
+    "original_created_by": "Shiro",
+    "original_website": ""
+  },
+  {
+    "directory": "timer-daniel-bader",
+    "name": "Timer",
+    "source": "local",
+    "source_directory": "user.workflow.4657D2A9-EFB9-4E3D-B666-39E5F92324C4",
+    "original_bundle_id": "org.dbader.alfred.timer",
+    "original_created_by": "Daniel Bader",
+    "original_website": "http://dbader.org/blog/alfred-timer-extension"
+  },
+  {
+    "directory": "timer-yuri-mazursky",
+    "name": "Timer",
+    "source": "local",
+    "source_directory": "user.workflow.166E0F22-EBBA-4CEC-9E14-7A45582B3C1D",
+    "original_bundle_id": "timer.workflow",
+    "original_created_by": "Yuri Mazursky",
+    "original_website": "http://colomolome.com"
+  }
+]

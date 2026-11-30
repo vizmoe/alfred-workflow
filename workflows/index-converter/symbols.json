@@ -1,0 +1,42 @@
+{
+  "groups": {
+    "NQ": [
+      "NQ",
+      "NDX",
+      "QQQ"
+    ],
+    "ES": [
+      "ES",
+      "SPX",
+      "SPY"
+    ],
+    "RTY": [
+      "RTY",
+      "RUT",
+      "IWM"
+    ],
+    "YM": [
+      "YM",
+      "DJI",
+      "DIA"
+    ],
+    "GC": [
+      "GC",
+      "XAUUSD",
+      "GLD"
+    ],
+    "SI": [
+      "SI",
+      "XAGUSD",
+      "SLV"
+    ]
+  },
+  "icons": {
+    "QQQ": "61776C4F-6887-4A25-A678-1C31F843CAE4.png",
+    "NQ": "3F7DE380-C36F-4458-A137-3EA0123C8144.png",
+    "NDX": "2FC1CFC3-582C-4C82-B871-C5700AB3F68F.png",
+    "SPY": "E2C449F3-0C38-47E8-AC8F-C973782C9E65.png",
+    "SPX": "D2928B56-8A07-4D65-AC0F-E6CF219B2AC4.png",
+    "ES": "7F23D7A1-EF10-4A8D-A504-99C8F8C4E034.png"
+  }
+}

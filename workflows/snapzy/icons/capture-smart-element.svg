@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 128 128">
+  <title>Capture Smart Element</title>
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2=".8" y2="1">
+      <stop stop-color="#416fff"/><stop offset="1" stop-color="#163ed8"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="28" fill="url(#tile)" stroke="#97b4ff" stroke-opacity=".45" stroke-width="1.5"/>
+  <g fill="none" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="30" y="32" width="55" height="50" rx="7" stroke-dasharray="5 7"/><path d="m57 52 1 43 11-11 8 16 10-5-8-16 16-2z" fill="#2c54e9"/><path d="M94 28v15m-7-7.5h14" stroke="#bed8ff"/>
+  </g>
+</svg>

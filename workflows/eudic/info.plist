@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>bundleid</key>
+	<string>moe.viz.eudic.alfred</string>
+	<key>category</key>
+	<string>Productivity</string>
+	<key>connections</key>
+	<dict>
+		<key>56982BE6-7409-4E95-883F-45E4B4704DEF</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>E05722E2-9DF4-46A1-A1A3-D54BFA0BBA66</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>965635F2-8B39-498F-9B08-3E6A9DCCE1A8</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>E05722E2-9DF4-46A1-A1A3-D54BFA0BBA66</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>E8FCCB49-6B78-47F6-8BB3-4133DA1F9DF8</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>E05722E2-9DF4-46A1-A1A3-D54BFA0BBA66</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+	</dict>
+	<key>createdby</key>
+	<string>vizmoe</string>
+	<key>description</key>
+	<string>Define a word</string>
+	<key>disabled</key>
+	<true/>
+	<key>name</key>
+	<string>Eudic</string>
+	<key>objects</key>
+	<array>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>argumenttype</key>
+				<integer>0</integer>
+				<key>keyword</key>
+				<string>{var:keyword}</string>
+				<key>subtext</key>
+				<string>Search in Eudic</string>
+				<key>text</key>
+				<string>Eudic</string>
+				<key>withspace</key>
+				<true/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.keyword</string>
+			<key>uid</key>
+			<string>56982BE6-7409-4E95-883F-45E4B4704DEF</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>text</key>
+				<string>Eudic</string>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.trigger.fallback</string>
+			<key>uid</key>
+			<string>E8FCCB49-6B78-47F6-8BB3-4133DA1F9DF8</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>concurrently</key>
+				<false/>
+				<key>escaping</key>
+				<integer>0</integer>
+				<key>script</key>
+				<string>open -b $APP_BUNDLE_ID
+open -b $APP_BUNDLE_ID
+osascript &lt;&lt;EOD
+    tell application id "${APP_BUNDLE_ID}"
+        activate
+        show dic with word "{query}"
+    end tell
+EOD</string>
+				<key>scriptargtype</key>
+				<integer>0</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>type</key>
+				<integer>0</integer>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.action.script</string>
+			<key>uid</key>
+			<string>E05722E2-9DF4-46A1-A1A3-D54BFA0BBA66</string>
+			<key>version</key>
+			<integer>2</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>acceptsfiles</key>
+				<false/>
+				<key>acceptsmulti</key>
+				<integer>0</integer>
+				<key>acceptstext</key>
+				<true/>
+				<key>acceptsurls</key>
+				<false/>
+				<key>name</key>
+				<string>Eudic</string>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.trigger.universalaction</string>
+			<key>uid</key>
+			<string>965635F2-8B39-498F-9B08-3E6A9DCCE1A8</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+	</array>
+	<key>readme</key>
+	<string>Lookup in Eudic
+
+## Attribution
+
+Original workflow by jingyi (`blog.jingyi.eudic`). Source: https://jingyi.blog</string>
+	<key>uidata</key>
+	<dict>
+		<key>56982BE6-7409-4E95-883F-45E4B4704DEF</key>
+		<dict>
+			<key>xpos</key>
+			<real>90.0</real>
+			<key>ypos</key>
+			<real>15.0</real>
+		</dict>
+		<key>965635F2-8B39-498F-9B08-3E6A9DCCE1A8</key>
+		<dict>
+			<key>xpos</key>
+			<real>90.0</real>
+			<key>ypos</key>
+			<real>275.0</real>
+		</dict>
+		<key>E05722E2-9DF4-46A1-A1A3-D54BFA0BBA66</key>
+		<dict>
+			<key>xpos</key>
+			<real>410.0</real>
+			<key>ypos</key>
+			<real>140.0</real>
+		</dict>
+		<key>E8FCCB49-6B78-47F6-8BB3-4133DA1F9DF8</key>
+		<dict>
+			<key>xpos</key>
+			<real>90.0</real>
+			<key>ypos</key>
+			<real>140.0</real>
+		</dict>
+	</dict>
+	<key>userconfigurationconfig</key>
+	<array>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string>eudic</string>
+				<key>placeholder</key>
+				<string>keyword trigger</string>
+				<key>required</key>
+				<true/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string>Specify the keyword you'd like to trigger this workflow</string>
+			<key>label</key>
+			<string>Workflow Keyword</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>keyword</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string>com.eusoft.eudic</string>
+				<key>pairs</key>
+				<array>
+					<array>
+						<string>Eudic Pro</string>
+						<string>com.eusoft.eudic</string>
+					</array>
+					<array>
+						<string>Eudic Lite</string>
+						<string>com.eusoft.freeeudic</string>
+					</array>
+				</array>
+			</dict>
+			<key>description</key>
+			<string></string>
+			<key>label</key>
+			<string>Eudic Version</string>
+			<key>type</key>
+			<string>popupbutton</string>
+			<key>variable</key>
+			<string>APP_BUNDLE_ID</string>
+		</dict>
+	</array>
+	<key>variablesdontexport</key>
+	<array/>
+	<key>version</key>
+	<string>2.0</string>
+	<key>webaddress</key>
+	<string>https://jingyi.blog</string>
+</dict>
+</plist>

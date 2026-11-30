@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 64 64" role="img">
+<title>Floating: a detached window overlaps other windows</title>
+<rect x="1" y="1" width="62" height="62" rx="14" fill="#17212E" stroke="#46566B" stroke-width="1.5"/>
+<rect x="6" y="10" width="52" height="44" rx="5" fill="#0D151F" stroke="#8298AF" stroke-width="1.5"/>
+<rect x="10" y="14" width="18" height="36" rx="2" fill="#476175"/>
+<rect x="32" y="14" width="22" height="36" rx="2" fill="#476175"/>
+<rect x="18" y="25" width="29" height="20" rx="3" fill="#76DFC1" stroke="#0D151F" stroke-width="3"/>
+<path d="M23 30 H42" fill="none" stroke="#245D56" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

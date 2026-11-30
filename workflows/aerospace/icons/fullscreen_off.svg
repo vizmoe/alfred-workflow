@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 64 64" role="img">
+<title>Exit fullscreen: restore a smaller window</title>
+<rect x="1" y="1" width="62" height="62" rx="14" fill="#17212E" stroke="#46566B" stroke-width="1.5"/>
+<rect x="6" y="10" width="52" height="44" rx="5" fill="#0D151F" stroke="#8298AF" stroke-width="1.5"/>
+<rect x="24" y="25" width="16" height="14" rx="2" fill="#72C7FF"/>
+<path d="M13 16 L21 22 M14 22 H21 V15 M51 16 L43 22 M43 15 V22 H50 M13 48 L21 42 M14 42 H21 V49 M51 48 L43 42 M43 49 V42 H50" fill="none" stroke="#9CB8CE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

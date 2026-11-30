@@ -1,0 +1,303 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>bundleid</key>
+	<string>moe.viz.rime-custom-phrase.alfred</string>
+	<key>category</key>
+	<string>Tools</string>
+	<key>connections</key>
+	<dict>
+		<key>7A4E9C21-5B83-4D6F-A192-8E3C6B4D2F10</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>CBAF5191-7A5D-40F4-886D-1B736249DCA2</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>CBAF5191-7A5D-40F4-886D-1B736249DCA2</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>F6CF122B-0FB8-4CF2-A13F-6DA5DFBFA934</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>F6CF122B-0FB8-4CF2-A13F-6DA5DFBFA934</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>C3A79594-ED83-4A14-BFE8-446E7E5D667F</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+	</dict>
+	<key>createdby</key>
+	<string>vizmoe</string>
+	<key>description</key>
+	<string>Add Rime phrases with editable pinyin and automatic English dictionary routing.</string>
+	<key>disabled</key>
+	<false/>
+	<key>name</key>
+	<string>Rime Custom Phrase</string>
+	<key>objects</key>
+	<array>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>alfredfiltersresults</key>
+				<false/>
+				<key>alfredfiltersresultsmatchmode</key>
+				<integer>0</integer>
+				<key>argumenttreatemptyqueryasnil</key>
+				<false/>
+				<key>argumenttrimmode</key>
+				<integer>0</integer>
+				<key>argumenttype</key>
+				<integer>1</integer>
+				<key>escaping</key>
+				<integer>0</integer>
+				<key>keyword</key>
+				<string>{var:keyword}</string>
+				<key>queuedelaycustom</key>
+				<integer>1</integer>
+				<key>queuedelayimmediatelyinitially</key>
+				<true/>
+				<key>queuedelaymode</key>
+				<integer>0</integer>
+				<key>queuemode</key>
+				<integer>1</integer>
+				<key>runningsubtext</key>
+				<string>Generating input code…</string>
+				<key>script</key>
+				<string>exec ./ccp filter "$1"</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>subtext</key>
+				<string>Enter a phrase, review its input code, then press Return to add it</string>
+				<key>title</key>
+				<string>Rime Custom Phrase</string>
+				<key>type</key>
+				<integer>0</integer>
+				<key>withspace</key>
+				<true/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.scriptfilter</string>
+			<key>uid</key>
+			<string>CBAF5191-7A5D-40F4-886D-1B736249DCA2</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>acceptsfiles</key>
+				<false/>
+				<key>acceptsmulti</key>
+				<integer>0</integer>
+				<key>acceptstext</key>
+				<true/>
+				<key>acceptsurls</key>
+				<false/>
+				<key>name</key>
+				<string>Add to Rime Custom Phrase</string>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.trigger.universalaction</string>
+			<key>uid</key>
+			<string>7A4E9C21-5B83-4D6F-A192-8E3C6B4D2F10</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>concurrently</key>
+				<false/>
+				<key>escaping</key>
+				<integer>0</integer>
+				<key>script</key>
+				<string>exec ./ccp append "$1"</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>type</key>
+				<integer>0</integer>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.action.script</string>
+			<key>uid</key>
+			<string>F6CF122B-0FB8-4CF2-A13F-6DA5DFBFA934</string>
+			<key>version</key>
+			<integer>2</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>lastpathcomponent</key>
+				<false/>
+				<key>onlyshowifquerypopulated</key>
+				<true/>
+				<key>removeextension</key>
+				<false/>
+				<key>text</key>
+				<string>{query}</string>
+				<key>title</key>
+				<string>Create Custom Phrase</string>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.output.notification</string>
+			<key>uid</key>
+			<string>C3A79594-ED83-4A14-BFE8-446E7E5D667F</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+	</array>
+	<key>readme</key>
+	<string>## Usage
+
+Type `rcp` followed by a phrase to preview its input code, then press Return to add it to your Rime dictionary. You can also select text anywhere and trigger the **Add to Rime Custom Phrase** Universal Action to open the preview pre-filled.
+
+Phrases containing only English letters and spaces use the English dictionary. For example, `rcp Open AI` saves the phrase `Open AI` with the automatic code `openai` (lowercase, no spaces), even if an explicit code is supplied. Other phrases retain the pinyin/custom-code behavior.
+
+For other phrases, choose **Edit Input Code** to fill in the suggested pinyin for editing, or provide a code directly: `rcp 重庆 / chong qing`. Separate the phrase and input code with ` / `, including the spaces.
+
+Review the suggested pronunciation before saving, especially for names and characters with multiple readings. Pinyin is generated by macOS, with tone marks removed and `v` used for `ü`.
+
+## Setup
+
+Choose existing Rime dictionaries for other phrases and English phrases in **Configure Workflow…**. The workflow skips duplicate phrase/code pairs and reports the result through an Alfred notification. Redeploy Rime after adding entries.
+
+See the included README.md for details and ccp.swift for the source.</string>
+	<key>uidata</key>
+	<dict>
+		<key>7A4E9C21-5B83-4D6F-A192-8E3C6B4D2F10</key>
+		<dict>
+			<key>xpos</key>
+			<real>80.0</real>
+			<key>ypos</key>
+			<real>220.0</real>
+		</dict>
+		<key>C3A79594-ED83-4A14-BFE8-446E7E5D667F</key>
+		<dict>
+			<key>xpos</key>
+			<real>740.0</real>
+			<key>ypos</key>
+			<real>80.0</real>
+		</dict>
+		<key>CBAF5191-7A5D-40F4-886D-1B736249DCA2</key>
+		<dict>
+			<key>xpos</key>
+			<real>280.0</real>
+			<key>ypos</key>
+			<real>80.0</real>
+		</dict>
+		<key>F6CF122B-0FB8-4CF2-A13F-6DA5DFBFA934</key>
+		<dict>
+			<key>xpos</key>
+			<real>520.0</real>
+			<key>ypos</key>
+			<real>80.0</real>
+		</dict>
+	</dict>
+	<key>userconfigurationconfig</key>
+	<array>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string>rcp</string>
+				<key>placeholder</key>
+				<string>rcp</string>
+				<key>required</key>
+				<true/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string>Keyword to preview and append a Rime custom phrase.</string>
+			<key>label</key>
+			<string>Keyword</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>keyword</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string>~/workspace/rime/dicts/extended.dict.yaml</string>
+				<key>placeholder</key>
+				<string>Absolute path to the dictionary</string>
+				<key>required</key>
+				<true/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string>Path to an existing Rime dictionary. Supports ~ for your home folder.</string>
+			<key>label</key>
+			<string>Dictionary Path</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>CCP_DICTIONARY_PATH</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string>~/workspace/rime/dicts/extended.en.dict.yaml</string>
+				<key>placeholder</key>
+				<string>Absolute path to the English dictionary</string>
+				<key>required</key>
+				<true/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string>Existing dictionary for phrases containing only English letters and spaces. Supports ~ for your home folder.</string>
+			<key>label</key>
+			<string>English Dictionary Path</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>CCP_ENGLISH_DICTIONARY_PATH</string>
+		</dict>
+	</array>
+	<key>variables</key>
+	<dict>
+		<key>CCP_DICTIONARY_PATH</key>
+		<string>~/workspace/rime/dicts/extended.dict.yaml</string>
+		<key>CCP_ENGLISH_DICTIONARY_PATH</key>
+		<string>~/workspace/rime/dicts/extended.en.dict.yaml</string>
+		<key>keyword</key>
+		<string>rcp</string>
+	</dict>
+	<key>version</key>
+	<string>1.2.0</string>
+	<key>webaddress</key>
+	<string>https://github.com/vizmoe/rime</string>
+</dict>
+</plist>
