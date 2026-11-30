@@ -85,30 +85,31 @@ function run(argv) {
     var matches = connected.filter(function (screen) { return screen.fingerprint === target.fingerprint; });
     var live = matches.find(function (screen) { return screen.displayID === target.displayID; }) ||
         (matches.length === 1 ? matches[0] : null);
-    if (target.builtin) {
+    if (target.method === 'native-brightness' || argv[0] === 'read') {
         if (!live || !live.builtin) return 'false';
         var id = live.displayID;
         loadBacklight();
         if (argv[0] === 'read') return JSON.stringify({brightness: brightness(id), automaticBrightness: automaticBrightness(id)});
-        var level = off ? 0 : target.brightness;
+        var level = target.brightness;
         if (!Number.isFinite(level) || level < 0 || level > 1) throw new Error('Invalid built-in brightness.');
-        if (off && automaticBrightness(id) === true) setAutomaticBrightness(id, false);
         if ($.DisplayServicesSetBrightness(id, level) !== 0) throw new Error('Cannot change the built-in display brightness.');
         waitFor(function () { return Math.abs(brightness(id) - level) < 0.005; }, 'The built-in brightness did not reach its target.');
-        if (!off && typeof target.automaticBrightness === 'boolean' && automaticBrightness(id) !== target.automaticBrightness) {
+        if (typeof target.automaticBrightness === 'boolean' && automaticBrightness(id) !== target.automaticBrightness) {
             setAutomaticBrightness(id, target.automaticBrightness);
         }
         return 'true';
     }
 
-    if (argv[0] === 'read') throw new Error('Native brightness reads require the built-in display.');
     if (!off && live) return 'true';
     var display = live ? live.displayID : target.displayID;
-    if (fingerprint(display) !== target.fingerprint) return 'false';
-    if (off && !connected.some(function (screen) { return screen.builtin; })) {
-        throw new Error('The built-in display must be online for native disconnection.');
+    var known = fingerprint(display);
+    var recoverUnlisted = !off && target.recoverUnlisted === true && !known && $.CGDisplayIsOnline(display) !== 1;
+    if (known !== target.fingerprint && !recoverUnlisted) return 'false';
+    if (off && (!Number.isInteger(target.recoveryDisplayID) || target.recoveryDisplayID === display ||
+        $.CGDisplayIsActive(target.recoveryDisplayID) !== 1)) {
+        throw new Error('The temporary recovery display is unavailable.');
     }
     if (($.CGDisplayIsOnline(display) === 1) !== !off) setConnection(display, !off);
     waitFor(function () { return ($.CGDisplayIsOnline(display) === 1) === !off; }, 'macOS did not confirm the display connection change.');
-    return 'true';
+    return JSON.stringify(off || fingerprint(display) === target.fingerprint);
 }

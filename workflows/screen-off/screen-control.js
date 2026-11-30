@@ -1,5 +1,6 @@
 ObjC.import('Cocoa');
 ObjC.import('CoreGraphics');
+ObjC.import('Security');
 
 // Only aggregate hardware activity is observed. No key contents, event taps,
 // idle resets, power assertions, or authentication settings are involved.
@@ -10,39 +11,40 @@ ObjC.bindFunction('flock', ['int', ['int', 'int']]);
 ObjC.bindFunction('close', ['int', ['int']]);
 ObjC.bindFunction('kill', ['int', ['int', 'int']]);
 ObjC.bindFunction('getppid', ['int', []]);
+ObjC.bindFunction('SessionGetInfo', ['int', ['unsigned int', 'unsigned int *', 'unsigned int *']]);
+ObjC.bindFunction('dispatch_get_global_queue', ['id', ['long', 'unsigned long']]);
 
-function lunarCommand(path, args, exists, execute) {
-    var helper = path.replace(/\/MacOS\/[^/]+$/, '/Helpers/lunarCLI');
-    var hasHelper = helper !== path && exists(helper);
-    if (['power', 'settings'].indexOf(args[0]) >= 0) {
-        if (!hasHelper) throw new Error('Screen Off requires Lunar 7 with the power CLI.');
-        return execute(helper, args, 'Lunar');
+function validTarget(target) {
+    return target && /^[0-9]+:[0-9]+:[0-9]+:[0-9]+$/.test(target.fingerprint) &&
+        Number.isInteger(target.displayID) && target.displayID > 0 && target.displayID < 4294967295 &&
+        (target.method === 'native-disconnect' || (target.method === 'native-brightness' &&
+            target.builtin === true && Number.isFinite(target.brightness) && target.brightness >= 0 && target.brightness <= 1));
+}
+
+function createRecoveryDisplay() {
+    var main = $.CGMainDisplayID();
+    var width = $.CGDisplayPixelsWide(main);
+    var height = $.CGDisplayPixelsHigh(main);
+    var descriptor = $.CGVirtualDisplayDescriptor.alloc.init;
+    descriptor.name = 'Screen Off Recovery';
+    descriptor.vendorID = 0x7176;
+    descriptor.productID = 1;
+    descriptor.serialNum = 4881;
+    descriptor.maxPixelsWide = width;
+    descriptor.maxPixelsHigh = height;
+    descriptor.sizeInMillimeters = $.CGSizeMake(width / 4, height / 4);
+    descriptor.queue = $.dispatch_get_global_queue(0, 0);
+    var display = $.CGVirtualDisplay.alloc.initWithDescriptor(descriptor);
+    if (display.isNil()) throw new Error('macOS could not create the temporary recovery display.');
+    var settings = $.CGVirtualDisplaySettings.alloc.init;
+    settings.modes = $([$.CGVirtualDisplayMode.alloc.initWithWidthHeightRefreshRate(width, height, 60)]);
+    if (!display.applySettings(settings)) throw new Error('macOS could not configure the temporary recovery display.');
+    var deadline = Date.now() + 2000;
+    while ($.CGDisplayIsActive(display.displayID) !== 1) {
+        if (Date.now() > deadline) throw new Error('The temporary recovery display did not become active.');
+        delay(0.05);
     }
-    if (hasHelper) return execute(helper, ['v1', '--remote'].concat(args), 'Lunar');
-    return execute(path, ['@', '--remote'].concat(args), 'Lunar');
-}
-
-function displayPowerArgs(target, off) {
-    var method = target.method || 'darken';
-    var args = ['power', off ? 'off' : 'on', '--method', method, '--display', target.serial];
-    if (off && method === 'disconnect') args.push('--force');
-    return args;
-}
-
-function displayPowerReached(target, entry, off, isOnline) {
-    if (!entry) return false;
-    if (target.method === 'disconnect') {
-        return isOnline(Number(entry.id)) === !off && entry.active === !off;
-    }
-    return entry.blackout === off;
-}
-
-function isNative(target) {
-    return target.method === 'native-brightness' || target.method === 'native-disconnect';
-}
-
-function targetKey(target) {
-    return isNative(target) ? target.fingerprint : target.serial;
+    return display;
 }
 
 function run(argv) {
@@ -80,16 +82,11 @@ function run(argv) {
     function readState() {
         var state = readJSON(statePath);
         if (!state && !fm.fileExistsAtPath(statePath)) return null;
-        if (!state || !Array.isArray(state.targets) || !state.targets.every(function (target) {
-            if (target && isNative(target)) {
-                return typeof target.fingerprint === 'string' && Number.isInteger(target.displayID) &&
-                    (target.method === 'native-disconnect' ||
-                        (Number.isFinite(target.brightness) && target.brightness >= 0 && target.brightness <= 1));
-            }
-            return typeof target.serial === 'string' && target.serial.length > 0 &&
-                [undefined, 'darken', 'disconnect'].indexOf(target.method) >= 0 &&
-                typeof target.adaptivePaused === 'boolean' && typeof target.unmanaged === 'boolean';
-        })) throw new Error('Saved Lunar restore state is invalid. Screen off was cancelled.');
+        if (!state || !Array.isArray(state.targets) || !state.targets.every(validTarget) ||
+            (state.deferredTargets && (!Array.isArray(state.deferredTargets) || !state.deferredTargets.every(validTarget))) ||
+            state.resetSingleScreenBlackout || state.nativeLunarTarget) {
+            throw new Error('Finish restoring the saved display state with the previous workflow before upgrading.');
+        }
         return state;
     }
     // kCGAnyInputEventType also counts non-input window/system traffic. Track
@@ -137,7 +134,6 @@ function run(argv) {
         task.launchPath = path;
         task.arguments = $(args);
         task.standardInput = $.NSFileHandle.fileHandleWithNullDevice;
-        // File-backed output avoids a full pipe blocking a large Lunar JSON reply.
         var prefix = ObjC.unwrap($.NSTemporaryDirectory()) + 'screenoff-' + ObjC.unwrap($.NSUUID.UUID.UUIDString);
         var outPath = prefix + '.out';
         var errPath = prefix + '.err';
@@ -178,154 +174,56 @@ function run(argv) {
         if (target) args.push(JSON.stringify(target));
         return JSON.parse(command('/usr/bin/osascript', args, 'macOS display service'));
     }
-    function runningLunar() {
-        return $.NSRunningApplication.runningApplicationsWithBundleIdentifier('fyi.lunar.Lunar').js[0];
+    function snapshot(recoveryDisplayID) {
+        return native('list').filter(function (screen) { return screen.displayID !== recoveryDisplayID; });
     }
-    function lunar(args) {
-        var app = runningLunar();
-        if (!app) throw new Error('Open Lunar, then retry the display action.');
-        var path = ObjC.unwrap(app.executableURL.path);
-        return lunarCommand(path, args, function (candidate) { return fm.fileExistsAtPath(candidate); }, command);
-    }
-    function lunarDisplays() {
-        try {
-            return Object.values(JSON.parse(lunar(['displays', '--all', '--json'])));
-        } catch (error) {
-            throw new Error('Cannot read Lunar display state: ' + error);
+    function windowSession() {
+        var session = Ref();
+        var attributes = Ref();
+        if ($.SessionGetInfo(4294967295, session, attributes) !== 0 || !Number.isInteger(session[0])) {
+            throw new Error('Cannot identify the macOS login session.');
         }
+        return command('/usr/sbin/sysctl', ['-n', 'kern.bootsessionuuid'], 'macOS session') + ':' + session[0];
     }
-    function snapshot() {
-        var screens = native('list');
-        if (!screens.length) return [];
-        if (screens.some(function (screen) { return screen.builtin; }) && screens.every(function (screen) { return screen.fingerprint; })) {
-            return screens.map(function (screen) {
-                if (!screen.builtin) return Object.assign(screen, {method: 'native-disconnect', blackout: false});
-                var backlight = native('read', screen);
-                if (!backlight) throw new Error('The built-in display is unavailable.');
-                return Object.assign(screen, backlight, {method: 'native-brightness', blackout: backlight.brightness < 0.0001});
-            });
-        }
-        var entries = lunarDisplays();
-        return screens.map(function (screen) {
-            var name = screen.name;
-            var entry = entries.find(function (candidate) { return candidate.active && Number(candidate.id) === screen.displayID; });
-            if (!entry || typeof entry.serial !== 'string' || !entry.serial ||
-                typeof entry.blackout !== 'boolean' || typeof entry.unmanaged !== 'boolean' ||
-                typeof entry.adaptivePaused !== 'boolean') {
-                throw new Error('Lunar did not report a restorable state for ' + name + '.');
-            }
-            return {serial: entry.serial, name: name, blackout: entry.blackout, builtin: screen.builtin,
-                unmanaged: entry.unmanaged, adaptivePaused: entry.adaptivePaused};
-        });
-    }
-    function lunarManagedPanel(target) {
-        if (!target || !runningLunar()) return null;
-        var entry = lunarDisplays().find(function (display) { return display.active && Number(display.id) === target.displayID; });
-        if (!entry || typeof entry.serial !== 'string' || entry.unmanaged !== false) return null;
-        return {serial: entry.serial, name: target.name};
-    }
-    function setLunarProperty(target, property, value) {
-        var key = property + ':';
-        var values = lunar(['displays', '--all', target.serial, property, String(value)])
-            .split('\n').map(function (line) { return line.trim(); })
-            .filter(function (line) { return line.indexOf(key) === 0; });
-        if (values.length !== 1 || values[0] !== key + ' ' + value) {
-            throw new Error('Lunar did not confirm ' + property + ' for ' + target.name + '.');
-        }
-    }
-    function isOnline(id) {
-        return Boolean($.CGDisplayIsOnline(id));
-    }
-    function singleScreenBlackout(allowed) {
-        var key = 'allowBlackOutOnSingleScreen';
-        if (allowed !== undefined) lunar(['settings', 'set', key, String(allowed)]);
-        var reply = JSON.parse(lunar(['settings', 'get', key, '--json']));
-        var setting = reply.ok && Array.isArray(reply.settings) && reply.settings.find(function (entry) {
-            return entry.key === key;
-        });
-        if (!setting || ['true', 'false'].indexOf(setting.value) < 0 ||
-            (allowed !== undefined && setting.value !== String(allowed))) {
-            throw new Error('Lunar did not confirm its single-screen BlackOut setting.');
-        }
-        return setting.value === 'true';
-    }
-    function setDisplayPower(target, off) {
-        lunar(displayPowerArgs(target, off));
-        var deadline = Date.now() + 10000;
-        do {
-            var entry = lunarDisplays().find(function (display) { return display.serial === target.serial; });
-            if (displayPowerReached(target, entry, off, isOnline)) return entry;
-            delay(0.1);
-        } while (Date.now() < deadline);
-        throw new Error('Lunar did not confirm the display state of ' + target.name + '. Try screenon to recover.');
-    }
-    function finishRestore(state, retryErrors) {
+    function finishRestore(state, retryErrors, continueWithDeferred) {
         if (state.token) {
             state.restoringPID = $.NSProcessInfo.processInfo.processIdentifier;
             writeJSON(statePath, state);
         }
         var pending = [];
         var errors = [];
-        var targets = state.targets.slice().reverse();
-        targets.filter(isNative).forEach(function (target) {
+        var recoverUnlisted = false;
+        if (state.recoveryDisplayID && $.CGDisplayIsActive(state.recoveryDisplayID) !== 1) {
+            // An automatic headless display can hide the original IDs when the watcher dies.
+            try { recoverUnlisted = state.windowSession === windowSession(); }
+            catch (_) { /* Display fingerprint recovery is still available. */ }
+        }
+        state.targets.slice().reverse().forEach(function (target) {
             try {
-                if (!native('on', target)) pending.push(target);
-            } catch (error) { pending.push(target); errors.push(String(error)); }
+                var restoreTarget = Object.assign({}, target, {recoverUnlisted: recoverUnlisted && target.disconnectRequested === true});
+                if (!native('on', restoreTarget)) pending.push(target);
+            } catch (error) { pending.push(target); errors.push(target.name + ': ' + String(error)); }
         });
-        var lunarTargets = targets.filter(function (target) { return !isNative(target); });
-        try {
-            var entries = lunarTargets.length ? lunarDisplays() : [];
-            lunarTargets.forEach(function (target) {
-                var entry = entries.find(function (display) { return display.serial === target.serial; });
-                if (!entry || (!entry.active && entry.blackout && target.method !== 'disconnect')) {
-                    pending.push(target);
-                    return;
-                }
-                try {
-                    if (!displayPowerReached(target, entry, false, isOnline)) {
-                        if (entry.unmanaged) setLunarProperty(target, 'unmanaged', false);
-                        entry = setDisplayPower(target, false);
-                    }
-                    if (entry.unmanaged !== target.unmanaged) setLunarProperty(target, 'unmanaged', target.unmanaged);
-                    if (entry.adaptivePaused !== target.adaptivePaused) {
-                        setLunarProperty(target, 'adaptivePaused', target.adaptivePaused);
-                    }
-                } catch (error) {
-                    pending.push(target);
-                    errors.push(String(error));
-                }
-            });
-        } catch (error) {
-            pending = pending.concat(lunarTargets);
-            errors.push(String(error));
-        }
-        if (state.nativeLunarTarget) {
-            try {
-                setLunarProperty(state.nativeLunarTarget, 'unmanaged', false);
-                delete state.nativeLunarTarget;
-            } catch (error) { errors.push(String(error)); }
-        }
-        if (state.resetSingleScreenBlackout) {
-            try {
-                singleScreenBlackout(false);
-                delete state.resetSingleScreenBlackout;
-            } catch (error) { errors.push(String(error)); }
-        }
-        if (pending.length || state.resetSingleScreenBlackout || state.nativeLunarTarget) {
-            state.targets = pending;
+        var deferred = state.deferredTargets || [];
+        if (pending.length && (retryErrors || state.recoveryDisplayID)) {
+            state.targets = pending.reverse();
             delete state.restoringPID;
             if (!retryErrors) state.armed = false;
-            if (!errors.length) delete state.token;
             writeJSON(statePath, state);
+        } else if (pending.length || deferred.length) {
+            writeJSON(statePath, {armed: false, targets: pending.concat(deferred)});
         } else {
             remove(statePath);
         }
         if (errors.length) {
             writeJSON(dataDir + '/last-error.json', {time: new Date().toISOString(), errors: errors});
-            throw new Error(errors.join(' '));
+            if (!continueWithDeferred) throw new Error(errors.join(' '));
+        } else {
+            remove(dataDir + '/last-error.json');
         }
-        remove(dataDir + '/last-error.json');
-        return {state: 'restored', autoRestore: false, pendingDisplays: pending.map(function (target) { return target.name; })};
+        return {state: 'restored', autoRestore: false, pendingDisplays: pending.concat(deferred).map(function (target) {
+            return target.name;
+        })};
     }
     function startWatcher(state) {
         var script = scriptPath();
@@ -339,19 +237,21 @@ function run(argv) {
         task.standardError = $.NSFileHandle.fileHandleWithNullDevice;
         if (!task.launchAndReturnError(Ref())) throw new Error('Cannot start automatic restore. Screen off was cancelled.');
         var ready = dataDir + '/ready-' + state.token + '.json';
-        var deadline = Date.now() + 3000;
+        var deadline = Date.now() + 5000;
         while (!fm.fileExistsAtPath(ready) && task.isRunning && Date.now() < deadline) delay(0.05);
         if (!fm.fileExistsAtPath(ready) || !task.isRunning) {
             if (task.isRunning) task.terminate;
             throw new Error('Automatic restore did not start. Screen off was cancelled.');
         }
         var readyState = readJSON(ready);
-        if (!readyState || !Number.isInteger(readyState.pid) || readyState.parentPID !== task.processIdentifier) {
+        if (!readyState || !Number.isInteger(readyState.pid) || readyState.parentPID !== task.processIdentifier ||
+            !Number.isInteger(readyState.recoveryDisplayID) || $.CGDisplayIsActive(readyState.recoveryDisplayID) !== 1) {
             task.terminate;
             throw new Error('Automatic restore returned an invalid supervisor. Screen off was cancelled.');
         }
         state.watcherPID = readyState.pid;
         state.supervisorPID = task.processIdentifier;
+        state.recoveryDisplayID = readyState.recoveryDisplayID;
         remove(ready);
     }
     function recover(token) {
@@ -368,8 +268,10 @@ function run(argv) {
         if (!Number.isInteger(supervisorPID) || supervisorPID < 2 || $.getppid() !== supervisorPID) {
             throw new Error('The restore helper must run under its session supervisor.');
         }
+        var recoveryDisplay = createRecoveryDisplay();
         var ready = dataDir + '/ready-' + token + '.json';
-        writeJSON(ready, {pid: $.NSProcessInfo.processInfo.processIdentifier, parentPID: supervisorPID});
+        writeJSON(ready, {pid: $.NSProcessInfo.processInfo.processIdentifier, parentPID: supervisorPID,
+            recoveryDisplayID: recoveryDisplay.displayID});
         var deadline = Date.now() + 30000;
         var failures = 0;
         try {
@@ -378,7 +280,8 @@ function run(argv) {
                 if (!state || state.token !== token) return;
                 // The supervisor reaps a killed watcher. The watcher, in turn,
                 // restores if the supervisor is killed, including SIGKILL.
-                if ($.getppid() !== supervisorPID || $.kill(supervisorPID, 0) !== 0) return;
+                if ($.getppid() !== supervisorPID || $.kill(supervisorPID, 0) !== 0 ||
+                    $.CGDisplayIsActive(recoveryDisplay.displayID) !== 1) return;
                 if (state.restoringPID && $.kill(state.restoringPID, 0) !== 0) return;
                 if (!state.armed) {
                     if (Date.now() > deadline || (state.setupPID && $.kill(state.setupPID, 0) !== 0)) return;
@@ -403,8 +306,6 @@ function run(argv) {
             }
         } finally {
             remove(ready);
-            // This also covers JS errors. Ownership is rechecked under the lock
-            // so a late cleanup can never unpause Lunar for a newer session.
             recover(token);
         }
     }
@@ -412,7 +313,7 @@ function run(argv) {
     if (action === 'watch') { watch(argv[1], Number(argv[2])); return; }
     if (action === 'status') {
         var state = readState();
-        return JSON.stringify({displays: snapshot(), autoRestore: alive(state)});
+        return JSON.stringify({displays: snapshot(state && state.recoveryDisplayID), autoRestore: alive(state)});
     }
     ensureDataDir();
     if (action === 'recover') {
@@ -421,83 +322,64 @@ function run(argv) {
     }
     return JSON.stringify(withLock(function () {
         var saved = readState();
+        var previousRecoveryDisplay = saved && saved.recoveryDisplayID;
         if (action === 'toggle' && alive(saved)) action = 'on';
         if (action === 'on' && saved) return finishRestore(saved);
-        if (saved && !alive(saved)) {
-            finishRestore(saved);
+        if (alive(saved) && !snapshot(previousRecoveryDisplay).length) return {state: 'off', autoRestore: true};
+        if (saved) {
+            if (!saved.armed && !saved.recoveryDisplayID) {
+                var connected = snapshot();
+                var waiting = saved.targets.concat(saved.deferredTargets || []);
+                function attached(target) {
+                    return connected.some(function (display) { return display.fingerprint === target.fingerprint; });
+                }
+                saved = {targets: waiting.filter(attached), deferredTargets: waiting.filter(function (target) {
+                    return !attached(target);
+                })};
+            }
+            finishRestore(saved, false, true);
             saved = readState();
         }
-        var current = snapshot();
-        if (action === 'toggle') action = current.some(function (target) { return target.blackout; }) ? 'on' : 'off';
-        if (action === 'on') {
-            return finishRestore({targets: current.filter(function (target) { return target.blackout; }).map(function (target) {
-                if (isNative(target)) target.brightness = 0.5;
-                return target;
-            })});
-        }
-        if (alive(saved) && current.every(function (target) { return target.blackout; })) {
-            return {state: 'off', autoRestore: true};
-        }
-        if (alive(saved)) {
-            finishRestore(saved);
-            saved = readState();
-            current = snapshot();
-        }
-        if (!current.length) throw new Error('No connected displays were found.');
-        // Lunar can clear the built-in BlackOut when the other displays disconnect.
-        var targets = current.filter(function (target) { return !target.blackout; }).map(function (target) {
-            if (!isNative(target)) target.method = target.builtin ? 'darken' : 'disconnect';
-            return target;
-        }).sort(function (a, b) { return Number(a.builtin) - Number(b.builtin); });
-        if (!targets.length) return {state: 'off', autoRestore: false};
-        if (targets.some(function (target) { return !isNative(target); })) lunar(['power', '--help']);
 
-        // Let the triggering key release finish before recording wake input.
+        var current = snapshot(previousRecoveryDisplay);
+        if (action === 'toggle' || action === 'on') {
+            var panel = current.find(function (display) { return display.builtin && display.fingerprint; });
+            var backlight = panel && native('read', panel);
+            if (action === 'on' || (backlight && backlight.brightness < 0.0001)) {
+                if (backlight && backlight.brightness < 0.0001) {
+                    native('on', Object.assign(panel, backlight, {method: 'native-brightness', brightness: 0.5}));
+                }
+                return {state: 'restored', autoRestore: false};
+            }
+        }
+        if (!current.length || current.some(function (display) { return !display.fingerprint; })) {
+            throw new Error('macOS could not identify the connected displays.');
+        }
+
         var deadline = Date.now() + 2000;
         while (inputIdleTime() < 0.35) {
             if (Date.now() > deadline) throw new Error('Input is still active. Release the keys and try screenoff again.');
             delay(0.05);
         }
         var setupInput = inputCount();
-        var pending = saved ? saved.targets : [];
-        var restoreTargets = targets.map(function (target) {
-            var prior = pending.find(function (entry) { return targetKey(entry) === targetKey(target); });
-            return prior ? Object.assign({}, prior, {method: target.method}) : target;
-        });
-        pending.forEach(function (target) {
-            if (!restoreTargets.some(function (entry) { return targetKey(entry) === targetKey(target); })) restoreTargets.push(target);
-        });
-        var nativeBacklight = targets.find(function (target) { return target.method === 'native-brightness'; });
-        var managedPanel = lunarManagedPanel(nativeBacklight);
-        var session = {token: ObjC.unwrap($.NSUUID.UUID.UUIDString), armed: false,
-            setupPID: $.NSProcessInfo.processInfo.processIdentifier, targets: restoreTargets};
+        var targets = current.map(function (display) { return Object.assign(display, {method: 'native-disconnect'}); });
+        var deferred = saved ? saved.targets.concat(saved.deferredTargets || []) : [];
+        var session = {token: ObjC.unwrap($.NSUUID.UUID.UUIDString), armed: false, windowSession: windowSession(),
+            setupPID: $.NSProcessInfo.processInfo.processIdentifier, targets: targets, deferredTargets: deferred};
         writeJSON(statePath, session);
         try {
             startWatcher(session);
-            writeJSON(statePath, session);
-            targets.forEach(function (target) {
-                if (isNative(target)) return;
-                if (!target.adaptivePaused) setLunarProperty(target, 'adaptivePaused', true);
-                if (target.unmanaged) setLunarProperty(target, 'unmanaged', false);
-            });
-            if (targets.some(function (target) { return target.method === 'darken'; }) && !singleScreenBlackout()) {
-                session.resetSingleScreenBlackout = true;
-                writeJSON(statePath, session);
-                singleScreenBlackout(true);
-            }
-            if (managedPanel) {
-                session.nativeLunarTarget = managedPanel;
-                writeJSON(statePath, session);
-                setLunarProperty(managedPanel, 'unmanaged', true);
-            }
             if (inputCount() !== setupInput) throw new Error('Input occurred while preparing screen off. Try again after releasing the keys.');
             session.inputCount = setupInput;
             session.armed = true;
-            writeJSON(statePath, session);
             targets.forEach(function (target) {
-                if (!isNative(target)) { setDisplayPower(target, true); return; }
-                if (!native('off', target)) throw new Error('macOS could not find ' + target.name + ' for screenoff.');
+                target.disconnectRequested = true;
+                writeJSON(statePath, session);
+                if (!native('off', Object.assign({}, target, {recoveryDisplayID: session.recoveryDisplayID}))) {
+                    throw new Error('macOS could not find ' + target.name + ' for screenoff.');
+                }
             });
+            if (snapshot(session.recoveryDisplayID).length) throw new Error('A display is still connected. Screen off was cancelled.');
         } catch (error) {
             try { finishRestore(session); }
             catch (restoreError) { throw new Error(error.message + ' ' + restoreError.message); }
