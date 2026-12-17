@@ -68,9 +68,9 @@ class WorkflowImportTests(unittest.TestCase):
         self.assertEqual(memos['variables']['MEMOS_TOKEN'], '')
         self.assertEqual(memos['variables']['MEMOS_BASE_URL'], '')
         converter = plistlib.loads((WORKFLOWS / 'index-converter/info.plist').read_bytes())
-        for field in converter['userconfigurationconfig']:
-            if field['variable'] in {'CLIENT_ID', 'CLIENT_SECRET'}:
-                self.assertEqual(field['config']['default'], '')
+        converter_fields = {field['variable']: field for field in converter['userconfigurationconfig']}
+        self.assertEqual(converter_fields['ALPHA_STREAM_BASE_URL']['config']['default'], '')
+        self.assertEqual(converter_fields['ALPHA_STREAM_API_TOKEN']['config']['default'], '')
 
 
 class SnapzyTests(unittest.TestCase):

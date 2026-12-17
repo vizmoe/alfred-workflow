@@ -1,35 +1,39 @@
 {
   "groups": {
-    "NQ": [
-      "NQ",
-      "NDX",
-      "QQQ"
-    ],
-    "ES": [
-      "ES",
-      "SPX",
-      "SPY"
-    ],
-    "RTY": [
-      "RTY",
-      "RUT",
-      "IWM"
-    ],
-    "YM": [
-      "YM",
-      "DJI",
-      "DIA"
-    ],
-    "GC": [
-      "GC",
-      "XAUUSD",
-      "GLD"
-    ],
-    "SI": [
-      "SI",
-      "XAGUSD",
-      "SLV"
-    ]
+    "NQ": {
+      "future": "NQ",
+      "reference": "NDX",
+      "etf": "QQQ"
+    },
+    "ES": {
+      "future": "ES",
+      "reference": "SPX",
+      "etf": "SPY"
+    },
+    "GC": {
+      "future": "GC",
+      "reference": "XAUUSD",
+      "etf": "GLD"
+    },
+    "SI": {
+      "future": "SI",
+      "reference": "XAGUSD",
+      "etf": "SLV"
+    }
+  },
+  "decimals": {
+    "NQ": 2,
+    "NDX": 2,
+    "QQQ": 2,
+    "ES": 2,
+    "SPX": 2,
+    "SPY": 2,
+    "GC": 1,
+    "XAUUSD": 2,
+    "GLD": 2,
+    "SI": 3,
+    "XAGUSD": 3,
+    "SLV": 2
   },
   "icons": {
     "QQQ": "61776C4F-6887-4A25-A678-1C31F843CAE4.png",

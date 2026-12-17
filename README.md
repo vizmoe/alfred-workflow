@@ -51,7 +51,7 @@ The two unrelated Timer workflows use author-qualified directory names to keep t
 Personal `prefs.plist` files, credentials, caches, and macOS metadata are excluded. The installed workflows are not modified by building these packages.
 
 - Set `MEMOS_BASE_URL`, `MEMOS_TOKEN`, and default visibility in Memos's **Configure Workflow…** panel.
-- Set Index Converter's `API_URL` to the full conversion endpoint and enter `CLIENT_ID` and `CLIENT_SECRET` through **Configure Workflow…**. These fields have no preset values.
+- Set Index Converter's `ALPHA_STREAM_BASE_URL` to the Alpha Stream server base URL and enter `ALPHA_STREAM_API_TOKEN` through **Configure Workflow…**. These fields have no preset values.
 - Review the two Rime dictionary paths before adding phrases. Home-directory paths are portable, but the dictionaries must exist.
 - Reapply other per-user configuration, such as API keys or application locations, after installation.
 
