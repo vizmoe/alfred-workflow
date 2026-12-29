@@ -90,11 +90,12 @@ function run(argv) {
         var id = live.displayID;
         loadBacklight();
         if (argv[0] === 'read') return JSON.stringify({brightness: brightness(id), automaticBrightness: automaticBrightness(id)});
-        var level = target.brightness;
+        var level = off ? 0 : target.brightness;
         if (!Number.isFinite(level) || level < 0 || level > 1) throw new Error('Invalid built-in brightness.');
+        if (off && automaticBrightness(id) === true) setAutomaticBrightness(id, false);
         if ($.DisplayServicesSetBrightness(id, level) !== 0) throw new Error('Cannot change the built-in display brightness.');
         waitFor(function () { return Math.abs(brightness(id) - level) < 0.005; }, 'The built-in brightness did not reach its target.');
-        if (typeof target.automaticBrightness === 'boolean' && automaticBrightness(id) !== target.automaticBrightness) {
+        if (!off && typeof target.automaticBrightness === 'boolean' && automaticBrightness(id) !== target.automaticBrightness) {
             setAutomaticBrightness(id, target.automaticBrightness);
         }
         return 'true';
@@ -105,8 +106,12 @@ function run(argv) {
     var known = fingerprint(display);
     var recoverUnlisted = !off && target.recoverUnlisted === true && !known && $.CGDisplayIsOnline(display) !== 1;
     if (known !== target.fingerprint && !recoverUnlisted) return 'false';
-    if (off && (!Number.isInteger(target.recoveryDisplayID) || target.recoveryDisplayID === display ||
-        $.CGDisplayIsActive(target.recoveryDisplayID) !== 1)) {
+    var hasBuiltinAnchor = connected.some(function (screen) {
+        return screen.builtin && screen.displayID !== display && $.CGDisplayIsActive(screen.displayID) === 1;
+    });
+    var hasRecoveryDisplay = Number.isInteger(target.recoveryDisplayID) && target.recoveryDisplayID !== display &&
+        $.CGDisplayIsActive(target.recoveryDisplayID) === 1;
+    if (off && !hasBuiltinAnchor && !hasRecoveryDisplay) {
         throw new Error('The temporary recovery display is unavailable.');
     }
     if (($.CGDisplayIsOnline(display) === 1) !== !off) setConnection(display, !off);
