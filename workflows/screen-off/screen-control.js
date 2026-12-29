@@ -18,7 +18,53 @@ function validTarget(target) {
     return target && /^[0-9]+:[0-9]+:[0-9]+:[0-9]+$/.test(target.fingerprint) &&
         Number.isInteger(target.displayID) && target.displayID > 0 && target.displayID < 4294967295 &&
         (target.method === 'native-disconnect' || (target.method === 'native-brightness' &&
-            target.builtin === true && Number.isFinite(target.brightness) && target.brightness >= 0 && target.brightness <= 1));
+            target.builtin === true && Number.isFinite(target.brightness) && target.brightness >= 0 && target.brightness <= 1 &&
+            (target.automaticBrightness === undefined || target.automaticBrightness === null || typeof target.automaticBrightness === 'boolean')));
+}
+
+function validLunarTarget(target) {
+    return Boolean(target && typeof target.serial === 'string' && target.serial.length > 0 &&
+        typeof target.name === 'string' && target.name.length > 0);
+}
+
+function lunarCommand(path, args, exists, execute) {
+    var helper = path.replace(/\/MacOS\/[^/]+$/, '/Helpers/lunarCLI');
+    if (helper !== path && exists(helper)) return execute(helper, ['v1', '--remote'].concat(args), 'Lunar');
+    return execute(path, ['@', '--remote'].concat(args), 'Lunar');
+}
+
+function planSessionTargets(screens, readBacklight) {
+    if (!screens.length || screens.some(function (display) { return !display.fingerprint; })) {
+        throw new Error('macOS could not identify the connected displays.');
+    }
+    var targets = [];
+    screens.forEach(function (display) {
+        if (!display.builtin) {
+            targets.push(Object.assign({}, display, {method: 'native-disconnect'}));
+            return;
+        }
+        var backlight = readBacklight(display);
+        if (!backlight || !Number.isFinite(backlight.brightness)) {
+            throw new Error('The built-in display is unavailable.');
+        }
+        if (backlight.brightness >= 0.0001) {
+            targets.push(Object.assign({}, display, backlight, {method: 'native-brightness'}));
+        }
+    });
+    // Disconnect external outputs before dimming the built-in panel so layout changes cannot relight it.
+    targets.sort(function (a, b) { return Number(a.builtin) - Number(b.builtin); });
+    return {
+        targets: targets,
+        needsRecoveryDisplay: !screens.some(function (display) { return display.builtin; }),
+    };
+}
+
+function isSessionOff(currentScreens, readBacklight) {
+    return currentScreens.every(function (screen) {
+        if (!screen.builtin) return false;
+        var backlight = readBacklight(screen);
+        return Boolean(backlight && backlight.brightness < 0.0001);
+    });
 }
 
 function createRecoveryDisplay() {
@@ -84,7 +130,8 @@ function run(argv) {
         if (!state && !fm.fileExistsAtPath(statePath)) return null;
         if (!state || !Array.isArray(state.targets) || !state.targets.every(validTarget) ||
             (state.deferredTargets && (!Array.isArray(state.deferredTargets) || !state.deferredTargets.every(validTarget))) ||
-            state.resetSingleScreenBlackout || state.nativeLunarTarget) {
+            (state.nativeLunarTarget && !validLunarTarget(state.nativeLunarTarget)) ||
+            state.resetSingleScreenBlackout) {
             throw new Error('Finish restoring the saved display state with the previous workflow before upgrading.');
         }
         return state;
@@ -174,6 +221,39 @@ function run(argv) {
         if (target) args.push(JSON.stringify(target));
         return JSON.parse(command('/usr/bin/osascript', args, 'macOS display service'));
     }
+    function readBacklight(screen) {
+        return native('read', screen);
+    }
+    function runningLunar() {
+        return $.NSRunningApplication.runningApplicationsWithBundleIdentifier('fyi.lunar.Lunar').js[0];
+    }
+    function lunar(args) {
+        var app = runningLunar();
+        if (!app) throw new Error('Open Lunar, then retry the display action.');
+        var path = ObjC.unwrap(app.executableURL.path);
+        return lunarCommand(path, args, function (candidate) { return fm.fileExistsAtPath(candidate); }, command);
+    }
+    function lunarManagedPanel(target) {
+        if (!target || !runningLunar()) return null;
+        var entries;
+        try {
+            entries = Object.values(JSON.parse(lunar(['displays', 'builtin', '--json'])));
+        } catch (error) {
+            throw new Error('Cannot read Lunar display state: ' + error);
+        }
+        var entry = entries.find(function (display) { return display.active && Number(display.id) === target.displayID; });
+        if (!entry || typeof entry.serial !== 'string' || entry.unmanaged !== false) return null;
+        return {serial: entry.serial, name: target.name};
+    }
+    function setLunarProperty(target, property, value) {
+        var key = property + ':';
+        var values = lunar(['displays', '--all', target.serial, property, String(value)])
+            .split('\n').map(function (line) { return line.trim(); })
+            .filter(function (line) { return line.indexOf(key) === 0; });
+        if (values.length !== 1 || values[0] !== key + ' ' + value) {
+            throw new Error('Lunar did not confirm ' + property + ' for ' + target.name + '.');
+        }
+    }
     function snapshot(recoveryDisplayID) {
         return native('list').filter(function (screen) { return screen.displayID !== recoveryDisplayID; });
     }
@@ -204,14 +284,27 @@ function run(argv) {
                 if (!native('on', restoreTarget)) pending.push(target);
             } catch (error) { pending.push(target); errors.push(target.name + ': ' + String(error)); }
         });
+        var orderedPending = pending.slice().reverse();
         var deferred = state.deferredTargets || [];
-        if (pending.length && (retryErrors || state.recoveryDisplayID)) {
-            state.targets = pending.reverse();
+        var pendingLunar = state.nativeLunarTarget || null;
+        var builtinPending = orderedPending.some(function (target) { return target.method === 'native-brightness'; });
+        if (pendingLunar && !builtinPending && runningLunar()) {
+            try {
+                setLunarProperty(pendingLunar, 'unmanaged', false);
+                pendingLunar = null;
+            } catch (error) { errors.push(String(error)); }
+        }
+        if ((orderedPending.length || (pendingLunar && errors.length)) && (retryErrors || state.recoveryDisplayID)) {
+            state.targets = orderedPending;
+            if (pendingLunar) state.nativeLunarTarget = pendingLunar;
+            else delete state.nativeLunarTarget;
             delete state.restoringPID;
             if (!retryErrors) state.armed = false;
             writeJSON(statePath, state);
-        } else if (pending.length || deferred.length) {
-            writeJSON(statePath, {armed: false, targets: pending.concat(deferred)});
+        } else if (orderedPending.length || deferred.length || pendingLunar) {
+            var remaining = {armed: false, targets: orderedPending.concat(deferred)};
+            if (pendingLunar) remaining.nativeLunarTarget = pendingLunar;
+            writeJSON(statePath, remaining);
         } else {
             remove(statePath);
         }
@@ -221,7 +314,7 @@ function run(argv) {
         } else {
             remove(dataDir + '/last-error.json');
         }
-        return {state: 'restored', autoRestore: false, pendingDisplays: pending.concat(deferred).map(function (target) {
+        return {state: 'restored', autoRestore: false, pendingDisplays: orderedPending.concat(deferred).map(function (target) {
             return target.name;
         })};
     }
@@ -244,14 +337,15 @@ function run(argv) {
             throw new Error('Automatic restore did not start. Screen off was cancelled.');
         }
         var readyState = readJSON(ready);
-        if (!readyState || !Number.isInteger(readyState.pid) || readyState.parentPID !== task.processIdentifier ||
-            !Number.isInteger(readyState.recoveryDisplayID) || $.CGDisplayIsActive(readyState.recoveryDisplayID) !== 1) {
+        var validRecovery = !state.needsRecoveryDisplay ||
+            (Number.isInteger(readyState && readyState.recoveryDisplayID) && $.CGDisplayIsActive(readyState.recoveryDisplayID) === 1);
+        if (!readyState || !Number.isInteger(readyState.pid) || readyState.parentPID !== task.processIdentifier || !validRecovery) {
             task.terminate;
             throw new Error('Automatic restore returned an invalid supervisor. Screen off was cancelled.');
         }
         state.watcherPID = readyState.pid;
         state.supervisorPID = task.processIdentifier;
-        state.recoveryDisplayID = readyState.recoveryDisplayID;
+        if (state.needsRecoveryDisplay) state.recoveryDisplayID = readyState.recoveryDisplayID;
         remove(ready);
     }
     function recover(token) {
@@ -268,10 +362,11 @@ function run(argv) {
         if (!Number.isInteger(supervisorPID) || supervisorPID < 2 || $.getppid() !== supervisorPID) {
             throw new Error('The restore helper must run under its session supervisor.');
         }
-        var recoveryDisplay = createRecoveryDisplay();
+        var recoveryDisplay = state.needsRecoveryDisplay ? createRecoveryDisplay() : null;
         var ready = dataDir + '/ready-' + token + '.json';
-        writeJSON(ready, {pid: $.NSProcessInfo.processInfo.processIdentifier, parentPID: supervisorPID,
-            recoveryDisplayID: recoveryDisplay.displayID});
+        var readyPayload = {pid: $.NSProcessInfo.processInfo.processIdentifier, parentPID: supervisorPID};
+        if (recoveryDisplay) readyPayload.recoveryDisplayID = recoveryDisplay.displayID;
+        writeJSON(ready, readyPayload);
         var deadline = Date.now() + 30000;
         var failures = 0;
         try {
@@ -281,7 +376,7 @@ function run(argv) {
                 // The supervisor reaps a killed watcher. The watcher, in turn,
                 // restores if the supervisor is killed, including SIGKILL.
                 if ($.getppid() !== supervisorPID || $.kill(supervisorPID, 0) !== 0 ||
-                    $.CGDisplayIsActive(recoveryDisplay.displayID) !== 1) return;
+                    (recoveryDisplay && $.CGDisplayIsActive(recoveryDisplay.displayID) !== 1)) return;
                 if (state.restoringPID && $.kill(state.restoringPID, 0) !== 0) return;
                 if (!state.armed) {
                     if (Date.now() > deadline || (state.setupPID && $.kill(state.setupPID, 0) !== 0)) return;
@@ -324,8 +419,18 @@ function run(argv) {
         var saved = readState();
         var previousRecoveryDisplay = saved && saved.recoveryDisplayID;
         if (action === 'toggle' && alive(saved)) action = 'on';
-        if (action === 'on' && saved) return finishRestore(saved);
-        if (alive(saved) && !snapshot(previousRecoveryDisplay).length) return {state: 'off', autoRestore: true};
+        if (action === 'on' && saved) {
+            var restored = finishRestore(saved);
+            var darkPanel = snapshot().find(function (display) { return display.builtin && display.fingerprint; });
+            var darkBacklight = darkPanel && readBacklight(darkPanel);
+            if (darkBacklight && darkBacklight.brightness < 0.0001) {
+                native('on', Object.assign(darkPanel, darkBacklight, {method: 'native-brightness', brightness: 0.5}));
+            }
+            return restored;
+        }
+        if (alive(saved) && isSessionOff(snapshot(previousRecoveryDisplay), readBacklight)) {
+            return {state: 'off', autoRestore: true};
+        }
         if (saved) {
             if (!saved.armed && !saved.recoveryDisplayID) {
                 var connected = snapshot();
@@ -333,9 +438,11 @@ function run(argv) {
                 function attached(target) {
                     return connected.some(function (display) { return display.fingerprint === target.fingerprint; });
                 }
-                saved = {targets: waiting.filter(attached), deferredTargets: waiting.filter(function (target) {
-                    return !attached(target);
-                })};
+                saved = {
+                    targets: waiting.filter(attached),
+                    deferredTargets: waiting.filter(function (target) { return !attached(target); }),
+                    nativeLunarTarget: saved.nativeLunarTarget,
+                };
             }
             finishRestore(saved, false, true);
             saved = readState();
@@ -344,7 +451,7 @@ function run(argv) {
         var current = snapshot(previousRecoveryDisplay);
         if (action === 'toggle' || action === 'on') {
             var panel = current.find(function (display) { return display.builtin && display.fingerprint; });
-            var backlight = panel && native('read', panel);
+            var backlight = panel && readBacklight(panel);
             if (action === 'on' || (backlight && backlight.brightness < 0.0001)) {
                 if (backlight && backlight.brightness < 0.0001) {
                     native('on', Object.assign(panel, backlight, {method: 'native-brightness', brightness: 0.5}));
@@ -352,9 +459,8 @@ function run(argv) {
                 return {state: 'restored', autoRestore: false};
             }
         }
-        if (!current.length || current.some(function (display) { return !display.fingerprint; })) {
-            throw new Error('macOS could not identify the connected displays.');
-        }
+        var plan = planSessionTargets(current, readBacklight);
+        if (!plan.targets.length) return {state: 'off', autoRestore: false};
 
         var deadline = Date.now() + 2000;
         while (inputIdleTime() < 0.35) {
@@ -362,24 +468,44 @@ function run(argv) {
             delay(0.05);
         }
         var setupInput = inputCount();
-        var targets = current.map(function (display) { return Object.assign(display, {method: 'native-disconnect'}); });
+        var nativeBacklight = plan.targets.find(function (target) { return target.method === 'native-brightness'; });
+        var managedPanel = lunarManagedPanel(nativeBacklight);
         var deferred = saved ? saved.targets.concat(saved.deferredTargets || []) : [];
-        var session = {token: ObjC.unwrap($.NSUUID.UUID.UUIDString), armed: false, windowSession: windowSession(),
-            setupPID: $.NSProcessInfo.processInfo.processIdentifier, targets: targets, deferredTargets: deferred};
+        var session = {
+            token: ObjC.unwrap($.NSUUID.UUID.UUIDString),
+            armed: false,
+            needsRecoveryDisplay: plan.needsRecoveryDisplay,
+            windowSession: windowSession(),
+            setupPID: $.NSProcessInfo.processInfo.processIdentifier,
+            targets: plan.targets,
+            deferredTargets: deferred,
+        };
+        if (saved && saved.nativeLunarTarget) session.nativeLunarTarget = saved.nativeLunarTarget;
         writeJSON(statePath, session);
         try {
             startWatcher(session);
+            writeJSON(statePath, session);
+            if (managedPanel) {
+                session.nativeLunarTarget = managedPanel;
+                writeJSON(statePath, session);
+                setLunarProperty(managedPanel, 'unmanaged', true);
+            }
             if (inputCount() !== setupInput) throw new Error('Input occurred while preparing screen off. Try again after releasing the keys.');
             session.inputCount = setupInput;
             session.armed = true;
-            targets.forEach(function (target) {
-                target.disconnectRequested = true;
+            plan.targets.forEach(function (target) {
+                if (target.method === 'native-disconnect') target.disconnectRequested = true;
                 writeJSON(statePath, session);
-                if (!native('off', Object.assign({}, target, {recoveryDisplayID: session.recoveryDisplayID}))) {
+                var offTarget = target.method === 'native-disconnect' && session.recoveryDisplayID
+                    ? Object.assign({}, target, {recoveryDisplayID: session.recoveryDisplayID})
+                    : target;
+                if (!native('off', offTarget)) {
                     throw new Error('macOS could not find ' + target.name + ' for screenoff.');
                 }
             });
-            if (snapshot(session.recoveryDisplayID).length) throw new Error('A display is still connected. Screen off was cancelled.');
+            if (!isSessionOff(snapshot(session.recoveryDisplayID), readBacklight)) {
+                throw new Error('A display is still on. Screen off was cancelled.');
+            }
         } catch (error) {
             try { finishRestore(session); }
             catch (restoreError) { throw new Error(error.message + ' ' + restoreError.message); }

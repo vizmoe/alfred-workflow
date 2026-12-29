@@ -406,11 +406,11 @@
 
 Turn off display output from Alfred, then move the mouse or press a key to restore it. Clicks, scrolling, and modifier keys also restore the displays. The input continues to the active application, so choose a harmless key.
 
-- `screenoff` disconnects active display outputs, including the last external display in a closed-lid setup.
+- `screenoff` turns off the built-in backlight and disconnects active external display outputs, including the last external display in a closed-lid setup.
 - `screenon` reconnects and restores the displays. It also retries interrupted recovery.
 - `screentoggle` switches between off and on.
 
-Screen Off uses macOS display services. A temporary virtual display keeps the desktop available while the physical outputs are disconnected. The workflow reconnects the saved outputs and removes the temporary display on wake. macOS may move windows as the display layout changes.
+Screen Off uses macOS display services. When the built-in display is online, it stays connected while its backlight and automatic brightness are turned off, and external outputs are disconnected. If Lunar is running and manages the built-in display, Screen Off temporarily releases that display from Lunar so Lunar's minimum brightness or display recovery cannot relight it, then restores Lunar management on wake. In external-only setups, a temporary virtual display keeps the desktop available while the physical outputs are disconnected, and is removed on wake. macOS may move windows when external displays disconnect.
 
 For closed-lid use, connect the MacBook to power and use an external keyboard or mouse. Display changes apply to the current login session. The native interfaces are private and may change with macOS updates.
 
@@ -514,7 +514,7 @@ The temporary input watcher and supervisor monitor one another. Either process c
 	<key>userconfigurationconfig</key>
 	<array/>
 	<key>version</key>
-	<string>1.6.0</string>
+	<string>1.6.1</string>
 	<key>webaddress</key>
 	<string></string>
 </dict>
